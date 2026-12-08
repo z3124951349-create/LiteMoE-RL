@@ -1,0 +1,44 @@
+{
+  "world_size": 1,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "total_params": 379958016,
+  "micro_batch_size": 8,
+  "seq_len": 1024,
+  "global_tokens_per_step": 8192,
+  "use_aux_loss_free": true,
+  "steady_tok_per_sec": 56366.5,
+  "initial_lm_loss": 8.5368,
+  "final_lm_loss": 5.9657,
+  "initial_max_vio": 6.992,
+  "final_max_vio": 7.0,
+  "history": [
+    {
+      "step": 1,
+      "lm_loss": 8.5368,
+      "z_loss": 12.8908,
+      "max_vio": 6.992,
+      "tok_per_sec": 45318.0
+    },
+    {
+      "step": 10,
+      "lm_loss": 6.0165,
+      "z_loss": 10.6188,
+      "max_vio": 7.0,
+      "tok_per_sec": 54847.3
+    },
+    {
+      "step": 20,
+      "lm_loss": 5.9225,
+      "z_loss": 6.406,
+      "max_vio": 7.0,
+      "tok_per_sec": 55999.9
+    },
+    {
+      "step": 30,
+      "lm_loss": 5.9657,
+      "z_loss": 3.3299,
+      "max_vio": 7.0,
+      "tok_per_sec": 56366.5
+    }
+  ]
+}

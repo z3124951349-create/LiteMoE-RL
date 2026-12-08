@@ -9,6 +9,7 @@ import torch
 
 from litemoe_rl.distributed.backend import AcceleratorBackend, set_global_seed
 from litemoe_rl.models.config import MoEConfig
+from litemoe_rl.models.grouped_gemm import fused_grouped_swiglu_moe, loop_swiglu_moe
 from litemoe_rl.models.moe_layer import FineGrainedMoELayer
 from litemoe_rl.models.transformer import MoECausalLM
 from litemoe_rl.rl.grpo_dapo import (
@@ -17,6 +18,7 @@ from litemoe_rl.rl.grpo_dapo import (
     compute_group_advantages,
     compute_grpo_dapo_loss,
 )
+from litemoe_rl.rl.hf_moe_adapter import HFRouterReplayController, compute_topk_flip_rate, patch_hf_moe_grouped_gemm
 
 
 def _tiny_config(**overrides) -> MoEConfig:
@@ -193,3 +195,115 @@ def test_end_to_end_grpo_dapo_trainer_step_updates_policy():
     assert not torch.equal(model.embed_tokens.weight.detach(), before)
     assert metrics.kept_group_ratio == 1.0
     assert metrics.kl_div >= 0.0
+
+
+def test_hf_router_replay_controller_and_flip_rate():
+    class _MockTopKRouter(torch.nn.Module):
+        def __init__(self, hidden_dim: int = 32, num_experts: int = 16, top_k: int = 4) -> None:
+            super().__init__()
+            self.hidden_dim = hidden_dim
+            self.num_experts = num_experts
+            self.top_k = top_k
+            self.weight = torch.nn.Parameter(torch.randn(num_experts, hidden_dim) * 0.2)
+
+        def forward(self, hidden_states: torch.Tensor):
+            hs = hidden_states.reshape(-1, self.hidden_dim)
+            logits = torch.nn.functional.linear(hs, self.weight)
+            probs = torch.softmax(logits, dim=-1)
+            vals, idx = torch.topk(probs, self.top_k, dim=-1)
+            vals = vals / vals.sum(dim=-1, keepdim=True)
+            return logits, vals, idx
+
+    class _MockExperts(torch.nn.Module):
+        def __init__(self, hidden_dim: int = 32, inter_dim: int = 16, num_experts: int = 16) -> None:
+            super().__init__()
+            self.num_experts = num_experts
+            self.gate_up_proj = torch.nn.Parameter(torch.randn(num_experts, 2 * inter_dim, hidden_dim) * 0.05)
+            self.down_proj = torch.nn.Parameter(torch.randn(num_experts, hidden_dim, inter_dim) * 0.05)
+
+        def forward(self, hs: torch.Tensor, top_idx: torch.Tensor, top_w: torch.Tensor) -> torch.Tensor:
+            return loop_swiglu_moe(hs, self.gate_up_proj, self.down_proj, top_idx, top_w)
+
+    class _MockSparseBlock(torch.nn.Module):
+        def __init__(self) -> None:
+            super().__init__()
+            self.gate = _MockTopKRouter()
+            self.experts = _MockExperts()
+
+        def forward(self, x: torch.Tensor) -> torch.Tensor:
+            b, t, d = x.shape
+            flat = x.view(-1, d)
+            _, weights, idx = self.gate(flat)
+            return self.experts(flat, idx, weights).view(b, t, d)
+
+    set_global_seed(41)
+    block = _MockSparseBlock()
+    assert patch_hf_moe_grouped_gemm(block) == 1
+    ctrl = HFRouterReplayController(block)
+    assert len(ctrl.routers) == 1
+
+    x = torch.randn(3, 8, 32)
+    ctrl.set_mode("record")
+    _ = block(x)
+    trace = ctrl.snapshot_recorded()
+
+    with torch.no_grad():
+        block.gate.weight.add_(torch.randn_like(block.gate.weight) * 0.8)
+
+    mask = torch.ones(24)
+    ctrl.set_mode("measure", reference_indices=trace, token_mask=mask)
+    _ = block(x)
+    drifted_flip = ctrl.mean_flip_rate()
+    assert drifted_flip > 0.0
+
+    ctrl.set_mode("replay", reference_indices=trace, token_mask=mask, anchor_simplex=False)
+    replayed_out = block(x)
+    assert ctrl.mean_flip_rate() == 0.0
+    replayed_out.sum().backward()
+    assert block.gate.weight.grad is not None and block.gate.weight.grad.abs().sum().item() > 0.0
+
+    # Verify Partition-Function Cancellation null-space property: unselected experts get 0 grad without simplex anchor
+    chosen_set = set(trace[0].reshape(-1).tolist())
+    unselected = [e for e in range(16) if e not in chosen_set]
+    if unselected:
+        assert block.gate.weight.grad[unselected].abs().max().item() == 0.0
+
+    # With anchor_simplex=True, full-simplex router KL restores gradient coupling to all unselected experts
+    block.gate.weight.grad = None
+    ctrl.set_mode("replay", reference_indices=trace, token_mask=mask, anchor_simplex=True)
+    replayed_anchored = block(x)
+    (replayed_anchored.sum() + 0.1 * ctrl.total_router_kl(x.device)).backward()
+    if unselected:
+        assert block.gate.weight.grad[unselected].abs().sum().item() > 0.0
+
+    a = torch.tensor([[0, 1, 2, 3], [4, 5, 6, 7]])
+    b = torch.tensor([[0, 1, 8, 9], [4, 5, 6, 7]])
+    assert compute_topk_flip_rate(a, b) == pytest.approx(0.25)
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA BF16 Grouped GEMM test")
+def test_grouped_gemm_matches_loop_dispatch_on_cuda_bf16():
+    set_global_seed(53)
+    num_tokens, hidden_dim, inter_dim, num_experts, top_k = 84, 128, 64, 16, 4
+    x1 = torch.randn(num_tokens, hidden_dim, device="cuda", dtype=torch.bfloat16, requires_grad=True)
+    gup1 = (
+        torch.randn(num_experts, 2 * inter_dim, hidden_dim, device="cuda", dtype=torch.bfloat16) * 0.05
+    ).requires_grad_(True)
+    dn1 = (torch.randn(num_experts, hidden_dim, inter_dim, device="cuda", dtype=torch.bfloat16) * 0.05).requires_grad_(
+        True
+    )
+    idx = torch.randint(0, num_experts, (num_tokens, top_k), device="cuda")
+    wts = torch.softmax(torch.randn(num_tokens, top_k, device="cuda"), dim=-1).to(torch.bfloat16)
+
+    y_fused = fused_grouped_swiglu_moe(x1, gup1, dn1, idx, wts)
+    (y_fused.pow(2).sum()).backward()
+
+    x2 = x1.detach().clone().requires_grad_(True)
+    gup2 = gup1.detach().clone().requires_grad_(True)
+    dn2 = dn1.detach().clone().requires_grad_(True)
+    y_loop = loop_swiglu_moe(x2, gup2, dn2, idx, wts)
+    (y_loop.pow(2).sum()).backward()
+
+    assert torch.allclose(y_fused, y_loop, rtol=1e-2, atol=1e-2)
+    assert torch.allclose(x1.grad, x2.grad, rtol=2e-2, atol=2e-2)
+    assert torch.allclose(gup1.grad, gup2.grad, rtol=2e-2, atol=2e-2)

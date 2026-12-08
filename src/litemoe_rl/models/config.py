@@ -31,6 +31,7 @@ class MoEConfig:
     first_k_dense_replace: int = 1
     scoring_func: Literal["sigmoid", "softmax"] = "sigmoid"
     routed_scaling_factor: float = 1.0
+    dispatch_mode: Literal["auto", "grouped_mm", "loop"] = "auto"
 
     # Load-balancing & pre-training stability
     use_aux_loss_free: bool = True

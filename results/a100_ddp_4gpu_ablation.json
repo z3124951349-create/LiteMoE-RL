@@ -1,0 +1,188 @@
+{
+  "aux_loss_free": {
+    "world_size": 4,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "total_params": 379958016,
+    "micro_batch_size": 8,
+    "seq_len": 1024,
+    "global_tokens_per_step": 32768,
+    "use_aux_loss_free": true,
+    "steady_tok_per_sec": 199032.3,
+    "initial_lm_loss": 8.3478,
+    "final_lm_loss": 1.8285,
+    "initial_max_vio": 6.997,
+    "final_max_vio": 0.5221,
+    "history": [
+      {
+        "step": 1,
+        "lm_loss": 8.3478,
+        "z_loss": 12.8354,
+        "max_vio": 6.997,
+        "tok_per_sec": 173187.2
+      },
+      {
+        "step": 10,
+        "lm_loss": 5.9543,
+        "z_loss": 9.8307,
+        "max_vio": 7.0,
+        "tok_per_sec": 203312.0
+      },
+      {
+        "step": 20,
+        "lm_loss": 5.8696,
+        "z_loss": 5.3068,
+        "max_vio": 7.0,
+        "tok_per_sec": 207797.2
+      },
+      {
+        "step": 30,
+        "lm_loss": 5.6648,
+        "z_loss": 2.5867,
+        "max_vio": 6.6986,
+        "tok_per_sec": 208665.6
+      },
+      {
+        "step": 40,
+        "lm_loss": 4.469,
+        "z_loss": 11.1865,
+        "max_vio": 3.6874,
+        "tok_per_sec": 204999.2
+      },
+      {
+        "step": 50,
+        "lm_loss": 2.9562,
+        "z_loss": 11.6103,
+        "max_vio": 1.8307,
+        "tok_per_sec": 202098.8
+      },
+      {
+        "step": 60,
+        "lm_loss": 2.3787,
+        "z_loss": 10.7301,
+        "max_vio": 1.3521,
+        "tok_per_sec": 200605.0
+      },
+      {
+        "step": 70,
+        "lm_loss": 2.1396,
+        "z_loss": 10.5325,
+        "max_vio": 0.9148,
+        "tok_per_sec": 199924.2
+      },
+      {
+        "step": 80,
+        "lm_loss": 2.0137,
+        "z_loss": 10.5075,
+        "max_vio": 0.6131,
+        "tok_per_sec": 199632.8
+      },
+      {
+        "step": 90,
+        "lm_loss": 1.9187,
+        "z_loss": 10.6656,
+        "max_vio": 0.5162,
+        "tok_per_sec": 198876.9
+      },
+      {
+        "step": 100,
+        "lm_loss": 1.8285,
+        "z_loss": 10.0116,
+        "max_vio": 0.5221,
+        "tok_per_sec": 199032.3
+      }
+    ]
+  },
+  "unbalanced_no_bias": {
+    "world_size": 4,
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "total_params": 379958016,
+    "micro_batch_size": 8,
+    "seq_len": 1024,
+    "global_tokens_per_step": 32768,
+    "use_aux_loss_free": false,
+    "steady_tok_per_sec": 203166.9,
+    "initial_lm_loss": 8.3477,
+    "final_lm_loss": 1.8241,
+    "initial_max_vio": 6.9977,
+    "final_max_vio": 3.8827,
+    "history": [
+      {
+        "step": 1,
+        "lm_loss": 8.3477,
+        "z_loss": 12.8301,
+        "max_vio": 6.9977,
+        "tok_per_sec": 214864.3
+      },
+      {
+        "step": 10,
+        "lm_loss": 5.9545,
+        "z_loss": 9.7279,
+        "max_vio": 7.0,
+        "tok_per_sec": 214339.0
+      },
+      {
+        "step": 20,
+        "lm_loss": 5.8702,
+        "z_loss": 4.4631,
+        "max_vio": 7.0,
+        "tok_per_sec": 217508.5
+      },
+      {
+        "step": 30,
+        "lm_loss": 5.6724,
+        "z_loss": 2.1237,
+        "max_vio": 6.8646,
+        "tok_per_sec": 217961.6
+      },
+      {
+        "step": 40,
+        "lm_loss": 4.6174,
+        "z_loss": 6.6892,
+        "max_vio": 5.9834,
+        "tok_per_sec": 214571.1
+      },
+      {
+        "step": 50,
+        "lm_loss": 3.0887,
+        "z_loss": 10.2292,
+        "max_vio": 3.6812,
+        "tok_per_sec": 210586.6
+      },
+      {
+        "step": 60,
+        "lm_loss": 2.4283,
+        "z_loss": 9.3918,
+        "max_vio": 3.5184,
+        "tok_per_sec": 208187.9
+      },
+      {
+        "step": 70,
+        "lm_loss": 2.1609,
+        "z_loss": 8.9166,
+        "max_vio": 3.6506,
+        "tok_per_sec": 206493.0
+      },
+      {
+        "step": 80,
+        "lm_loss": 2.0338,
+        "z_loss": 9.0245,
+        "max_vio": 3.7588,
+        "tok_per_sec": 205216.7
+      },
+      {
+        "step": 90,
+        "lm_loss": 1.9235,
+        "z_loss": 8.9769,
+        "max_vio": 3.9003,
+        "tok_per_sec": 204264.2
+      },
+      {
+        "step": 100,
+        "lm_loss": 1.8241,
+        "z_loss": 8.4864,
+        "max_vio": 3.8827,
+        "tok_per_sec": 203166.9
+      }
+    ]
+  }
+}

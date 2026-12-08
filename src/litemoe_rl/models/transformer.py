@@ -187,6 +187,8 @@ class MoECausalLM(nn.Module):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
         elif isinstance(module, nn.Embedding):
             nn.init.normal_(module.weight, mean=0.0, std=0.02)
+        elif isinstance(module, FineGrainedMoELayer):
+            module.reset_expert_parameters()
 
     @property
     def moe_layer_indices(self) -> list[int]:
