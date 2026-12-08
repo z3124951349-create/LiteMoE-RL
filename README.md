@@ -1,6 +1,6 @@
 # LiteMoE-RL
 
-[![CI](https://img.shields.io/badge/CI-Pytest_%26_Ruff_Passing-brightgreen)](.github/workflows/ci.yml)
+[![CI](https://img.shields.io/badge/CI-Pytest_%26_Ruff_Passing-brightgreen)](https://github.com/z3124951349-create/LiteMoE-RL/actions)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c)](pyproject.toml)
 [![Hardware](https://img.shields.io/badge/Backend-Ascend_NPU_%7C_CUDA_%7C_CPU-orange)](src/litemoe_rl/distributed/backend.py)
@@ -12,10 +12,18 @@
 
 ---
 
+## Model & RLVR Architecture
+
+<p align="center">
+  <img src="assets/architecture.png" width="100%" alt="LiteMoE-RL Neural Backbone and Router-Replay RLVR Architecture" />
+</p>
+
+---
+
 ## Key Highlights
 
 - **Fine-Grained Shared + Routed MoE Architecture**
-  - Combines always-active shared SwiGLU experts with top-$k$ sigmoid/softmax routed experts and Grouped-Query Attention (GQA) with RoPE.
+  - Combines always-active shared SwiGLU experts with sparse Top-`k` sigmoid/softmax routed experts and Grouped-Query Attention (GQA) with RoPE.
   - **Auxiliary-Loss-Free Load Balancing**: Decouples routing selection (`scores + expert_bias`) from continuous gating weights (`unbiased scores`), dynamically updating per-expert routing biases without polluting language-modeling gradients, while tracking real-time load violation (`MaxVio`) and Router Z-Loss.
   - **Depth-Scaled Sandwich RMSNorm**: Pre- and post-sublayer RMSNorm with $1/\sqrt{l+1}$ depth residual scaling to prevent deep MoE pre-training loss spikes.
 - **MoE-Stabilized RLVR Post-Training (GRPO & DAPO)**
@@ -27,33 +35,35 @@
 
 ---
 
-## Architecture Overview
-
-```mermaid
-flowchart LR
-    subgraph Backbone["Fine-Grained MoE Causal LM"]
-        A["Token + RoPE GQA"] --> B["Depth-Scaled Sandwich RMSNorm"]
-        B --> C["Shared Experts + Top-K Routed Experts"]
-        C --> D["Aux-Loss-Free Dynamic Bias & Z-Loss"]
-    end
-    subgraph RLVR["GRPO / DAPO Post-Training"]
-        E["Group Rollout (G Completions)"] --> F["Verifiable Rule Reward & Zero-Var Filter"]
-        E --> G["Router Replay Cache (R3 Expert Indices)"]
-        F & G --> H["Token-Mean Asymmetric Clip-Higher + K3 KL"]
-    end
-    Backbone --> RLVR
-```
-
----
-
 ## Core Formulations
 
-1. **Auxiliary-Loss-Free Expert Selection & Unbiased Gating**:
-   $$S_{t,i} = \sigma(\mathbf{u}_t^\top \mathbf{e}_i), \quad \mathcal{T}_t = \operatorname{TopK}_i(S_{t,i} + b_i, k), \quad g_{t,i} = \frac{S_{t,i}}{\sum_{j \in \mathcal{T}_t} S_{t,j}} \quad (i \in \mathcal{T}_t)$$
-   Routing biases update without gradients via $b_i \leftarrow b_i + \gamma \cdot \operatorname{sign}(\bar{c} - c_i)$.
+### 1. Auxiliary-Loss-Free Expert Selection & Unbiased Gating
 
-2. **DAPO Token-Level Objective with MoE Router Replay (`R3`)**:
-   $$\mathcal{L}_{\text{DAPO}}(\theta) = -\frac{1}{\sum_{i,t} m_{i,t}} \sum_{i=1}^{G} \sum_{t=1}^{|o_i|} m_{i,t} \min\Big(r_{i,t}(\theta; \mathcal{T}^{\text{rollout}}_{i,t})\hat{A}_i,\; \operatorname{clip}\big(r_{i,t}(\theta; \mathcal{T}^{\text{rollout}}_{i,t}), 1-\varepsilon_{\text{low}}, 1+\varepsilon_{\text{high}}\big)\hat{A}_i\Big) + \beta D_{\text{KL}}^{\text{K3}}(\pi_\theta \| \pi_{\text{ref}})$$
+Expert selection shifts routing boundaries via dynamic biases $b_i$, whereas continuous gating weights $g_{t,i}$ use **unbiased** affinity scores $S_{t,i}$ so language-modeling gradients remain unpolluted:
+
+```math
+S_{t,i} = \sigma\!\left(\mathbf{u}_t^\top \mathbf{e}_i\right), \qquad \mathcal{T}_t = \mathrm{TopK}_i\!\left(S_{t,i} + b_i,\; k\right), \qquad g_{t,i} = \frac{S_{t,i}}{\sum_{j \in \mathcal{T}_t} S_{t,j}} \quad (i \in \mathcal{T}_t)
+```
+
+Routing biases update without gradients after each step according to per-expert token load $c_i$ and mean load $\bar{c}$:
+
+```math
+b_i \leftarrow b_i + \gamma \cdot \mathrm{sign}\!\left(\bar{c} - c_i\right)
+```
+
+### 2. DAPO Token-Level Objective with MoE Router Replay (`R3`)
+
+During multi-epoch RL policy optimization, cached rollout expert indices $\mathcal{T}^{\mathrm{R3}}_{i,t}$ lock the active experts per token while differentiating through actor gate probabilities, combined with asymmetric Clip-Higher and the non-negative K3 KL estimator:
+
+```math
+\mathcal{L}_{\mathrm{DAPO}}(\theta) = -\frac{1}{\sum_{i=1}^{G}\sum_{t=1}^{|o_i|} m_{i,t}} \sum_{i=1}^{G} \sum_{t=1}^{|o_i|} m_{i,t} \min\!\Big(r_{i,t}\!\left(\theta;\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right)\hat{A}_i,\; \mathrm{clip}\!\left(r_{i,t}\!\left(\theta;\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right),\, 1-\varepsilon_{\mathrm{low}},\, 1+\varepsilon_{\mathrm{high}}\right)\hat{A}_i\Big) + \beta\, D_{\mathrm{KL}}^{\mathrm{K3}}\!\left(\pi_\theta \,\|\, \pi_{\mathrm{ref}}\right)
+```
+
+where the importance-sampling ratio $r_{i,t}$ and per-token K3 KL divergence are evaluated in FP32 temperature precision:
+
+```math
+r_{i,t}\!\left(\theta;\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_\theta\!\left(o_{i,t} \mid q, o_{i,<t};\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) - \log \pi_{\mathrm{old}}\!\left(o_{i,t} \mid q, o_{i,<t}\right)\right), \qquad D_{\mathrm{KL}}^{\mathrm{K3}} = \exp(\Delta_{i,t}) - \Delta_{i,t} - 1
+```
 
 ---
 
@@ -112,6 +122,9 @@ python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml
 
 ```text
 LiteMoE-RL/
+├── assets/
+│   ├── architecture.png          # High-DPI Neural Backbone & RLVR Architecture Figure
+│   └── architecture.svg          # Vector Architecture Figure
 ├── configs/
 │   ├── pretrain_moe.yaml         # Fine-grained MoE architecture & Aux-Loss-Free hyperparameters
 │   └── grpo_dapo_moe.yaml        # GRPO/DAPO asymmetric clipping & Router Replay settings
