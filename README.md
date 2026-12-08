@@ -62,7 +62,7 @@ During multi-epoch RL policy optimization, cached rollout expert indices $\mathc
 where the importance-sampling ratio $r_{i,t}$ and per-token K3 KL divergence are evaluated in FP32 temperature precision:
 
 ```math
-r_{i,t}\!\left(\theta;\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_\theta\!\left(o_{i,t} \mid q, o_{i,<t};\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) - \log \pi_{\mathrm{old}}\!\left(o_{i,t} \mid q, o_{i,<t}\right)\right), \qquad D_{\mathrm{KL}}^{\mathrm{K3}} = \exp(\Delta_{i,t}) - \Delta_{i,t} - 1
+r_{i,t}\!\left(\theta;\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_\theta\!\left(o_{i,t} \mid q, o_{i, \lt t};\, \mathcal{T}^{\mathrm{R3}}_{i,t}\right) - \log \pi_{\mathrm{old}}\!\left(o_{i,t} \mid q, o_{i, \lt t}\right)\right), \qquad D_{\mathrm{KL}}^{\mathrm{K3}} = \exp(\Delta_{i,t}) - \Delta_{i,t} - 1
 ```
 
 ---
