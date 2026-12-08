@@ -24,7 +24,7 @@
   - **Depth-Scaled Sandwich RMSNorm**: Applies pre- and post-sublayer RMSNorm with $(l+1)^{-1/2}$ residual scaling.
 - **Simplex-Anchored Router Replay (`R3`) for Multi-Epoch MoE RLVR**
   - **Router Replay (`R3`)**: Records token-level `selected_experts` indices during rollout and locks the same active expert subset across multi-epoch `GRPO`/`DAPO` updates, eliminating discrete off-policy expert boundary flips (`0.00%` flip rate vs. `6.2%–13.8%` without replay on 256-expert MoE).
-  - **Full-Simplex Router KL Anchoring**: Resolves the partition-function cancellation pathology of top-`k` subset renormalization (where unselected $E-k$ expert logits fall into the policy gradient null space under unanchored replay) by regularizing the full $E$-way router distribution against $\pi_{\mathrm{ref}}$.
+  - **Full-Simplex Router KL Anchoring**: Resolves the partition-function cancellation pathology of Top-`k` subset renormalization (where unselected `E - k` expert logits fall into the policy gradient null space under unanchored replay) by regularizing the full `E`-way router distribution against the reference policy.
   - **Asymmetric Clip-Higher & FP32 Temperature Alignment**: Combines decoupled upper clipping (`clip_eps_low=0.20`, `clip_eps_high=0.28`), zero-variance group filtering ($\sigma_R = 0$), token-mean normalization, non-negative K3 KL, and FP32 temperature-scaled `log_softmax` (preventing up to `124.1%` BF16 spurious importance-ratio drift at $T=0.60$).
 - **HuggingFace Sparse MoE Adapter (`litemoe_rl.rl.hf_moe_adapter`)**
   - Drop-in `patch_hf_moe_grouped_gemm` and `HFRouterReplayController` enabling fused Grouped-GEMM execution and Simplex-Anchored `R3` on frontier open-weight MoE checkpoints (validated on `Qwen3.5-35B-A3B` with 40 layers and 256 routed experts per layer).
@@ -47,7 +47,7 @@ c_i = \sum_{r=1}^{W} c_i^{(r)}, \qquad b_i \leftarrow b_i + \gamma \cdot \mathrm
 
 ### 2. Simplex-Anchored Router Replay (`R3`) & Token-Level DAPO Objective
 
-When softmax router probabilities $p_{t,i}(\theta) = \exp(z_{t,i}) / \sum_{m=1}^{E} \exp(z_{t,m})$ are gathered on fixed rollout indices $\tau^{\mathrm{R3}}_{i,t}$ and renormalized over the top-$k$ subset, the global partition function $Z_E = \sum_{m=1}^{E}\exp(z_{t,m})$ cancels:
+When softmax router probabilities $`p_{t,i}(\theta) = \exp(z_{t,i}) / Z_E`$ are gathered on fixed rollout indices $`\tau^{\mathrm{R3}}_{i,t}`$ and renormalized over the Top-`k` subset, the global partition function $`Z_E = \sum_{m=1}^{E}\exp(z_{t,m})`$ cancels:
 
 ```math
 g_{t,i}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \frac{p_{t,i}(\theta)}{\sum_{j \in \tau^{\mathrm{R3}}_{i,t}} p_{t,j}(\theta)} = \frac{\exp(z_{t,i}(\theta))}{\sum_{j \in \tau^{\mathrm{R3}}_{i,t}} \exp(z_{t,j}(\theta))} \quad \Longrightarrow \quad \frac{\partial g_{t,i}}{\partial z_{t,u}} \equiv 0 \;\;\forall\, u \notin \tau^{\mathrm{R3}}_{i,t}
