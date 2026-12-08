@@ -1,313 +1,349 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 672" width="1280" height="672">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 668" width="1280" height="668">
 <defs>
   <style>
     .sans { font-family: 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #1E293B; }
     .sans-b { font-family: 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-weight: 600; fill: #0F172A; }
-    .sans-sm { font-family: 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 10.2px; fill: #475569; }
+    .sans-sm { font-family: 'Inter', -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; font-size: 10.0px; fill: #475569; }
     .math { font-family: 'Times New Roman', 'STIX Two Math', Georgia, serif; font-style: italic; fill: #0F172A; }
     .math-rm { font-family: 'Times New Roman', 'STIX Two Math', Georgia, serif; font-style: normal; fill: #0F172A; }
     .caption { font-family: 'Times New Roman', Georgia, serif; font-size: 14.5px; fill: #0F172A; }
   </style>
-  <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
-    <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#1E293B"/>
+
+  <filter id="soft-shadow" x="-8%" y="-8%" width="116%" height="120%">
+    <feDropShadow dx="0" dy="1.2" stdDeviation="1.2" flood-color="#0F172A" flood-opacity="0.055"/>
+  </filter>
+
+  <linearGradient id="grad-blue" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F5F9FF"/>
+    <stop offset="100%" stop-color="#E6F0FA"/>
+  </linearGradient>
+  <linearGradient id="grad-sage" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#F2FAF5"/>
+    <stop offset="100%" stop-color="#E2F2E9"/>
+  </linearGradient>
+  <linearGradient id="grad-amber" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FFFBF5"/>
+    <stop offset="100%" stop-color="#FDEEE0"/>
+  </linearGradient>
+  <linearGradient id="grad-norm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FAFBFD"/>
+    <stop offset="100%" stop-color="#EEF2F6"/>
+  </linearGradient>
+
+  <marker id="arr-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+    <path d="M 0.5 1.6 L 9 5 L 0.5 8.4 z" fill="#1E293B"/>
   </marker>
-  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
-    <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#475569"/>
+  <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto">
+    <path d="M 0.5 1.6 L 9 5 L 0.5 8.4 z" fill="#475569"/>
   </marker>
-  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
-    <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#2B5B84"/>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+    <path d="M 0.5 1.6 L 9 5 L 0.5 8.4 z" fill="#2B5B84"/>
   </marker>
-  <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
-    <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#2D6A4F"/>
+  <marker id="arr-sage" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+    <path d="M 0.5 1.6 L 9 5 L 0.5 8.4 z" fill="#2D6A4F"/>
   </marker>
-  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.0" markerHeight="6.0" orient="auto">
-    <path d="M 0.5 1.5 L 9 5 L 0.5 8.5 z" fill="#C05621"/>
+  <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="5.8" markerHeight="5.8" orient="auto">
+    <path d="M 0.5 1.6 L 9 5 L 0.5 8.4 z" fill="#C05621"/>
   </marker>
 </defs>
-<rect x="0" y="0" width="1280" height="672" fill="#FFFFFF"/>
-<rect x="20" y="68" width="548" height="498" rx="6" fill="#FAFBFD" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
-<rect x="70" y="96" width="486" height="266" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-<rect x="70" y="376" width="486" height="178" rx="4" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
-<text x="72" y="86" text-anchor="start" class="sans-sm" font-size="9.8" fill="#64748B">MoECausalLM &#183; Depth-Scaled Sandwich Norm</text>
-<text x="556" y="86" text-anchor="end" class="sans-sm" font-weight="600" fill="#334155">Layer <tspan class="math" font-size="11.5">l</tspan> &#8712; {1, &#8230;, <tspan class="math" font-size="11.5">L</tspan>}</text>
-<rect x="210.0" y="586.0" width="16.0" height="15.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="226.0" y="586.0" width="16.0" height="15.0" fill="#DCE8F5" stroke="#334155" stroke-width="0.9"/>
-<rect x="242.0" y="586.0" width="16.0" height="15.0" fill="#B8D0EB" stroke="#334155" stroke-width="0.9"/>
-<rect x="258.0" y="586.0" width="16.0" height="15.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="274.0" y="586.0" width="16.0" height="15.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="290.0" y="586.0" width="16.0" height="15.0" fill="#DCE8F5" stroke="#334155" stroke-width="0.9"/>
-<rect x="306.0" y="586.0" width="16.0" height="15.0" fill="#B8D0EB" stroke="#334155" stroke-width="0.9"/>
-<rect x="322.0" y="586.0" width="16.0" height="15.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<text x="274" y="619" text-anchor="middle" class="sans" font-size="11.5">Input States <tspan class="math" font-size="13">h</tspan><tspan class="math-rm" dy="-5" font-size="9.2">(<tspan class="math">l</tspan>&#8722;1)</tspan><tspan dy="5" class="math-rm" font-size="11.5"> &#8712; &#8477;</tspan><tspan dy="-5" class="math" font-size="9.2">B&#215;T&#215;d</tspan></text>
-<rect x="166" y="16" width="238" height="36" rx="4" fill="#EBF2FA" stroke="#2B5B84" stroke-width="1.3"/>
-<rect x="176.0" y="26.0" width="11.0" height="16.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="187.0" y="26.0" width="11.0" height="16.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="198.0" y="26.0" width="11.0" height="16.0" fill="#60A5FA" stroke="#334155" stroke-width="0.9"/>
-<rect x="209.0" y="26.0" width="11.0" height="16.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="220.0" y="26.0" width="11.0" height="16.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<text x="320" y="31" text-anchor="middle" class="sans-b" font-size="11">FinalNorm &#8594; LM Head</text>
-<text x="320" y="45" text-anchor="middle" class="sans-sm">FP32 Logits <tspan class="math" font-size="11">z</tspan> / <tspan class="math" font-size="11">&#964;</tspan></text>
-<path d="M 274.0,586.0 L 274.0,577.0 Q 274.0,572.0 269.0,572.0 L 52.0,572.0 Q 47.0,572.0 47.0,567.0 L 47.0,405.0" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
-<path d="M 274.0,572.0 L 305.0,572.0 Q 310.0,572.0 310.0,567.0 L 310.0,550.0" fill="none" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)"/>
-<circle cx="274" cy="572" r="2.5" fill="#1E293B"/>
-<line x1="47.0" y1="383.0" x2="47.0" y2="124.0" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
-<path d="M 47.0,102.0 L 47.0,39.0 Q 47.0,34.0 52.0,34.0 L 164.0,34.0" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
-<text x="35" y="268" text-anchor="middle" class="sans-sm" transform="rotate(-90 35 268)">Residual Stream</text>
-<rect x="236" y="524" width="148" height="24" rx="3.5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
-<text x="310" y="540" text-anchor="middle" class="sans-b" font-size="10.8">Pre-RMSNorm</text>
-<path d="M 310.0,524.0 L 310.0,517.0 Q 310.0,512.0 305.0,512.0 L 175.0,512.0 Q 170.0,512.0 170.0,507.0 L 170.0,500.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<path d="M 310.0,524.0 L 310.0,512.0 L 310.0,512.0 L 310.0,500.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<path d="M 310.0,524.0 L 310.0,517.0 Q 310.0,512.0 315.0,512.0 L 445.0,512.0 Q 450.0,512.0 450.0,507.0 L 450.0,500.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<rect x="130.0" y="462.0" width="86.0" height="30.0" rx="3.5" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="127.0" y="465.0" width="86.0" height="30.0" rx="3.5" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="124.0" y="468.0" width="86.0" height="30.0" rx="3.5" fill="#EBF2FA" stroke="#2B5B84" stroke-width="1.25"/>
-<text x="167" y="487" text-anchor="middle" class="sans-b" font-size="10.5"><tspan class="math" font-size="12">Q</tspan> (<tspan class="math">H</tspan><tspan dy="3" font-size="8.5">q</tspan><tspan dy="-3">) &#183; RoPE</tspan></text>
-<rect x="270.0" y="465.0" width="86.0" height="30.0" rx="3.5" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="267.0" y="468.0" width="86.0" height="30.0" rx="3.5" fill="#EBF2FA" stroke="#2B5B84" stroke-width="1.25"/>
-<text x="310" y="487" text-anchor="middle" class="sans-b" font-size="10.5"><tspan class="math" font-size="12">K</tspan> (<tspan class="math">H</tspan><tspan dy="3" font-size="8.5">kv</tspan><tspan dy="-3">) &#183; RoPE</tspan></text>
-<rect x="410.0" y="465.0" width="86.0" height="30.0" rx="3.5" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
-<rect x="407.0" y="468.0" width="86.0" height="30.0" rx="3.5" fill="#F1F5F9" stroke="#475569" stroke-width="1.25"/>
-<text x="450" y="487" text-anchor="middle" class="sans-b" font-size="10.5"><tspan class="math" font-size="12">V</tspan> (<tspan class="math">H</tspan><tspan dy="3" font-size="8.5">kv</tspan><tspan dy="-3"> Heads)</tspan></text>
-<path d="M 170.0,462.0 L 170.0,459.0 Q 170.0,456.0 173.0,456.0 L 255.0,456.0 Q 258.0,456.0 258.0,453.0 L 258.0,450.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<path d="M 310.0,462.0 L 310.0,456.0 L 310.0,456.0 L 310.0,450.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<path d="M 450.0,462.0 L 450.0,459.0 Q 450.0,456.0 447.0,456.0 L 365.0,456.0 Q 362.0,456.0 362.0,453.0 L 362.0,450.0" fill="none" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<rect x="204" y="414" width="216" height="34" rx="3.5" fill="#EBF2FA" stroke="#2B5B84" stroke-width="1.3"/>
-<rect x="214.0" y="420.0" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="219.5" y="420.0" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="225.0" y="420.0" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="230.5" y="420.0" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="214.0" y="425.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="219.5" y="425.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="225.0" y="425.5" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="230.5" y="425.5" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="214.0" y="431.0" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="219.5" y="431.0" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="225.0" y="431.0" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="230.5" y="431.0" width="5.5" height="5.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.5"/>
-<rect x="214.0" y="436.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="219.5" y="436.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="225.0" y="436.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<rect x="230.5" y="436.5" width="5.5" height="5.5" fill="#3B6E9C" stroke="#64748B" stroke-width="0.5"/>
-<text x="328" y="435" text-anchor="middle" class="sans-b" font-size="11">Grouped-Query Attention</text>
-<path d="M 310.0,414.0 L 310.0,399.0 Q 310.0,394.0 305.0,394.0 L 226.0,394.0" fill="none" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<rect x="128" y="382.0" width="96" height="24" rx="3.5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
-<text x="176" y="398.0" text-anchor="middle" class="sans-b" font-size="10.2">Post-RMSNorm</text>
-<line x1="128" y1="394.0" x2="106.5" y2="394.0" stroke="#2B5B84" stroke-width="1.35"/>
-<circle cx="95.0" cy="394.0" r="11.5" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.2"/>
-<text x="95" y="398.0" text-anchor="middle" class="math" font-size="11.5">&#945;<tspan dy="2.5" font-size="8.5">l</tspan></text>
-<line x1="83.5" y1="394.0" x2="58.5" y2="394.0" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<circle cx="47.0" cy="394.0" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="42.0" y1="394.0" x2="52.0" y2="394.0" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="47.0" y1="389.0" x2="47.0" y2="399.0" stroke="#1E293B" stroke-width="1.35"/>
-<text x="112" y="419.0" text-anchor="middle" class="sans-sm" font-size="9.5"><tspan class="math">&#945;</tspan><tspan dy="2" font-size="7.5" class="math">l</tspan><tspan dy="-2"> = 1/&#8730;(<tspan class="math">l</tspan>+1)</tspan></text>
-<circle cx="47.0" cy="368" r="2.5" fill="#1E293B"/>
-<path d="M 47.0,368.0 L 305.0,368.0 Q 310.0,368.0 310.0,363.0 L 310.0,356.0" fill="none" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)"/>
-<rect x="236" y="330" width="148" height="24" rx="3.5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
-<text x="310" y="346" text-anchor="middle" class="sans-b" font-size="10.8">Pre-RMSNorm</text>
-<path d="M 310.0,330.0 L 310.0,321.0 Q 310.0,316.0 305.0,316.0 L 135.0,316.0 Q 130.0,316.0 130.0,311.0 L 130.0,272.0" fill="none" stroke="#2D6A4F" stroke-width="1.35" marker-end="url(#arr-sage)"/>
-<path d="M 310.0,316.0 L 373.0,316.0 Q 378.0,316.0 378.0,311.0 L 378.0,304.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
-<circle cx="310" cy="316" r="2.4" fill="#334155"/>
-<rect x="84" y="180" width="92" height="90" rx="4" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="1.4"/>
-<polygon points="120.8,227.0 139.2,227.0 147.2,214.3 112.8,214.3" fill="#CBE5D8" stroke="#2D6A4F" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="112.8,209.7 147.2,209.7 139.2,197.0 120.8,197.0" fill="#CBE5D8" stroke="#2D6A4F" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="130" y="247" text-anchor="middle" class="sans-b" font-size="10.2" fill="#1B4332">Shared <tspan class="math" fill="#1B4332" font-size="11.5">E</tspan><tspan dy="2.5" font-size="8" class="math" fill="#1B4332">s</tspan></text>
-<text x="130" y="261" text-anchor="middle" class="sans-sm" font-size="9.0" fill="#2D6A4F">Always Active</text>
-<rect x="212" y="258" width="330" height="44" rx="4" fill="#FFF8F1" stroke="#C05621" stroke-width="1.35"/>
-<text x="224" y="276" text-anchor="start" class="sans-b" font-size="10.5" fill="#7C2D12">Router: <tspan class="math-rm">TopK</tspan>(<tspan class="math">S</tspan><tspan dy="2.5" font-size="8" class="math">t,i</tspan><tspan dy="-2.5"> + </tspan><tspan class="math">b</tspan><tspan dy="2.5" font-size="8" class="math">i</tspan><tspan dy="-2.5">)</tspan></text>
-<text x="224" y="293" text-anchor="start" class="sans-sm" font-size="9.3" fill="#9A3412">Unbiased gate <tspan class="math">g</tspan><tspan dy="2" font-size="7.5" class="math">t,i</tspan><tspan dy="-2"> &#8733; &#963;(</tspan><tspan class="math">u</tspan><tspan dy="2" font-size="7.5" class="math">t</tspan><tspan dy="-6" font-size="7.5">&#8868;</tspan><tspan dy="4" class="math">e</tspan><tspan dy="2" font-size="7.5" class="math">i</tspan><tspan dy="-2">)</tspan></text>
-<line x1="462" y1="295" x2="534" y2="295" stroke="#94A3B8" stroke-width="0.9"/>
-<rect x="466" y="286" width="7.5" height="9" fill="#CBD5E1"/>
-<rect x="477" y="268" width="7.5" height="27" fill="#C05621"/>
-<rect x="488" y="283" width="7.5" height="12" fill="#CBD5E1"/>
-<rect x="499" y="288" width="7.5" height="7" fill="#CBD5E1"/>
-<rect x="510" y="271" width="7.5" height="24" fill="#C05621"/>
-<rect x="521" y="285" width="7.5" height="10" fill="#CBD5E1"/>
-<rect x="210.0" y="180" width="48.0" height="58" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
-<polygon points="227.4,211.7 240.6,211.7 246.3,202.6 221.7,202.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="221.7,199.4 246.3,199.4 240.6,190.3 227.4,190.3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="234.0" y="230" text-anchor="middle" class="sans-sm" font-size="10" fill="#94A3B8"><tspan class="math" font-size="11" fill="#94A3B8">E</tspan><tspan dy="2.5" font-size="8" fill="#94A3B8">1</tspan></text>
-<rect x="266.5" y="180" width="48.0" height="58" rx="3.5" fill="#FDF0E6" stroke="#C05621" stroke-width="1.6"/>
-<polygon points="283.7,212.0 297.3,212.0 303.2,202.7 277.8,202.7" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="277.8,199.3 303.2,199.3 297.3,190.0 283.7,190.0" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="290.5" y="230" text-anchor="middle" class="sans-b" font-size="10.2" fill="#7C2D12"><tspan class="math" font-size="11.5" fill="#7C2D12">E</tspan><tspan dy="2.5" font-size="8" fill="#7C2D12">2</tspan></text>
-<line x1="290.5" y1="258" x2="290.5" y2="240" stroke="#C05621" stroke-width="1.45" marker-end="url(#arr-amber)"/>
-<rect x="323.0" y="180" width="48.0" height="58" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
-<polygon points="340.4,211.7 353.6,211.7 359.3,202.6 334.7,202.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="334.7,199.4 359.3,199.4 353.6,190.3 340.4,190.3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="347.0" y="230" text-anchor="middle" class="sans-sm" font-size="10" fill="#94A3B8"><tspan class="math" font-size="11" fill="#94A3B8">E</tspan><tspan dy="2.5" font-size="8" fill="#94A3B8">3</tspan></text>
-<rect x="379.5" y="180" width="48.0" height="58" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
-<polygon points="396.9,211.7 410.1,211.7 415.8,202.6 391.2,202.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="391.2,199.4 415.8,199.4 410.1,190.3 396.9,190.3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="403.5" y="230" text-anchor="middle" class="sans-sm" font-size="10" fill="#94A3B8"><tspan class="math" font-size="11" fill="#94A3B8">E</tspan><tspan dy="2.5" font-size="8" fill="#94A3B8">4</tspan></text>
-<rect x="436.0" y="180" width="48.0" height="58" rx="3.5" fill="#FDF0E6" stroke="#C05621" stroke-width="1.6"/>
-<polygon points="453.2,212.0 466.8,212.0 472.8,202.7 447.2,202.7" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="447.2,199.3 472.8,199.3 466.8,190.0 453.2,190.0" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="460.0" y="230" text-anchor="middle" class="sans-b" font-size="10.2" fill="#7C2D12"><tspan class="math" font-size="11.5" fill="#7C2D12">E</tspan><tspan dy="2.5" font-size="8" fill="#7C2D12">5</tspan></text>
-<line x1="460.0" y1="258" x2="460.0" y2="240" stroke="#C05621" stroke-width="1.45" marker-end="url(#arr-amber)"/>
-<rect x="492.5" y="180" width="48.0" height="58" rx="3.5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
-<polygon points="509.9,211.7 523.1,211.7 528.8,202.6 504.2,202.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<polygon points="504.2,199.4 528.8,199.4 523.1,190.3 509.9,190.3" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
-<text x="516.5" y="230" text-anchor="middle" class="sans-sm" font-size="10" fill="#94A3B8"><tspan class="math" font-size="11" fill="#94A3B8">E</tspan><tspan dy="2.5" font-size="8" fill="#94A3B8">6</tspan></text>
-<path d="M 130.0,180.0 L 130.0,152.0 Q 130.0,147.0 135.0,147.0 L 248.0,147.0" fill="none" stroke="#2D6A4F" stroke-width="1.4" marker-end="url(#arr-sage)"/>
-<path d="M 460.0,180.0 L 460.0,152.0 Q 460.0,147.0 455.0,147.0 L 272.0,147.0" fill="none" stroke="#C05621" stroke-width="1.4" marker-end="url(#arr-amber)"/>
-<line x1="290.5" y1="180" x2="290.5" y2="147.0" stroke="#C05621" stroke-width="1.4"/>
-<circle cx="290.5" cy="147.0" r="2.6" fill="#C05621"/>
-<text x="303.5" y="170" class="math" font-size="10.5" fill="#9A3412">&#215;g<tspan dy="2" font-size="7.5">2</tspan></text>
-<text x="473.0" y="170" class="math" font-size="10.5" fill="#9A3412">&#215;g<tspan dy="2" font-size="7.5">5</tspan></text>
-<circle cx="260.0" cy="147.0" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="255.0" y1="147.0" x2="265.0" y2="147.0" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="260.0" y1="142.0" x2="260.0" y2="152.0" stroke="#1E293B" stroke-width="1.35"/>
-<rect x="364" y="103" width="178" height="26" rx="3.5" fill="#FFFBEB" stroke="#D97706" stroke-width="1.0" stroke-dasharray="3,2"/>
-<text x="453" y="120" text-anchor="middle" class="sans-sm" font-size="9.6" fill="#92400E">Bias <tspan class="math" fill="#92400E">&#916;b</tspan><tspan dy="2" font-size="7.5" class="math" fill="#92400E">i</tspan><tspan dy="-2"> = </tspan><tspan class="math" fill="#92400E">&#947;</tspan> sign(<tspan class="math" fill="#92400E">c</tspan><tspan class="math" fill="#92400E"> &#8722; c</tspan><tspan dy="2" font-size="7.5" class="math" fill="#92400E">i</tspan><tspan dy="-2">) (no-grad)</tspan></text>
-<line x1="454.6" y1="113.8" x2="459.3" y2="113.8" stroke="#92400E" stroke-width="0.95"/>
-<path d="M 542.0,116.0 L 546.0,116.0 Q 550.0,116.0 550.0,120.0 L 550.0,267.0 Q 550.0,270.0 547.0,270.0 L 544.0,270.0" fill="none" stroke="#D97706" stroke-width="1.15" stroke-dasharray="3,2" marker-end="url(#arr-amber)"/>
-<path d="M 260.0,136.5 L 260.0,118.0 Q 260.0,113.0 255.0,113.0 L 226.0,113.0" fill="none" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<rect x="128" y="101.0" width="96" height="24" rx="3.5" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
-<text x="176" y="117.0" text-anchor="middle" class="sans-b" font-size="10.2">Post-RMSNorm</text>
-<line x1="128" y1="113.0" x2="106.5" y2="113.0" stroke="#2B5B84" stroke-width="1.35"/>
-<circle cx="95.0" cy="113.0" r="11.5" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.2"/>
-<text x="95" y="117.0" text-anchor="middle" class="math" font-size="11.5">&#945;<tspan dy="2.5" font-size="8.5">l</tspan></text>
-<line x1="83.5" y1="113.0" x2="58.5" y2="113.0" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<circle cx="47.0" cy="113.0" r="10.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="42.0" y1="113.0" x2="52.0" y2="113.0" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="47.0" y1="108.0" x2="47.0" y2="118.0" stroke="#1E293B" stroke-width="1.35"/>
-<rect x="630" y="68" width="630" height="498" rx="6" fill="#FAFBFD" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="5,4"/>
-<text x="644" y="86" text-anchor="start" class="sans-sm" font-size="9.8" fill="#64748B">On-Policy Group Rollout &amp; Multi-Epoch Replay</text>
-<text x="1248" y="86" text-anchor="end" class="sans-sm" font-weight="600" fill="#334155">Runtime: Ascend NPU (HCCL) &#183; CUDA (NCCL)</text>
-<rect x="658.0" y="149.0" width="12.0" height="14.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="670.0" y="149.0" width="12.0" height="14.0" fill="#94A3B8" stroke="#334155" stroke-width="0.9"/>
-<rect x="682.0" y="149.0" width="12.0" height="14.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="694.0" y="149.0" width="12.0" height="14.0" fill="#94A3B8" stroke="#334155" stroke-width="0.9"/>
-<text x="682" y="177" text-anchor="middle" class="sans-sm" font-size="9.8">Prompt <tspan class="math" font-size="11.5">q</tspan></text>
-<line x1="708" y1="156" x2="726" y2="156" stroke="#1E293B" stroke-width="1.35" marker-end="url(#arr-dark)"/>
-<rect x="736.0" y="108.0" width="122.0" height="78.0" rx="3.5" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="732.0" y="112.0" width="122.0" height="78.0" rx="3.5" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="728.0" y="116.0" width="122.0" height="78.0" rx="3.5" fill="#EBF2FA" stroke="#2B5B84" stroke-width="1.25"/>
-<rect x="740" y="154" width="98" height="13" rx="2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.8"/>
-<text x="789" y="164" text-anchor="middle" class="sans-sm" font-size="8.8">RoPE GQA</text>
-<rect x="740" y="136" width="98" height="14" rx="2" fill="#FDF0E6" stroke="#C05621" stroke-width="0.9"/>
-<text x="789" y="146" text-anchor="middle" class="sans-sm" font-size="8.8" fill="#7C2D12">MoE Layer</text>
-<text x="789" y="129" text-anchor="middle" class="sans-b" font-size="10.8" fill="#1E3A8A">Rollout <tspan class="math" font-size="12.5" fill="#1E3A8A">&#960;</tspan><tspan dy="2.5" font-size="8.5" fill="#1E3A8A">old</tspan></text>
-<text x="789" y="184" text-anchor="middle" class="sans-sm" font-size="9.0">FP32 Log-Probs</text>
-<line x1="858" y1="156" x2="878" y2="156" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<rect x="880" y="100" width="222" height="112" rx="4" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.1"/>
-<text x="991" y="115" text-anchor="middle" class="sans-b" font-size="10.2">Group Rollouts {<tspan class="math" font-size="11.5">o</tspan><tspan dy="2" font-size="8">1</tspan><tspan dy="-2">, &#8230;, </tspan><tspan class="math" font-size="11.5">o</tspan><tspan dy="2" font-size="8" class="math">G</tspan><tspan dy="-2">}</tspan></text>
+<rect x="0" y="0" width="1280" height="668" fill="#FFFFFF"/>
+<rect x="24" y="72" width="544" height="492" rx="7" fill="#F9FBFE" stroke="#94A3B8" stroke-width="1.25" stroke-dasharray="5,3.5"/>
+<rect x="518" y="61" width="38" height="21" rx="10.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="537" y="75.5" text-anchor="middle" class="math-rm" font-size="11.5" font-weight="600" fill="#1E293B">&#215; <tspan class="math">L</tspan></text>
+<rect x="72" y="88" width="482" height="266" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+<rect x="72" y="366" width="482" height="186" rx="5" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.0"/>
+<rect x="212.0" y="584.0" width="128.0" height="15.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="212.0" y="584.0" width="16.0" height="15.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="228.0" y="584.0" width="16.0" height="15.0" fill="#DCE8F5" stroke="#334155" stroke-width="0.8"/>
+<rect x="244.0" y="584.0" width="16.0" height="15.0" fill="#B8D0EB" stroke="#334155" stroke-width="0.8"/>
+<rect x="260.0" y="584.0" width="16.0" height="15.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="276.0" y="584.0" width="16.0" height="15.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="292.0" y="584.0" width="16.0" height="15.0" fill="#DCE8F5" stroke="#334155" stroke-width="0.8"/>
+<rect x="308.0" y="584.0" width="16.0" height="15.0" fill="#B8D0EB" stroke="#334155" stroke-width="0.8"/>
+<rect x="324.0" y="584.0" width="16.0" height="15.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<text x="276" y="617" text-anchor="middle" class="math" font-size="13">h<tspan class="math-rm" dy="-5" font-size="9.2">(<tspan class="math">l</tspan>&#8722;1)</tspan><tspan dy="5" class="math-rm" font-size="12"> &#8712; &#8477;</tspan><tspan dy="-5" class="math" font-size="9.2">B&#215;T&#215;d</tspan></text>
+<rect x="174" y="16" width="222" height="34" rx="4.5" fill="url(#grad-blue)" stroke="#2B5B84" stroke-width="1.3" filter="url(#soft-shadow)"/>
+<rect x="184.0" y="25.0" width="52.5" height="16.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="184.0" y="25.0" width="10.5" height="16.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="194.5" y="25.0" width="10.5" height="16.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="205.0" y="25.0" width="10.5" height="16.0" fill="#60A5FA" stroke="#334155" stroke-width="0.8"/>
+<rect x="215.5" y="25.0" width="10.5" height="16.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="226.0" y="25.0" width="10.5" height="16.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<text x="318" y="37" text-anchor="middle" class="sans-b" font-size="10.8">RMSNorm &#8594; LM Head (<tspan class="math" font-size="11.5">z</tspan>/<tspan class="math" font-size="11.5">&#964;</tspan>)</text>
+<path d="M 276.0,584.0 L 276.0,575.0 Q 276.0,570.0 271.0,570.0 L 54.0,570.0 Q 49.0,570.0 49.0,565.0 L 49.0,395.0" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
+<path d="M 276.0,570.0 L 307.0,570.0 Q 312.0,570.0 312.0,565.0 L 312.0,546.0" fill="none" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<circle cx="276" cy="570" r="2.4" fill="#1E293B"/>
+<line x1="49.0" y1="373.0" x2="49.0" y2="118.0" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
+<path d="M 49.0,96.0 L 49.0,38.0 Q 49.0,33.0 54.0,33.0 L 172.0,33.0" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
+<rect x="242" y="522" width="140" height="22" rx="4" fill="url(#grad-norm)" stroke="#64748B" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="312" y="537" text-anchor="middle" class="sans-b" font-size="10.4">RMSNorm</text>
+<path d="M 312.0,522.0 L 312.0,516.0 Q 312.0,511.0 307.0,511.0 L 177.0,511.0 Q 172.0,511.0 172.0,506.0 L 172.0,501.0" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+<path d="M 312.0,522.0 L 312.0,511.0 L 312.0,511.0 L 312.0,501.0" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+<path d="M 312.0,522.0 L 312.0,516.0 Q 312.0,511.0 317.0,511.0 L 447.0,511.0 Q 452.0,511.0 452.0,506.0 L 452.0,501.0" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+<circle cx="312" cy="511" r="2.2" fill="#475569"/>
+<rect x="135.6" y="467.4" width="80.0" height="26.0" rx="4" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
+<rect x="132.8" y="470.2" width="80.0" height="26.0" rx="4" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
+<rect x="130.0" y="473.0" width="80.0" height="26.0" rx="4" fill="url(#grad-blue)" stroke="#2B5B84" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<text x="170" y="490" text-anchor="middle" class="math" font-size="11.5">W<tspan dy="2.5" font-size="8" class="math-rm">Q</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5"> (</tspan>H<tspan dy="2.5" font-size="8" class="math-rm">q</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5">)</tspan></text>
+<rect x="274.8" y="470.2" width="80.0" height="26.0" rx="4" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
+<rect x="272.0" y="473.0" width="80.0" height="26.0" rx="4" fill="url(#grad-blue)" stroke="#2B5B84" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<text x="312" y="490" text-anchor="middle" class="math" font-size="11.5">W<tspan dy="2.5" font-size="8" class="math-rm">K</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5"> (</tspan>H<tspan dy="2.5" font-size="8" class="math-rm">kv</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5">)</tspan></text>
+<rect x="414.8" y="470.2" width="80.0" height="26.0" rx="4" fill="#F8FAFC" stroke="#475569" stroke-width="1.25"/>
+<rect x="412.0" y="473.0" width="80.0" height="26.0" rx="4" fill="url(#grad-norm)" stroke="#475569" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<text x="452" y="490" text-anchor="middle" class="math" font-size="11.5">W<tspan dy="2.5" font-size="8" class="math-rm">V</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5"> (</tspan>H<tspan dy="2.5" font-size="8" class="math-rm">kv</tspan><tspan dy="-2.5" class="sans-sm" font-style="normal" font-size="9.5">)</tspan></text>
+<line x1="172" y1="470" x2="172" y2="446" stroke="#2B5B84" stroke-width="1.2"/>
+<g transform="translate(172.0,456.0)"><rect x="-27" y="-9.5" width="54" height="19" rx="9.5" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.15" filter="url(#soft-shadow)"/><path d="M -18.5,2.5 A 4.5,4.5 0 1,1 -12.5,-2.2" fill="none" stroke="#2B5B84" stroke-width="1.15" stroke-linecap="round"/><polygon points="-12.2,-4.3 -9.8,-1.2 -13.6,-1.1" fill="#2B5B84"/><text x="4.5" y="3.5" text-anchor="middle" class="sans-b" font-size="9.0" fill="#1E3A5F">RoPE</text></g>
+<path d="M 172.0,446.0 L 172.0,443.5 Q 172.0,441.0 174.5,441.0 L 256.5,441.0 Q 260.0,441.0 260.0,437.5 L 260.0,432.0" fill="none" stroke="#2B5B84" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+<line x1="312" y1="470" x2="312" y2="432" stroke="#2B5B84" stroke-width="1.2" marker-end="url(#arr-blue)"/>
+<g transform="translate(312.0,456.0)"><rect x="-27" y="-9.5" width="54" height="19" rx="9.5" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.15" filter="url(#soft-shadow)"/><path d="M -18.5,2.5 A 4.5,4.5 0 1,1 -12.5,-2.2" fill="none" stroke="#2B5B84" stroke-width="1.15" stroke-linecap="round"/><polygon points="-12.2,-4.3 -9.8,-1.2 -13.6,-1.1" fill="#2B5B84"/><text x="4.5" y="3.5" text-anchor="middle" class="sans-b" font-size="9.0" fill="#1E3A5F">RoPE</text></g>
+<path d="M 452.0,470.0 L 452.0,444.5 Q 452.0,441.0 448.5,441.0 L 367.5,441.0 Q 364.0,441.0 364.0,437.5 L 364.0,432.0" fill="none" stroke="#475569" stroke-width="1.2" marker-end="url(#arr-slate)"/>
+<rect x="206" y="398" width="214" height="32" rx="4" fill="url(#grad-blue)" stroke="#2B5B84" stroke-width="1.3" filter="url(#soft-shadow)"/>
+<rect x="216.0" y="403.5" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="221.2" y="403.5" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="226.4" y="403.5" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="231.6" y="403.5" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="216.0" y="408.7" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="221.2" y="408.7" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="226.4" y="408.7" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="231.6" y="408.7" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="216.0" y="413.9" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="221.2" y="413.9" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="226.4" y="413.9" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="231.6" y="413.9" width="5.2" height="5.2" fill="#FFFFFF" stroke="#64748B" stroke-width="0.45"/>
+<rect x="216.0" y="419.1" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="221.2" y="419.1" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="226.4" y="419.1" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<rect x="231.6" y="419.1" width="5.2" height="5.2" fill="#2B5B84" stroke="#64748B" stroke-width="0.45"/>
+<text x="329" y="418" text-anchor="middle" class="sans-b" font-size="10.8">Grouped-Query Attention</text>
+<path d="M 312.0,398.0 L 312.0,389.0 Q 312.0,384.0 307.0,384.0 L 224.0,384.0" fill="none" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<rect x="130" y="373.0" width="92" height="22" rx="4" fill="url(#grad-norm)" stroke="#64748B" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="176" y="387.8" text-anchor="middle" class="sans-b" font-size="10.0">RMSNorm</text>
+<line x1="130" y1="384.0" x2="107.2" y2="384.0" stroke="#2B5B84" stroke-width="1.35"/>
+<circle cx="96.0" cy="384.0" r="11.2" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<text x="96" y="387.8" text-anchor="middle" class="math" font-size="11.5">&#945;<tspan dy="2.5" font-size="8.2">l</tspan></text>
+<line x1="84.8" y1="384.0" x2="60.2" y2="384.0" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<circle cx="49.0" cy="384.0" r="10.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<line x1="44.2" y1="384.0" x2="53.8" y2="384.0" stroke="#1E293B" stroke-width="1.35"/>
+<line x1="49.0" y1="379.2" x2="49.0" y2="388.8" stroke="#1E293B" stroke-width="1.35"/>
+<text x="114" y="407.0" text-anchor="middle" class="math" font-size="9.8" fill="#475569">&#945;<tspan dy="2" font-size="7.5">l</tspan><tspan dy="-2" class="math-rm"> = (</tspan>l<tspan class="math-rm">+1)</tspan><tspan dy="-4" class="math-rm" font-size="7.5">&#8722;1/2</tspan></text>
+<circle cx="49.0" cy="360" r="2.4" fill="#1E293B"/>
+<path d="M 49.0,360.0 L 307.0,360.0 Q 312.0,360.0 312.0,355.0 L 312.0,348.0" fill="none" stroke="#1E293B" stroke-width="1.4" marker-end="url(#arr-dark)"/>
+<rect x="242" y="324" width="140" height="22" rx="4" fill="url(#grad-norm)" stroke="#64748B" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="312" y="339" text-anchor="middle" class="sans-b" font-size="10.4">RMSNorm</text>
+<path d="M 312.0,324.0 L 312.0,316.0 Q 312.0,311.0 307.0,311.0 L 135.0,311.0 Q 130.0,311.0 130.0,306.0 L 130.0,266.0" fill="none" stroke="#2D6A4F" stroke-width="1.35" marker-end="url(#arr-sage)"/>
+<path d="M 312.0,311.0 L 373.0,311.0 Q 378.0,311.0 378.0,306.0 L 378.0,299.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
+<circle cx="312" cy="311" r="2.3" fill="#334155"/>
+<rect x="85" y="176" width="90" height="88" rx="4.5" fill="url(#grad-sage)" stroke="#2D6A4F" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<polygon points="120.8,223.8 139.2,223.8 147.2,211.2 112.8,211.2" fill="#CBE5D8" stroke="#2D6A4F" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="112.8,206.8 147.2,206.8 139.2,194.2 120.8,194.2" fill="#CBE5D8" stroke="#2D6A4F" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="130" y="249" text-anchor="middle" class="sans-b" font-size="10.3" fill="#1B4332">Shared <tspan class="math" fill="#1B4332" font-size="11.8">E</tspan><tspan dy="2.5" font-size="8.2" class="math" fill="#1B4332">s</tspan></text>
+<rect x="212" y="253" width="328" height="44" rx="4.5" fill="url(#grad-amber)" stroke="#C05621" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<text x="224" y="271" text-anchor="start" class="sans-b" font-size="10.4" fill="#7C2D12">Router: <tspan class="math-rm">TopK</tspan>(<tspan class="math">s</tspan><tspan dy="2.5" font-size="8" class="math">t,i</tspan><tspan dy="-2.5"> + </tspan><tspan class="math">b</tspan><tspan dy="2.5" font-size="8" class="math">i</tspan><tspan dy="-2.5">)</tspan></text>
+<text x="224" y="288" text-anchor="start" class="math" font-size="10.2" fill="#9A3412">g<tspan dy="2" font-size="7.5">t,i</tspan><tspan dy="-2" class="math-rm"> &#8733; </tspan>s<tspan dy="2" font-size="7.5">t,i</tspan><tspan dy="-2" class="math-rm"> = &#963;(</tspan>u<tspan dy="2" font-size="7.5">t</tspan><tspan dy="-6" font-size="7.5" class="math-rm">&#8868;</tspan><tspan dy="4">e</tspan><tspan dy="2" font-size="7.5">i</tspan><tspan dy="-2" class="math-rm">)</tspan></text>
+<line x1="460" y1="290" x2="532" y2="290" stroke="#94A3B8" stroke-width="0.9"/>
+<rect x="464" y="281" width="7.5" height="9" rx="1" fill="#CBD5E1"/>
+<rect x="475" y="263" width="7.5" height="27" rx="1" fill="#C05621"/>
+<rect x="486" y="278" width="7.5" height="12" rx="1" fill="#CBD5E1"/>
+<rect x="497" y="283" width="7.5" height="7" rx="1" fill="#CBD5E1"/>
+<rect x="508" y="266" width="7.5" height="24" rx="1" fill="#C05621"/>
+<rect x="519" y="280" width="7.5" height="10" rx="1" fill="#CBD5E1"/>
+<rect x="210.0" y="176" width="47.5" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
+<polygon points="227.2,207.6 240.3,207.6 246.1,198.6 221.4,198.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="221.4,195.4 246.1,195.4 240.3,186.4 227.2,186.4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="233.8" y="226" text-anchor="middle" class="math" font-size="11" fill="#94A3B8">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#94A3B8">1</tspan></text>
+<rect x="266.2" y="176" width="47.5" height="58" rx="4" fill="url(#grad-amber)" stroke="#C05621" stroke-width="1.55" filter="url(#soft-shadow)"/>
+<polygon points="283.1,208.0 296.8,208.0 302.7,198.6 277.2,198.6" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="277.2,195.4 302.7,195.4 296.8,186.0 283.1,186.0" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="289.9" y="226" text-anchor="middle" class="math" font-weight="600" font-size="11.5" fill="#7C2D12">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#7C2D12">2</tspan></text>
+<line x1="289.9" y1="253" x2="289.9" y2="236" stroke="#C05621" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="322.4" y="176" width="47.5" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
+<polygon points="339.6,207.6 352.7,207.6 358.4,198.6 333.8,198.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="333.8,195.4 358.4,195.4 352.7,186.4 339.6,186.4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="346.1" y="226" text-anchor="middle" class="math" font-size="11" fill="#94A3B8">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#94A3B8">3</tspan></text>
+<rect x="378.6" y="176" width="47.5" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
+<polygon points="395.8,207.6 408.9,207.6 414.7,198.6 390.1,198.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="390.1,195.4 414.7,195.4 408.9,186.4 395.8,186.4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="402.4" y="226" text-anchor="middle" class="math" font-size="11" fill="#94A3B8">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#94A3B8">4</tspan></text>
+<rect x="434.8" y="176" width="47.5" height="58" rx="4" fill="url(#grad-amber)" stroke="#C05621" stroke-width="1.55" filter="url(#soft-shadow)"/>
+<polygon points="451.8,208.0 465.4,208.0 471.3,198.6 445.8,198.6" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="445.8,195.4 471.3,195.4 465.4,186.0 451.8,186.0" fill="#F7D6BF" stroke="#C05621" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="458.6" y="226" text-anchor="middle" class="math" font-weight="600" font-size="11.5" fill="#7C2D12">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#7C2D12">5</tspan></text>
+<line x1="458.6" y1="253" x2="458.6" y2="236" stroke="#C05621" stroke-width="1.45" marker-end="url(#arr-amber)"/>
+<rect x="491.0" y="176" width="47.5" height="58" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.0" stroke-dasharray="3,2"/>
+<polygon points="508.2,207.6 521.3,207.6 527.0,198.6 502.4,198.6" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<polygon points="502.4,195.4 527.0,195.4 521.3,186.4 508.2,186.4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.0" stroke-linejoin="round"/>
+<text x="514.8" y="226" text-anchor="middle" class="math" font-size="11" fill="#94A3B8">E<tspan dy="2.5" font-size="8" class="math-rm" fill="#94A3B8">6</tspan></text>
+<path d="M 130.0,176.0 L 130.0,147.0 Q 130.0,142.0 135.0,142.0 L 248.0,142.0" fill="none" stroke="#2D6A4F" stroke-width="1.4" marker-end="url(#arr-sage)"/>
+<path d="M 458.6,176.0 L 458.6,147.0 Q 458.6,142.0 453.6,142.0 L 272.0,142.0" fill="none" stroke="#C05621" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+<line x1="289.9" y1="176" x2="289.9" y2="142.0" stroke="#C05621" stroke-width="1.4"/>
+<circle cx="289.9" cy="142.0" r="2.5" fill="#C05621"/>
+<text x="301.9" y="166" class="math" font-size="10.5" fill="#9A3412">g<tspan dy="2" font-size="7.5">t,2</tspan></text>
+<text x="470.6" y="166" class="math" font-size="10.5" fill="#9A3412">g<tspan dy="2" font-size="7.5">t,5</tspan></text>
+<circle cx="260.0" cy="142.0" r="10.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<line x1="255.2" y1="142.0" x2="264.8" y2="142.0" stroke="#1E293B" stroke-width="1.35"/>
+<line x1="260.0" y1="137.2" x2="260.0" y2="146.8" stroke="#1E293B" stroke-width="1.35"/>
+<rect x="382" y="98" width="156" height="25" rx="4" fill="#FFFBEB" stroke="#D97706" stroke-width="1.05" stroke-dasharray="3.5,2"/>
+<text x="460" y="114.5" text-anchor="middle" class="math" font-size="10.5" fill="#92400E">b<tspan dy="2" font-size="7.5">i</tspan><tspan dy="-2" class="math-rm"> &#8592; </tspan>b<tspan dy="2" font-size="7.5">i</tspan><tspan dy="-2" class="math-rm"> + </tspan>&#947;<tspan class="math-rm"> sign(</tspan>c<tspan class="math-rm"> &#8722; </tspan>c<tspan dy="2" font-size="7.5">i</tspan><tspan dy="-2" class="math-rm">)</tspan></text>
+<line x1="482.5" y1="107.8" x2="487.3" y2="107.8" stroke="#92400E" stroke-width="0.95"/>
+<path d="M 538.0,110.5 L 542.5,110.5 Q 547.0,110.5 547.0,115.0 L 547.0,263.5 Q 547.0,266.0 544.5,266.0 L 542.0,266.0" fill="none" stroke="#D97706" stroke-width="1.15" stroke-dasharray="3,2" marker-end="url(#arr-amber)"/>
+<path d="M 260.0,131.8 L 260.0,112.0 Q 260.0,107.0 255.0,107.0 L 224.0,107.0" fill="none" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<rect x="130" y="96.0" width="92" height="22" rx="4" fill="url(#grad-norm)" stroke="#64748B" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="176" y="110.8" text-anchor="middle" class="sans-b" font-size="10.0">RMSNorm</text>
+<line x1="130" y1="107.0" x2="107.2" y2="107.0" stroke="#2B5B84" stroke-width="1.35"/>
+<circle cx="96.0" cy="107.0" r="11.2" fill="#FFFFFF" stroke="#2B5B84" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<text x="96" y="110.8" text-anchor="middle" class="math" font-size="11.5">&#945;<tspan dy="2.5" font-size="8.2">l</tspan></text>
+<line x1="84.8" y1="107.0" x2="60.2" y2="107.0" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<circle cx="49.0" cy="107.0" r="10.2" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<line x1="44.2" y1="107.0" x2="53.8" y2="107.0" stroke="#1E293B" stroke-width="1.35"/>
+<line x1="49.0" y1="102.2" x2="49.0" y2="111.8" stroke="#1E293B" stroke-width="1.35"/>
+<rect x="632" y="72" width="626" height="492" rx="7" fill="#F9FBFE" stroke="#94A3B8" stroke-width="1.25" stroke-dasharray="5,3.5"/>
+<rect x="1084" y="61" width="156" height="21" rx="10.5" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.05" filter="url(#soft-shadow)"/>
+<g transform="translate(1100.0,71.5) scale(0.82)"><path d="M 0,-6.2 C 2.2,-3.6 4.6,-1.6 4.6,1.6 C 4.6,4.3 2.5,6.2 0,6.2 C -2.5,6.2 -4.6,4.3 -4.6,1.6 C -4.6,-0.5 -3.4,-2.3 -2.2,-3.4 C -2.3,-1.8 -1.4,-1.0 -0.8,-0.8 C -1.2,-2.8 -0.6,-4.7 0,-6.2 Z" fill="#EA580C" stroke="#9A3412" stroke-width="0.85" stroke-linejoin="round"/><path d="M 0.1,-1.4 C 1.2,-0.2 2.0,0.9 2.0,2.4 C 2.0,3.7 1.1,4.7 0,4.7 C -1.1,4.7 -2.0,3.7 -2.0,2.4 C -2.0,1.1 -1.0,0.0 0.1,-1.4 Z" fill="#FED7AA"/></g>
+<text x="1110" y="75" text-anchor="start" class="sans-sm" font-size="9.2" fill="#334155">Trainable</text>
+<g transform="translate(1176.0,71.5) scale(0.82)"><g transform="rotate(0)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(60)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(120)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="1186" y="75" text-anchor="start" class="sans-sm" font-size="9.2" fill="#334155">Frozen</text>
+<rect x="660.0" y="143.0" width="48.0" height="14.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="660.0" y="143.0" width="12.0" height="14.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="672.0" y="143.0" width="12.0" height="14.0" fill="#94A3B8" stroke="#334155" stroke-width="0.8"/>
+<rect x="684.0" y="143.0" width="12.0" height="14.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="696.0" y="143.0" width="12.0" height="14.0" fill="#94A3B8" stroke="#334155" stroke-width="0.8"/>
+<text x="684" y="171" text-anchor="middle" class="sans-sm" font-size="9.8">Prompt <tspan class="math" font-size="11.5">q</tspan></text>
+<line x1="710" y1="150" x2="728" y2="150" stroke="#1E293B" stroke-width="1.35" marker-end="url(#arr-dark)"/>
+<rect x="737.6" y="102.4" width="122.0" height="78.0" rx="4" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
+<rect x="733.8" y="106.2" width="122.0" height="78.0" rx="4" fill="#F8FAFC" stroke="#2B5B84" stroke-width="1.25"/>
+<rect x="730.0" y="110.0" width="122.0" height="78.0" rx="4" fill="url(#grad-blue)" stroke="#2B5B84" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<g transform="translate(838.0,124.0) scale(0.82)"><g transform="rotate(0)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(60)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(120)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="784" y="127" text-anchor="middle" class="sans-b" font-size="10.8" fill="#1E3A5F">Rollout <tspan class="math" font-size="12.5" fill="#1E3A5F">&#960;</tspan><tspan dy="2.5" font-size="8.5" class="math-rm" fill="#1E3A5F">old</tspan></text>
+<rect x="742" y="135" width="98" height="15" rx="2.5" fill="url(#grad-amber)" stroke="#C05621" stroke-width="0.9"/>
+<text x="791" y="146" text-anchor="middle" class="sans-sm" font-size="8.8" fill="#7C2D12">Shared+Routed MoE</text>
+<rect x="742" y="155" width="98" height="15" rx="2.5" fill="#FFFFFF" stroke="#64748B" stroke-width="0.85"/>
+<text x="791" y="166" text-anchor="middle" class="sans-sm" font-size="8.8">RoPE GQA</text>
+<line x1="860" y1="150" x2="880" y2="150" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<rect x="882" y="96" width="222" height="110" rx="4.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.15" filter="url(#soft-shadow)"/>
+<text x="993" y="112" text-anchor="middle" class="sans-b" font-size="10.2">Group Trajectories {<tspan class="math" font-size="11.5">o</tspan><tspan dy="2" font-size="8" class="math-rm">1</tspan><tspan dy="-2">, &#8230;, </tspan><tspan class="math" font-size="11.5">o</tspan><tspan dy="2" font-size="8" class="math">G</tspan><tspan dy="-2">}</tspan></text>
 <g opacity="1.0">
-<text x="895" y="133" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">1</tspan></text>
-<rect x="908.0" y="123.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="922.0" y="123.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="936.0" y="123.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="950.0" y="123.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="964.0" y="123.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="978.0" y="123.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="1034" y="122" width="58" height="14" rx="3" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="0.9"/>
-<text x="1063" y="132.5" text-anchor="middle" class="sans-b" font-size="8.8" fill="#2D6A4F">+1.0</text>
-</g>
-<g opacity="1.0">
-<text x="895" y="155" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">2</tspan></text>
-<rect x="908.0" y="145.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="922.0" y="145.0" width="14.0" height="12.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="936.0" y="145.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="950.0" y="145.0" width="14.0" height="12.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.9"/>
-<rect x="964.0" y="145.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="1034" y="144" width="58" height="14" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="0.9"/>
-<text x="1063" y="154.5" text-anchor="middle" class="sans-b" font-size="8.8" fill="#64748B"> 0.0</text>
+<text x="897" y="130" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">1</tspan></text>
+<rect x="910.0" y="120.0" width="84.0" height="12.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="910.0" y="120.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="924.0" y="120.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="938.0" y="120.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="952.0" y="120.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="966.0" y="120.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="980.0" y="120.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="1036" y="119" width="56" height="14" rx="3" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="0.9"/>
+<text x="1064" y="129.5" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.8" fill="#2D6A4F">R = 1</text>
 </g>
 <g opacity="1.0">
-<text x="895" y="177" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">3</tspan></text>
-<rect x="908.0" y="167.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="922.0" y="167.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="936.0" y="167.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="950.0" y="167.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="964.0" y="167.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.9"/>
-<rect x="978.0" y="167.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.9"/>
-<rect x="1034" y="166" width="58" height="14" rx="3" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="0.9"/>
-<text x="1063" y="176.5" text-anchor="middle" class="sans-b" font-size="8.8" fill="#2D6A4F">+1.0</text>
+<text x="897" y="151" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">2</tspan></text>
+<rect x="910.0" y="141.0" width="70.0" height="12.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="910.0" y="141.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="924.0" y="141.0" width="14.0" height="12.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="938.0" y="141.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="952.0" y="141.0" width="14.0" height="12.0" fill="#CBD5E1" stroke="#334155" stroke-width="0.8"/>
+<rect x="966.0" y="141.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="1036" y="140" width="56" height="14" rx="3" fill="#F1F5F9" stroke="#64748B" stroke-width="0.9"/>
+<text x="1064" y="150.5" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.8" fill="#64748B">R = 0</text>
 </g>
-<g opacity="0.55">
-<text x="895" y="199" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">4</tspan></text>
-<rect x="908.0" y="189.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="922.0" y="189.0" width="14.0" height="12.0" fill="#F1F5F9" stroke="#334155" stroke-width="0.9"/>
-<rect x="936.0" y="189.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.9"/>
-<rect x="950.0" y="189.0" width="14.0" height="12.0" fill="#F1F5F9" stroke="#334155" stroke-width="0.9"/>
-<rect x="1034" y="188" width="58" height="14" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
-<text x="1063" y="198.5" text-anchor="middle" class="sans-b" font-size="8.8" fill="#94A3B8">Std=0</text>
-<line x1="890" y1="195" x2="1095" y2="195" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+<g opacity="1.0">
+<text x="897" y="172" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">3</tspan></text>
+<rect x="910.0" y="162.0" width="84.0" height="12.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="910.0" y="162.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="924.0" y="162.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="938.0" y="162.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="952.0" y="162.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="966.0" y="162.0" width="14.0" height="12.0" fill="#BFDBFE" stroke="#334155" stroke-width="0.8"/>
+<rect x="980.0" y="162.0" width="14.0" height="12.0" fill="#93C5FD" stroke="#334155" stroke-width="0.8"/>
+<rect x="1036" y="161" width="56" height="14" rx="3" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="0.9"/>
+<text x="1064" y="171.5" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.8" fill="#2D6A4F">R = 1</text>
 </g>
-<line x1="1102" y1="156" x2="1124" y2="156" stroke="#2D6A4F" stroke-width="1.35" marker-end="url(#arr-sage)"/>
-<rect x="1126" y="110" width="118" height="90" rx="4" fill="#E8F4EE" stroke="#2D6A4F" stroke-width="1.35"/>
-<text x="1185" y="132" text-anchor="middle" class="sans-b" font-size="10.4" fill="#1B4332">Rule Verifier</text>
-<text x="1185" y="148" text-anchor="middle" class="sans-sm" font-size="9.2" fill="#2D6A4F">Zero-Var Filter</text>
-<line x1="1140" y1="158" x2="1230" y2="158" stroke="#A7F3D0" stroke-width="1.0"/>
-<text x="1185" y="177" text-anchor="middle" class="math" font-size="12" fill="#1B4332">&#194;<tspan dy="3" font-size="8.5" class="math">i</tspan><tspan dy="-3" class="math-rm" font-size="10.5"> = (</tspan>R<tspan dy="2" font-size="8">i</tspan><tspan dy="-2" class="math-rm"> &#8722; &#956;) / &#963;</tspan></text>
-<line x1="789" y1="194" x2="789" y2="242" stroke="#C05621" stroke-width="1.4" marker-end="url(#arr-amber)"/>
-<rect x="728" y="244" width="368" height="54" rx="4" fill="#FFF8F1" stroke="#C05621" stroke-width="1.45"/>
-<rect x="740" y="253" width="25" height="17" fill="#FDE3CE" stroke="#C05621" stroke-width="0.85"/>
-<text x="752.5" y="265.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E2</text>
-<rect x="766" y="253" width="25" height="17" fill="#FDE3CE" stroke="#C05621" stroke-width="0.85"/>
-<text x="778.5" y="265.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E5</text>
-<rect x="792" y="253" width="25" height="17" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
-<text x="804.5" y="265.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E1</text>
-<rect x="818" y="253" width="25" height="17" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
-<text x="830.5" y="265.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E4</text>
-<rect x="740" y="271" width="25" height="17" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
-<text x="752.5" y="283.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E3</text>
-<rect x="766" y="271" width="25" height="17" fill="#FDE3CE" stroke="#C05621" stroke-width="0.85"/>
-<text x="778.5" y="283.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E5</text>
-<rect x="792" y="271" width="25" height="17" fill="#FDE3CE" stroke="#C05621" stroke-width="0.85"/>
-<text x="804.5" y="283.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E2</text>
-<rect x="818" y="271" width="25" height="17" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
-<text x="830.5" y="283.0" text-anchor="middle" class="sans-b" font-size="8.6" fill="#7C2D12">E6</text>
-<text x="972" y="266" text-anchor="middle" class="sans-b" font-size="10.8" fill="#7C2D12">MoE Router Replay Buffer (R3)</text>
-<text x="972" y="284" text-anchor="middle" class="sans-sm" font-size="9.6" fill="#9A3412">Cached Top-<tspan class="math">k</tspan> Indices <tspan class="math" font-size="11">T</tspan><tspan dy="-4" font-size="7.8" class="math-rm">R3</tspan><tspan dy="4"> &#8712; &#8484;</tspan><tspan dy="-4" font-size="7.8" class="math">BG&#215;T&#215;k</tspan></text>
-<line x1="728" y1="284" x2="544" y2="284" stroke="#C05621" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
-<rect x="577" y="258" width="44" height="20" rx="3" fill="#FFF8F1" stroke="#C05621" stroke-width="1.0"/>
-<text x="599" y="272" text-anchor="middle" class="sans-b" font-size="9.0" fill="#7C2D12">R3</text>
-<path d="M 834.0,298.0 L 834.0,311.0 Q 834.0,316.0 829.0,316.0 L 803.0,316.0 Q 798.0,316.0 798.0,321.0 L 798.0,330.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
-<path d="M 984.0,298.0 L 984.0,311.0 Q 984.0,316.0 989.0,316.0 L 1015.0,316.0 Q 1020.0,316.0 1020.0,321.0 L 1020.0,330.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
-<rect x="728.0" y="332.0" width="156.0" height="80.0" rx="3.5" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.25"/>
-<rect x="724.0" y="336.0" width="156.0" height="80.0" rx="3.5" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.25"/>
-<rect x="720.0" y="340.0" width="156.0" height="80.0" rx="3.5" fill="#EBF2FA" stroke="#1D4ED8" stroke-width="1.25"/>
-<text x="798" y="363" text-anchor="middle" class="sans-b" font-size="11.2" fill="#1E3A8A">Policy Actor <tspan class="math" font-size="13" fill="#1E3A8A">&#960;</tspan><tspan dy="2.5" font-size="9" class="math" fill="#1E3A8A">&#952;</tspan></text>
-<text x="798" y="382" text-anchor="middle" class="sans-sm" font-size="9.5">Trainable &#183; R3 Locked</text>
-<text x="798" y="401" text-anchor="middle" class="sans-sm" font-size="9.5" fill="#1E3A8A">FP32 log <tspan class="math" font-size="11">&#960;</tspan><tspan dy="2" font-size="8" class="math">&#952;</tspan><tspan dy="-2">(</tspan><tspan class="math">o</tspan><tspan dy="2" font-size="8" class="math">i,t</tspan><tspan dy="-2"> | </tspan><tspan class="math">T</tspan><tspan dy="-3" font-size="7.5" class="math-rm">R3</tspan><tspan dy="3">)</tspan></text>
-<rect x="945.5" y="336.5" width="156.0" height="80.0" rx="3.5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4,2.5"/>
-<rect x="942.0" y="340.0" width="156.0" height="80.0" rx="3.5" fill="#F8FAFC" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4,2.5"/>
-<text x="1020" y="363" text-anchor="middle" class="sans-b" font-size="11.2" fill="#334155">Reference <tspan class="math" font-size="13" fill="#334155">&#960;</tspan><tspan dy="2.5" font-size="8.8" fill="#334155">ref</tspan></text>
-<text x="1020" y="382" text-anchor="middle" class="sans-sm" font-size="9.5">Frozen Parameters</text>
-<text x="1020" y="401" text-anchor="middle" class="sans-sm" font-size="9.5">FP32 log <tspan class="math" font-size="11">&#960;</tspan><tspan dy="2" font-size="8">ref</tspan><tspan dy="-2">(</tspan><tspan class="math">o</tspan><tspan dy="2" font-size="8" class="math">i,t</tspan><tspan dy="-2"> | </tspan><tspan class="math">T</tspan><tspan dy="-3" font-size="7.5" class="math-rm">R3</tspan><tspan dy="3">)</tspan></text>
-<rect x="710" y="460" width="222" height="64" rx="4" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3"/>
-<text x="821" y="478" text-anchor="middle" class="sans-b" font-size="10.6">Token-Mean Clip-Higher</text>
-<line x1="738" y1="497" x2="904" y2="497" stroke="#CBD5E1" stroke-width="2.0"/>
-<rect x="778" y="493.5" width="88" height="7" rx="2" fill="#2B5B84"/>
-<circle cx="812" cy="497" r="3.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.3"/>
-<text x="778" y="515" text-anchor="middle" class="sans-sm" font-size="8.8">1&#8722;<tspan class="math">&#949;</tspan><tspan dy="2" font-size="7">low</tspan></text>
-<text x="812" y="515" text-anchor="middle" class="sans-sm" font-size="8.8">1.0</text>
-<text x="866" y="515" text-anchor="middle" class="sans-b" font-size="8.8" fill="#C05621">1+<tspan class="math" fill="#C05621">&#949;</tspan><tspan dy="2" font-size="7" fill="#C05621">high</tspan></text>
-<rect x="958" y="460" width="148" height="64" rx="4" fill="#FFFFFF" stroke="#475569" stroke-width="1.2"/>
-<text x="1032" y="481" text-anchor="middle" class="sans-b" font-size="10.5">Unbiased K3 KL</text>
-<text x="1032" y="504" text-anchor="middle" class="math" font-size="11.5">&#946; (e<tspan dy="-4" font-size="8.5">&#916;</tspan><tspan dy="4"> &#8722; &#916; &#8722; 1)</tspan></text>
-<path d="M 748.0,194.0 L 748.0,209.0 Q 748.0,214.0 743.0,214.0 L 697.0,214.0 Q 692.0,214.0 692.0,219.0 L 692.0,487.0 Q 692.0,492.0 697.0,492.0 L 708.0,492.0" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3.5,2.5" marker-end="url(#arr-slate)"/>
-<text x="684" y="318" text-anchor="middle" class="sans-sm" font-size="9.0" fill="#475569" transform="rotate(-90 684 318)">log <tspan class="math" font-size="10">&#960;</tspan><tspan dy="2" font-size="7">old</tspan></text>
-<line x1="798" y1="420" x2="798" y2="458" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
-<path d="M 884.0,396.0 L 939.0,396.0 Q 944.0,396.0 944.0,401.0 L 944.0,487.0 Q 944.0,492.0 949.0,492.0 L 956.0,492.0" fill="none" stroke="#2B5B84" stroke-width="1.25" marker-end="url(#arr-blue)"/>
-<line x1="1048" y1="420" x2="1048" y2="458" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
-<path d="M 1185.0,200.0 L 1185.0,431.0 Q 1185.0,436.0 1180.0,436.0 L 1053.5,436.0 A 5.5,5.5 0 0,0 1042.5,436.0 L 949.5,436.0 A 5.5,5.5 0 0,0 938.5,436.0 L 901.0,436.0 Q 896.0,436.0 896.0,441.0 L 896.0,458.0" fill="none" stroke="#2D6A4F" stroke-width="1.3" marker-end="url(#arr-sage)"/>
-<text x="1198" y="324" text-anchor="start" class="math" font-size="11.5" fill="#1B4332">&#194;<tspan dy="2.5" font-size="8">i</tspan></text>
-<path d="M 821.0,524.0 L 821.0,533.0 Q 821.0,538.0 826.0,538.0 L 1125.0,538.0 Q 1130.0,538.0 1130.0,533.0 L 1130.0,503.0" fill="none" stroke="#1E293B" stroke-width="1.3" marker-end="url(#arr-dark)"/>
-<line x1="1106" y1="492" x2="1118" y2="492" stroke="#1E293B" stroke-width="1.3"/>
-<circle cx="1130.0" cy="492.0" r="10.0" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="1125.2" y1="492.0" x2="1134.8" y2="492.0" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="1130.0" y1="487.2" x2="1130.0" y2="496.8" stroke="#1E293B" stroke-width="1.35"/>
-<line x1="1140" y1="492" x2="1158" y2="492" stroke="#1E293B" stroke-width="1.35" marker-end="url(#arr-dark)"/>
-<rect x="1160" y="472" width="84" height="40" rx="4" fill="#EBF2FA" stroke="#1E293B" stroke-width="1.4"/>
-<text x="1202" y="497" text-anchor="middle" class="math" font-size="14.5">L<tspan dy="3" font-size="9.2" class="math-rm">DAPO</tspan></text>
-<path d="M 1202.0,512.0 L 1202.0,581.0 Q 1202.0,586.0 1197.0,586.0 L 649.0,586.0 Q 644.0,586.0 644.0,581.0 L 644.0,385.0 Q 644.0,380.0 649.0,380.0 L 718.0,380.0" fill="none" stroke="#1E293B" stroke-width="1.5" marker-end="url(#arr-dark)"/>
-<circle cx="644" cy="380" r="2.6" fill="#1E293B"/>
-<path d="M 644.0,380.0 L 644.0,130.0 Q 644.0,125.0 649.0,125.0 L 726.0,125.0" fill="none" stroke="#2B5B84" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
-<text x="683" y="118" text-anchor="middle" class="sans-sm" font-size="8.8" fill="#2B5B84">Sync <tspan class="math" font-size="10" fill="#2B5B84">&#952;</tspan></text>
-<rect x="838" y="574" width="238" height="23" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.95"/>
-<text x="957" y="589" text-anchor="middle" class="sans-b" font-size="10.2">Policy Update &#8711;<tspan dy="2.5" font-size="8" class="math">&#952;</tspan><tspan dy="-2.5" class="math">L</tspan><tspan dy="2.5" font-size="7.8">DAPO</tspan><tspan dy="-2.5"> &amp; Weight Sync</tspan></text>
-<text x="294" y="652" text-anchor="middle" class="caption"><tspan font-weight="bold">(a)</tspan> Fine-Grained Shared+Routed MoE Transformer Block</text>
-<text x="945" y="652" text-anchor="middle" class="caption"><tspan font-weight="bold">(b)</tspan> Router-Replay Verifiable RL Post-Training (GRPO / DAPO)</text>
+<g opacity="0.52">
+<text x="897" y="193" text-anchor="middle" class="math" font-size="11">o<tspan dy="2" font-size="8" class="math-rm">4</tspan></text>
+<rect x="910.0" y="183.0" width="56.0" height="12.0" rx="2" fill="#FFFFFF" stroke="#334155" stroke-width="0.95" filter="url(#soft-shadow)"/>
+<rect x="910.0" y="183.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="924.0" y="183.0" width="14.0" height="12.0" fill="#F1F5F9" stroke="#334155" stroke-width="0.8"/>
+<rect x="938.0" y="183.0" width="14.0" height="12.0" fill="#E2E8F0" stroke="#334155" stroke-width="0.8"/>
+<rect x="952.0" y="183.0" width="14.0" height="12.0" fill="#F1F5F9" stroke="#334155" stroke-width="0.8"/>
+<rect x="1036" y="182" width="56" height="14" rx="3" fill="#F8FAFC" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="1064" y="192.5" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.8" fill="#94A3B8">&#963; = 0</text>
+<line x1="890" y1="189" x2="1096" y2="189" stroke="#94A3B8" stroke-width="1.2" stroke-dasharray="3,2"/>
+</g>
+<line x1="1104" y1="150" x2="1126" y2="150" stroke="#2D6A4F" stroke-width="1.35" marker-end="url(#arr-sage)"/>
+<rect x="1128" y="106" width="116" height="90" rx="4.5" fill="url(#grad-sage)" stroke="#2D6A4F" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<text x="1186" y="128" text-anchor="middle" class="sans-b" font-size="10.4" fill="#1B4332">Rule Verifier</text>
+<text x="1186" y="144" text-anchor="middle" class="sans-sm" font-size="9.0" fill="#2D6A4F">Filter <tspan class="math" fill="#2D6A4F">&#963;</tspan><tspan dy="2" font-size="7" class="math" fill="#2D6A4F">R</tspan><tspan dy="-2"> = 0</tspan></text>
+<line x1="1142" y1="154" x2="1230" y2="154" stroke="#A7F3D0" stroke-width="1.0"/>
+<text x="1186" y="174" text-anchor="middle" class="math" font-size="11.8" fill="#1B4332">&#194;<tspan dy="3" font-size="8.2">i</tspan><tspan dy="-3" class="math-rm" font-size="10.5"> = (</tspan>R<tspan dy="2" font-size="8">i</tspan><tspan dy="-2" class="math-rm"> &#8722; &#956;</tspan><tspan dy="2" font-size="7.2">R</tspan><tspan dy="-2" class="math-rm">) / &#963;</tspan><tspan dy="2" font-size="7.2">R</tspan></text>
+<line x1="791" y1="188" x2="791" y2="237" stroke="#C05621" stroke-width="1.4" marker-end="url(#arr-amber)"/>
+<rect x="730" y="239" width="368" height="54" rx="4.5" fill="url(#grad-amber)" stroke="#C05621" stroke-width="1.45" filter="url(#soft-shadow)"/>
+<rect x="742" y="248" width="25" height="17" rx="1.5" fill="#FBD9BD" stroke="#C05621" stroke-width="0.85"/>
+<text x="754.5" y="260.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E2</text>
+<rect x="768" y="248" width="25" height="17" rx="1.5" fill="#FBD9BD" stroke="#C05621" stroke-width="0.85"/>
+<text x="780.5" y="260.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E5</text>
+<rect x="794" y="248" width="25" height="17" rx="1.5" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
+<text x="806.5" y="260.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E1</text>
+<rect x="820" y="248" width="25" height="17" rx="1.5" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
+<text x="832.5" y="260.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E4</text>
+<rect x="742" y="266" width="25" height="17" rx="1.5" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
+<text x="754.5" y="278.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E3</text>
+<rect x="768" y="266" width="25" height="17" rx="1.5" fill="#FBD9BD" stroke="#C05621" stroke-width="0.85"/>
+<text x="780.5" y="278.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E5</text>
+<rect x="794" y="266" width="25" height="17" rx="1.5" fill="#FBD9BD" stroke="#C05621" stroke-width="0.85"/>
+<text x="806.5" y="278.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E2</text>
+<rect x="820" y="266" width="25" height="17" rx="1.5" fill="#FFFFFF" stroke="#C05621" stroke-width="0.85"/>
+<text x="832.5" y="278.0" text-anchor="middle" class="math" font-style="normal" font-weight="600" font-size="8.6" fill="#7C2D12">E6</text>
+<text x="974" y="261" text-anchor="middle" class="sans-b" font-size="10.8" fill="#7C2D12">Router Replay Cache (R3)</text>
+<text x="974" y="280" text-anchor="middle" class="sans-sm" font-size="9.6" fill="#9A3412">Top-<tspan class="math">k</tspan> Expert Indices <tspan class="math" font-size="11.5">&#964;</tspan><tspan dy="-4.5" font-size="7.8" class="math-rm">R3</tspan><tspan dy="4.5" class="math-rm"> &#8712; {1,&#8230;,</tspan><tspan class="math">E</tspan><tspan class="math-rm">}</tspan><tspan dy="-4.5" font-size="7.8" class="math">BG&#215;T&#215;k</tspan></text>
+<line x1="730" y1="276" x2="542" y2="276" stroke="#C05621" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-amber)"/>
+<rect x="578" y="251" width="44" height="19" rx="9.5" fill="#FFF8F1" stroke="#C05621" stroke-width="1.05" filter="url(#soft-shadow)"/>
+<text x="600" y="264" text-anchor="middle" class="sans-b" font-size="8.8" fill="#7C2D12">R3</text>
+<path d="M 836.0,293.0 L 836.0,308.0 Q 836.0,313.0 831.0,313.0 L 805.0,313.0 Q 800.0,313.0 800.0,318.0 L 800.0,329.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
+<path d="M 986.0,293.0 L 986.0,308.0 Q 986.0,313.0 991.0,313.0 L 1017.0,313.0 Q 1022.0,313.0 1022.0,318.0 L 1022.0,329.0" fill="none" stroke="#C05621" stroke-width="1.35" marker-end="url(#arr-amber)"/>
+<rect x="729.6" y="330.4" width="156.0" height="76.0" rx="4" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.25"/>
+<rect x="725.8" y="334.2" width="156.0" height="76.0" rx="4" fill="#F8FAFC" stroke="#1D4ED8" stroke-width="1.25"/>
+<rect x="722.0" y="338.0" width="156.0" height="76.0" rx="4" fill="url(#grad-blue)" stroke="#1D4ED8" stroke-width="1.25" filter="url(#soft-shadow)"/>
+<g transform="translate(742.0,358.0) scale(0.95)"><path d="M 0,-6.2 C 2.2,-3.6 4.6,-1.6 4.6,1.6 C 4.6,4.3 2.5,6.2 0,6.2 C -2.5,6.2 -4.6,4.3 -4.6,1.6 C -4.6,-0.5 -3.4,-2.3 -2.2,-3.4 C -2.3,-1.8 -1.4,-1.0 -0.8,-0.8 C -1.2,-2.8 -0.6,-4.7 0,-6.2 Z" fill="#EA580C" stroke="#9A3412" stroke-width="0.85" stroke-linejoin="round"/><path d="M 0.1,-1.4 C 1.2,-0.2 2.0,0.9 2.0,2.4 C 2.0,3.7 1.1,4.7 0,4.7 C -1.1,4.7 -2.0,3.7 -2.0,2.4 C -2.0,1.1 -1.0,0.0 0.1,-1.4 Z" fill="#FED7AA"/></g>
+<text x="806" y="362" text-anchor="middle" class="sans-b" font-size="11.2" fill="#1E3A8A">Policy Actor <tspan class="math" font-size="13" fill="#1E3A8A">&#960;</tspan><tspan dy="2.5" font-size="9" class="math" fill="#1E3A8A">&#952;</tspan></text>
+<line x1="738" y1="373" x2="862" y2="373" stroke="#BFDBFE" stroke-width="0.9"/>
+<text x="800" y="395" text-anchor="middle" class="math" font-size="11.2" fill="#1E3A5F"><tspan class="math-rm">log </tspan>&#960;<tspan dy="2.5" font-size="8">&#952;</tspan><tspan dy="-2.5" class="math-rm">(</tspan>o<tspan dy="2.5" font-size="8">i,t</tspan><tspan dy="-2.5" class="math-rm"> | </tspan>q, o<tspan dy="2.5" font-size="7.8">i,&lt;t</tspan><tspan dy="-2.5" class="math-rm">; </tspan>&#964;<tspan dy="-3.5" font-size="7.5" class="math-rm">R3</tspan><tspan dy="3.5" class="math-rm">)</tspan></text>
+<rect x="947.4" y="334.6" width="156.0" height="76.0" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4,2.5"/>
+<rect x="944.0" y="338.0" width="156.0" height="76.0" rx="4" fill="#F8FAFC" stroke="#64748B" stroke-width="1.25" stroke-dasharray="4,2.5" filter="url(#soft-shadow)"/>
+<g transform="translate(965.0,358.0) scale(0.95)"><g transform="rotate(0)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(60)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="rotate(120)"><line x1="0" y1="-5.6" x2="0" y2="5.6" stroke="#3B82F6" stroke-width="1.15" stroke-linecap="round"/><polyline points="-1.7,-3.7 0,-2.4 1.7,-3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/><polyline points="-1.7,3.7 0,2.4 1.7,3.7" fill="none" stroke="#3B82F6" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<text x="1028" y="362" text-anchor="middle" class="sans-b" font-size="11.2" fill="#334155">Reference <tspan class="math" font-size="13" fill="#334155">&#960;</tspan><tspan dy="2.5" font-size="8.8" class="math-rm" fill="#334155">ref</tspan></text>
+<line x1="960" y1="373" x2="1084" y2="373" stroke="#E2E8F0" stroke-width="0.9"/>
+<text x="1022" y="395" text-anchor="middle" class="math" font-size="11.2" fill="#334155"><tspan class="math-rm">log </tspan>&#960;<tspan dy="2.5" font-size="8" class="math-rm">ref</tspan><tspan dy="-2.5" class="math-rm">(</tspan>o<tspan dy="2.5" font-size="8">i,t</tspan><tspan dy="-2.5" class="math-rm"> | </tspan>q, o<tspan dy="2.5" font-size="7.8">i,&lt;t</tspan><tspan dy="-2.5" class="math-rm">; </tspan>&#964;<tspan dy="-3.5" font-size="7.5" class="math-rm">R3</tspan><tspan dy="3.5" class="math-rm">)</tspan></text>
+<rect x="712" y="456" width="222" height="64" rx="4.5" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.3" filter="url(#soft-shadow)"/>
+<text x="823" y="474" text-anchor="middle" class="sans-b" font-size="10.5">Clip-Higher Surrogate</text>
+<line x1="740" y1="493" x2="906" y2="493" stroke="#CBD5E1" stroke-width="2.0" stroke-linecap="round"/>
+<rect x="780" y="489.5" width="34" height="7" rx="1.5" fill="#2B5B84"/>
+<rect x="814" y="489.5" width="54" height="7" rx="1.5" fill="#C05621"/>
+<circle cx="814" cy="493" r="3.6" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.35"/>
+<text x="780" y="511" text-anchor="middle" class="math-rm" font-size="9.2" fill="#334155">1&#8722;<tspan class="math">&#949;</tspan><tspan dy="2" font-size="7">low</tspan></text>
+<text x="814" y="511" text-anchor="middle" class="math-rm" font-size="9.2" fill="#334155">1</text>
+<text x="868" y="511" text-anchor="middle" class="math-rm" font-weight="600" font-size="9.2" fill="#C05621">1+<tspan class="math" fill="#C05621">&#949;</tspan><tspan dy="2" font-size="7" fill="#C05621">high</tspan></text>
+<rect x="960" y="456" width="148" height="64" rx="4.5" fill="#FFFFFF" stroke="#475569" stroke-width="1.2" filter="url(#soft-shadow)"/>
+<text x="1034" y="477" text-anchor="middle" class="sans-b" font-size="10.5">K3 KL Penalty</text>
+<text x="1034" y="501" text-anchor="middle" class="math" font-size="11.8">&#946;<tspan class="math-rm"> (</tspan>e<tspan dy="-4.5" font-size="8.5">&#916;</tspan><tspan dy="4.5" class="math-rm"> &#8722; </tspan>&#916;<tspan class="math-rm"> &#8722; 1)</tspan></text>
+<path d="M 750.0,188.0 L 750.0,205.0 Q 750.0,210.0 745.0,210.0 L 699.0,210.0 Q 694.0,210.0 694.0,215.0 L 694.0,483.0 Q 694.0,488.0 699.0,488.0 L 710.0,488.0" fill="none" stroke="#475569" stroke-width="1.2" stroke-dasharray="3.5,2.5" marker-end="url(#arr-slate)"/>
+<text x="686" y="316" text-anchor="middle" class="math-rm" font-size="9.5" fill="#475569" transform="rotate(-90 686 316)">log <tspan class="math">&#960;</tspan><tspan dy="2" font-size="7">old</tspan></text>
+<line x1="800" y1="414" x2="800" y2="454" stroke="#2B5B84" stroke-width="1.35" marker-end="url(#arr-blue)"/>
+<path d="M 886.0,392.0 L 941.0,392.0 Q 946.0,392.0 946.0,397.0 L 946.0,483.0 Q 946.0,488.0 951.0,488.0 L 958.0,488.0" fill="none" stroke="#2B5B84" stroke-width="1.25" marker-end="url(#arr-blue)"/>
+<line x1="1050" y1="414" x2="1050" y2="454" stroke="#475569" stroke-width="1.25" marker-end="url(#arr-slate)"/>
+<path d="M 1186.0,196.0 L 1186.0,429.0 Q 1186.0,434.0 1181.0,434.0 L 1055.5,434.0 A 5.5,5.5 0 0,0 1044.5,434.0 L 951.5,434.0 A 5.5,5.5 0 0,0 940.5,434.0 L 903.0,434.0 Q 898.0,434.0 898.0,439.0 L 898.0,454.0" fill="none" stroke="#2D6A4F" stroke-width="1.3" marker-end="url(#arr-sage)"/>
+<text x="1198" y="320" text-anchor="start" class="math" font-size="11.8" fill="#1B4332">&#194;<tspan dy="2.5" font-size="8.2">i</tspan></text>
+<path d="M 823.0,520.0 L 823.0,531.0 Q 823.0,536.0 828.0,536.0 L 1126.0,536.0 Q 1131.0,536.0 1131.0,531.0 L 1131.0,499.0" fill="none" stroke="#1E293B" stroke-width="1.3" marker-end="url(#arr-dark)"/>
+<line x1="1108" y1="488" x2="1120" y2="488" stroke="#1E293B" stroke-width="1.3"/>
+<circle cx="1131.0" cy="488.0" r="9.8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.35" filter="url(#soft-shadow)"/>
+<line x1="1126.4" y1="488.0" x2="1135.6" y2="488.0" stroke="#1E293B" stroke-width="1.35"/>
+<line x1="1131.0" y1="483.4" x2="1131.0" y2="492.6" stroke="#1E293B" stroke-width="1.35"/>
+<line x1="1141" y1="488" x2="1159" y2="488" stroke="#1E293B" stroke-width="1.35" marker-end="url(#arr-dark)"/>
+<rect x="1161" y="468" width="83" height="40" rx="4.5" fill="url(#grad-blue)" stroke="#1E293B" stroke-width="1.4" filter="url(#soft-shadow)"/>
+<text x="1202.5" y="493" text-anchor="middle" class="math-rm" font-size="15">&#8466;<tspan dy="3" font-size="9.0">DAPO</tspan></text>
+<path d="M 1202.5,508.0 L 1202.5,577.0 Q 1202.5,582.0 1197.5,582.0 L 651.0,582.0 Q 646.0,582.0 646.0,577.0 L 646.0,381.0 Q 646.0,376.0 651.0,376.0 L 720.0,376.0" fill="none" stroke="#1E293B" stroke-width="1.45" marker-end="url(#arr-dark)"/>
+<circle cx="646" cy="376" r="2.5" fill="#1E293B"/>
+<path d="M 646.0,376.0 L 646.0,124.0 Q 646.0,119.0 651.0,119.0 L 728.0,119.0" fill="none" stroke="#2B5B84" stroke-width="1.25" stroke-dasharray="4,3" marker-end="url(#arr-blue)"/>
+<text x="686" y="112" text-anchor="middle" class="math" font-size="10.2" fill="#2B5B84">&#952; <tspan class="math-rm">&#8594;</tspan> &#960;<tspan dy="2" font-size="7.5" class="math-rm">old</tspan></text>
+<rect x="856" y="570" width="204" height="23" rx="11.5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.0" filter="url(#soft-shadow)"/>
+<text x="958" y="585" text-anchor="middle" class="math-rm" font-size="10.8">&#952; &#8592; &#952; &#8722; &#951; &#8711;<tspan dy="2.5" font-size="8" class="math">&#952;</tspan><tspan dy="-2.5">&#8466;</tspan><tspan dy="2.5" font-size="7.8">DAPO</tspan></text>
+<text x="296" y="648" text-anchor="middle" class="caption"><tspan font-weight="bold">(a)</tspan> Fine-Grained Shared+Routed MoE Transformer Layer</text>
+<text x="945" y="648" text-anchor="middle" class="caption"><tspan font-weight="bold">(b)</tspan> Router-Replay Group-Relative Policy Optimization (GRPO / DAPO)</text>
 </svg>

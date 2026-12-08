@@ -1,4 +1,4 @@
-"""End-to-end Verifiable Reasoning RLVR (GRPO/DAPO + MoE Router Replay) demonstration."""
+"""Symbolic reasoning RL experiment using GRPO/DAPO with MoE router replay."""
 
 from __future__ import annotations
 
@@ -13,8 +13,7 @@ from litemoe_rl.models.config import MoEConfig
 from litemoe_rl.models.transformer import MoECausalLM
 from litemoe_rl.rl.grpo_dapo import GRPODAPOConfig, GRPODAPOTrainer
 
-# Compact verifiable symbolic vocabulary:
-# Tokens 0..3 represent integers 0..3; 16 = '+', 17 = 'mod4=', 18 = '<cot>', 19 = '<ans>', 20 = '<eos>'
+# Symbolic vocabulary: 0..3 = integers, 16 = '+', 17 = 'mod4=', 18 = '<cot>', 19 = '<ans>', 20 = '<eos>'
 MOD_BASE = 4
 TOK_PLUS = 16
 TOK_EQ = 17
@@ -24,7 +23,7 @@ TOK_EOS = 20
 
 
 def sample_math_prompts(batch_size: int, device: torch.device) -> torch.Tensor:
-    """Create prompts `[a, '+', b, 'mod16=']` asking for `[TOK_COT, (a+b)//2, TOK_ANS, (a+b)%16]`."""
+    """Sample prompts `[a, '+', b, 'mod4=']` with target `[TOK_COT, (a+b)//2, TOK_ANS, (a+b)%4]`."""
     a = torch.randint(0, MOD_BASE, (batch_size, 1), device=device)
     b = torch.randint(0, MOD_BASE, (batch_size, 1), device=device)
     plus = torch.full((batch_size, 1), TOK_PLUS, device=device, dtype=torch.long)
@@ -33,7 +32,7 @@ def sample_math_prompts(batch_size: int, device: torch.device) -> torch.Tensor:
 
 
 def verifiable_math_reward(prompts: torch.Tensor, completions: torch.Tensor) -> torch.Tensor:
-    """Rule-based verifiable reward: format compliance (+0.25) + intermediate step (+0.25) + exact answer (+1.0)."""
+    """Rule reward combining format tags (+0.30), intermediate quotient (+0.20), and final modulo answer (+1.00)."""
     a = prompts[:, 0]
     b = prompts[:, 2]
     expected_mid = (a + b) // 2
@@ -97,7 +96,7 @@ def main() -> None:
     )
     model = MoECausalLM(moe_cfg).to(backend.device)
 
-    # Brief cold-start SFT warm-up on format + noisy reasoning traces (simulating base/SFT checkpoint prior to RLVR)
+    # Cold-start SFT on noisy supervision before RL optimization
     sft_opt = torch.optim.AdamW(model.parameters(), lr=3e-3)
     model.train()
     for _ in range(args.warmup_steps):
@@ -106,7 +105,6 @@ def main() -> None:
         cot = torch.full((32, 1), TOK_COT, device=backend.device, dtype=torch.long)
         mid = ((a + b) // 2).unsqueeze(-1)
         ans_tok = torch.full((32, 1), TOK_ANS, device=backend.device, dtype=torch.long)
-        # Corrupt 55% of SFT answers so SFT learns syntax + partial reasoning (~50% acc) prior to RLVR
         true_ans = ((a + b) % MOD_BASE).unsqueeze(-1)
         rand_ans = torch.randint(0, MOD_BASE, (32, 1), device=backend.device)
         corrupt_mask = torch.rand((32, 1), device=backend.device) < 0.55

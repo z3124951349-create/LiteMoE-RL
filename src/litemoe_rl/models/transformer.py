@@ -267,14 +267,13 @@ class MoECausalLM(nn.Module):
         attention_mask: torch.Tensor | None = None,
         router_replay: dict[int, torch.Tensor] | None = None,
     ) -> tuple[torch.Tensor, dict[int, torch.Tensor]]:
-        """Compute exact FP32-temperature next-token log-probabilities (avoiding BF16 temperature drift)."""
+        """Compute per-token next-token log-probabilities with FP32 temperature scaling."""
         out = self.forward(
             input_ids=input_ids,
             attention_mask=attention_mask,
             router_replay=router_replay,
             update_router_bias=False,
         )
-        # Cast logits AND temperature division to FP32 (fixes FSDP vs Rollout BF16 drift as in veRL#9086)
         scaled_logits = out.logits[:, :-1, :].float() / float(temperature)
         log_probs_all = F.log_softmax(scaled_logits, dim=-1)
         target_tokens = input_ids[:, 1:].unsqueeze(-1)
@@ -321,7 +320,6 @@ class MoECausalLM(nn.Module):
                 if bool(finished.all()):
                     break
 
-        # Pad if early-stopped so completion length is known, and collect full sequence R3 router traces in 1 pass
         full_attn_mask = torch.ones_like(sequences)
         _, full_router_trace = self.compute_per_token_logprobs(
             sequences, temperature=temperature, attention_mask=full_attn_mask

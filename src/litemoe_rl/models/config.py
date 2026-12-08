@@ -24,7 +24,7 @@ class MoEConfig:
     rms_norm_eps: float = 1e-6
     rope_theta: float = 10000.0
 
-    # MoE architecture settings (DeepSeek-V3 / Pangu-MoE style)
+    # MoE routing parameters
     num_routed_experts: int = 8
     num_shared_experts: int = 1
     top_k: int = 2

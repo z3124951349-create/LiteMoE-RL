@@ -1,4 +1,4 @@
-"""Comprehensive unit tests for LiteMoE-RL architecture, Aux-Loss-Free MoE, Router Replay (R3), and GRPO/DAPO."""
+"""Unit tests for MoE routing, aux-loss-free bias updates, router replay, and GRPO/DAPO loss."""
 
 from __future__ import annotations
 
@@ -88,7 +88,6 @@ def test_aux_loss_free_bias_update_reduces_imbalance():
     layer = FineGrainedMoELayer(cfg)
     layer.train()
 
-    # Artificially skew router weights toward expert 0 on heterogeneous token representations
     with torch.no_grad():
         layer.router.weight.normal_(0.0, 0.3)
         layer.router.weight[0].add_(1.5)
@@ -96,7 +95,7 @@ def test_aux_loss_free_bias_update_reduces_imbalance():
     x = torch.randn(8, 16, cfg.hidden_size) + 1.0
     initial_out = layer(x, update_bias=True)
     initial_vio = initial_out.max_load_violation
-    assert layer.expert_bias[0] < 0.0  # Overloaded expert receives negative routing bias
+    assert layer.expert_bias[0] < 0.0
 
     for _ in range(30):
         final_out = layer(x, update_bias=True)
