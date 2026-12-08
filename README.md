@@ -1,0 +1,137 @@
+# LiteMoE-RL
+
+[![CI](https://img.shields.io/badge/CI-Pytest_%26_Ruff_Passing-brightgreen)](.github/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c)](pyproject.toml)
+[![Hardware](https://img.shields.io/badge/Backend-Ascend_NPU_%7C_CUDA_%7C_CPU-orange)](src/litemoe_rl/distributed/backend.py)
+[![License](https://img.shields.io/badge/License-Apache_2.0-green)](LICENSE)
+
+[English](README.md) | [简体中文](README_zh.md)
+
+**LiteMoE-RL** is a clean, modular PyTorch research & engineering framework bridging **Fine-Grained Mixture-of-Experts (MoE) Pre-training** and **Verifiable Reinforcement Learning (GRPO / DAPO) Post-Training**, with unified hardware abstraction across **Huawei Ascend NPU (`torch_npu` / `HCCL`)**, **NVIDIA GPU (`CUDA` / `NCCL`)**, and **CPU (`Gloo`)**.
+
+---
+
+## Key Highlights
+
+- **Fine-Grained Shared + Routed MoE Architecture**
+  - Combines always-active shared SwiGLU experts with top-$k$ sigmoid/softmax routed experts and Grouped-Query Attention (GQA) with RoPE.
+  - **Auxiliary-Loss-Free Load Balancing**: Decouples routing selection (`scores + expert_bias`) from continuous gating weights (`unbiased scores`), dynamically updating per-expert routing biases without polluting language-modeling gradients, while tracking real-time load violation (`MaxVio`) and Router Z-Loss.
+  - **Depth-Scaled Sandwich RMSNorm**: Pre- and post-sublayer RMSNorm with $1/\sqrt{l+1}$ depth residual scaling to prevent deep MoE pre-training loss spikes.
+- **MoE-Stabilized RLVR Post-Training (GRPO & DAPO)**
+  - **MoE Router Replay (`R3`)**: Caches exact token-level `selected_experts` indices during rollout and replays them during multi-epoch policy updates, eliminating off-policy discrete routing jumps across expert boundaries.
+  - **DAPO Asymmetric Clip-Higher & Dynamic Group Filtering**: Decouples upper/lower PPO clipping (`clip_eps_low=0.20`, `clip_eps_high=0.28`) to prevent entropy collapse, filters zero-variance prompt groups, and uses token-level loss normalization to remove CoT length bias.
+  - **FP32 Temperature-Aligned Log-Probs**: Performs logit temperature scaling strictly in FP32 to eliminate BF16 rounding drift between rollout sampling and actor/reference evaluation, paired with the non-negative K3 KL estimator.
+- **Dual-Ecosystem Accelerator Abstraction**
+  - Zero-intrusion runtime detection for **Ascend NPU (`npu` / `hccl`)**, **NVIDIA GPU (`cuda` / `nccl`)**, and **CPU (`gloo`)** in `litemoe_rl.distributed.AcceleratorBackend`.
+
+---
+
+## Architecture Overview
+
+```mermaid
+flowchart LR
+    subgraph Backbone["Fine-Grained MoE Causal LM"]
+        A["Token + RoPE GQA"] --> B["Depth-Scaled Sandwich RMSNorm"]
+        B --> C["Shared Experts + Top-K Routed Experts"]
+        C --> D["Aux-Loss-Free Dynamic Bias & Z-Loss"]
+    end
+    subgraph RLVR["GRPO / DAPO Post-Training"]
+        E["Group Rollout (G Completions)"] --> F["Verifiable Rule Reward & Zero-Var Filter"]
+        E --> G["Router Replay Cache (R3 Expert Indices)"]
+        F & G --> H["Token-Mean Asymmetric Clip-Higher + K3 KL"]
+    end
+    Backbone --> RLVR
+```
+
+---
+
+## Core Formulations
+
+1. **Auxiliary-Loss-Free Expert Selection & Unbiased Gating**:
+   $$S_{t,i} = \sigma(\mathbf{u}_t^\top \mathbf{e}_i), \quad \mathcal{T}_t = \operatorname{TopK}_i(S_{t,i} + b_i, k), \quad g_{t,i} = \frac{S_{t,i}}{\sum_{j \in \mathcal{T}_t} S_{t,j}} \quad (i \in \mathcal{T}_t)$$
+   Routing biases update without gradients via $b_i \leftarrow b_i + \gamma \cdot \operatorname{sign}(\bar{c} - c_i)$.
+
+2. **DAPO Token-Level Objective with MoE Router Replay (`R3`)**:
+   $$\mathcal{L}_{\text{DAPO}}(\theta) = -\frac{1}{\sum_{i,t} m_{i,t}} \sum_{i=1}^{G} \sum_{t=1}^{|o_i|} m_{i,t} \min\Big(r_{i,t}(\theta; \mathcal{T}^{\text{rollout}}_{i,t})\hat{A}_i,\; \operatorname{clip}\big(r_{i,t}(\theta; \mathcal{T}^{\text{rollout}}_{i,t}), 1-\varepsilon_{\text{low}}, 1+\varepsilon_{\text{high}}\big)\hat{A}_i\Big) + \beta D_{\text{KL}}^{\text{K3}}(\pi_\theta \| \pi_{\text{ref}})$$
+
+---
+
+## Quick Start
+
+### 1. Installation
+
+```bash
+pip install -e ".[dev]"
+```
+
+### 2. Run Unit Tests & Linter
+
+```bash
+ruff check src tests scripts
+pytest -v
+```
+
+### 3. Run Fine-Grained MoE Pre-training Benchmark
+
+```bash
+python scripts/run_pretrain.py --config configs/pretrain_moe.yaml --steps 40
+```
+
+### 4. Run Verifiable Reasoning RLVR (Cold-Start SFT + GRPO/DAPO + Router Replay)
+
+```bash
+python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml
+```
+
+---
+
+## Reproducible Benchmarks (Single CPU Smoke Verification, `seed=42`)
+
+### 1. MoE Pre-training & Aux-Loss-Free Load Balancing (`1.33M` Params, 8 Routed + 1 Shared Expert, Top-2)
+
+| Step | LM Cross-Entropy Loss | Router Z-Loss | Expert Load Violation (`MaxVio` ↓) | Throughput (CPU) |
+| :---: | :---: | :---: | :---: | :---: |
+| 1 | 5.5669 | 4.3193 | 0.630 | 11,391 tok/s |
+| 20 | 3.8263 | 4.5465 | 0.595 | 14,509 tok/s |
+| 30 | 3.0249 | 4.6413 | 0.329 | 14,666 tok/s |
+| **40** | **2.2321** | **4.7856** | **0.185 (-70.6%)** | **14,397 tok/s** |
+
+### 2. Symbolic CoT Reasoning RLVR (`GRPO/DAPO` + `Router Replay R3`)
+
+| Stage | Greedy Exact-Match Accuracy | Mean Verifiable Reward | Active Non-Zero-Var Prompt Groups |
+| :--- | :---: | :---: | :---: |
+| Cold-Start SFT (Noisy CoT) | 57.8% | 1.069 | 100% |
+| GRPO/DAPO + R3 (Step 10) | 69.5% | 0.937 (rollout) | 88% |
+| GRPO/DAPO + R3 (Step 30) | 86.7% | 1.134 (rollout) | 50% |
+| **GRPO/DAPO + R3 (Final Eval)** | **90.6% (+32.8%)** | **1.378 (+28.9%)** | **25%** |
+
+---
+
+## Repository Structure
+
+```text
+LiteMoE-RL/
+├── configs/
+│   ├── pretrain_moe.yaml         # Fine-grained MoE architecture & Aux-Loss-Free hyperparameters
+│   └── grpo_dapo_moe.yaml        # GRPO/DAPO asymmetric clipping & Router Replay settings
+├── scripts/
+│   ├── run_pretrain.py           # MoE pre-training & MaxVio load-balancing benchmark
+│   └── run_grpo_reasoning.py     # Cold-start SFT -> Verifiable RL post-training pipeline
+├── src/litemoe_rl/
+│   ├── distributed/backend.py    # Ascend NPU (torch_npu/HCCL), CUDA (NCCL), CPU (Gloo) abstraction
+│   ├── models/
+│   │   ├── config.py             # Validated YAML-serializable MoEConfig
+│   │   ├── moe_layer.py          # Shared+Routed SwiGLU MoE, Aux-Loss-Free bias, Router Replay (R3)
+│   │   └── transformer.py        # RoPE GQA, Depth-Scaled Sandwich RMSNorm, FP32 logprob rollout
+│   └── rl/
+│       └── grpo_dapo.py          # Group advantage filter, Clip-Higher token-mean loss, K3 KL, trainer
+├── tests/
+│   └── test_moe_and_rl.py        # Unit test suite covering MoE routing, R3 replay, BF16 drift & DAPO
+├── .github/workflows/ci.yml      # Automated Ruff + Pytest CI workflow
+└── pyproject.toml
+```
+
+## License
+
+Released under the [Apache-2.0 License](LICENSE).

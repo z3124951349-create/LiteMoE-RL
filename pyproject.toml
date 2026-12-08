@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "litemoe-rl"
+version = "0.1.0"
+description = "Modular PyTorch framework for Fine-Grained MoE Pre-training & Verifiable RL (GRPO/DAPO) Post-Training with Ascend NPU & CUDA support."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+keywords = [
+    "foundation-models",
+    "mixture-of-experts",
+    "moe",
+    "pretraining",
+    "reinforcement-learning",
+    "grpo",
+    "dapo",
+    "router-replay",
+    "ascend-npu",
+    "pytorch",
+]
+dependencies = [
+    "torch>=2.2.0",
+    "numpy>=1.26.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

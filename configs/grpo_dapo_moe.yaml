@@ -1,0 +1,15 @@
+group_size: 8
+max_new_tokens: 4
+temperature: 0.85
+learning_rate: 0.0005
+weight_decay: 0.01
+max_grad_norm: 1.0
+ppo_epochs: 2
+clip_eps_low: 0.20
+clip_eps_high: 0.28
+kl_beta: 0.01
+normalize_by_std: true
+loss_agg_mode: token-mean
+dynamic_filter_zero_var_groups: true
+mask_truncated_completions: false
+enable_router_replay: true
