@@ -73,12 +73,12 @@ r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_
 
 4-epoch inner PPO optimization per rollout step (`group_size=4`, 12 RL steps on `6 × A100-SXM4-80GB`, upper-16 MoE layer LoRA + trainable 256-way TopK routers, evaluated via greedy `Pass@1` on the full official `GSM8K` test split `N = 1,319`; complete trace and paired McNemar tests in [`results/qwen35_35b_gsm8k_ablation.json`](results/qwen35_35b_gsm8k_ablation.json)):
 
-| Method | Clip Range | Epoch-4 Flip Rate (↓) | `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | Step 6 `Pass@1` | Step 12 `Pass@1 ± SE` (`Hits / 1319`) | Strict `####` | Paired McNemar `p` vs. Ours |
+| Method | Clip | Epoch-4 Flip Rate (↓) | `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | Step 6 `Pass@1` | Step 12 `Pass@1 ± SE` (`Hits / 1319`) | Strict `####` | Paired McNemar `p` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | — | 81.43% ± 1.07% (`1074 / 1319`) | 78.09% | `p < 1e-11` (`108W / 27L`) |
-| `DAPO + Unanchored R3` (Null-Space Drift) | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `p = 4.0e-6` (`142W / 74L`) |
-| Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.88% (max 13.65%) | 0.306 | 0.238 | 85.29% (`1125`) | 84.53% ± 1.00% (`1115 / 1319`) | 82.87% | `p = 5.2e-4` (`84W / 44L`) |
-| `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 5.12% (max 13.90%) | 0.226 | 0.127 | 86.73% (`1144`) | 86.13% ± 0.95% (`1136 / 1319`) | 84.08% | `p = 0.110` (`73W / 54L`) |
+| Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | — | 81.43% ± 1.07% (`1074 / 1319`) | 78.09% | `< 1e-11` (`108W/27L`) |
+| `DAPO + Unanchored R3` (Null-Space Drift) | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `4.0e-6` (`142W/74L`) |
+| Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.88% (max 13.65%) | 0.306 | 0.238 | 85.29% (`1125`) | 84.53% ± 1.00% (`1115 / 1319`) | 82.87% | `5.2e-4` (`84W/44L`) |
+| `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 5.12% (max 13.90%) | 0.226 | 0.127 | 86.73% (`1144`) | 86.13% ± 0.95% (`1136 / 1319`) | 84.08% | `0.110` (`73W/54L`) |
 | **`LiteMoE-RL` (`DAPO + Simplex-Anchored R3`)** | **`[0.80, 1.28]`** | **`0.00%`** | **`0.096`** | **`0.033`** | **`88.25%` (`1164`)** | **`87.57% ± 0.91%` (`1155 / 1319`)** | **`85.44%`** | — |
 
 > **Finding 1 (Partition-Function Null-Space Drift vs. Full-Simplex Anchoring)**: Under unanchored `R3`, Top-`k` subset renormalization zeroes out policy gradients to the 248 non-replayed experts, causing `GSM8K` accuracy to drop below zero-shot base at Step 6 (`79.30%`, `1,046 / 1,319`) and lag at Step 12 (`82.41%`, `1,087 / 1,319`). Restoring 256-way coupling via full-simplex router KL anchoring recovers **`+8.95 pp` (`+118` problems)** at Step 6 and **`+5.16 pp` (`+68` problems, two-sided McNemar `p = 4.0e-6`)** at Step 12, while outperforming `Standard GRPO` by **`+3.04 pp` (`+40` problems, `p = 5.2e-4`)** and maintaining a **`+1.44 pp` to `+1.52 pp` (`+19` to `+20` problems, `p = 0.11`)** positive margin with `2.4×` tighter ratio excursion (`0.096` vs. `0.226`) and `3.9×` lower K3 KL (`0.033` vs. `0.127`) over `DAPO (w/o R3)`.
