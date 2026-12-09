@@ -148,16 +148,16 @@
 <rect x="684.0" y="42.0" width="236.0" height="196.0" fill="none" stroke="#334155" stroke-width="1.15"/>
 <text x="802.0" y="270.0" text-anchor="middle" class="axis-lbl">Inner PPO Optimization Epoch</text>
 <text x="646.0" y="140.0" text-anchor="middle" class="axis-lbl" transform="rotate(-90 646.0 140.0)">Top-8 Expert Flip Rate (%)</text>
-<path d="M 684.0,163.1 L 762.7,142.0 L 841.3,121.2 L 920.0,102.6" fill="none" stroke="#64748B" stroke-width="1.9" stroke-dasharray="4.5,3"/>
-<rect x="681.3" y="160.4" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<rect x="760.0" y="139.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<rect x="838.6" y="118.5" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<rect x="917.3" y="99.9" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<path d="M 684.0,175.8 L 762.7,154.5 L 841.3,133.7 L 920.0,115.5" fill="none" stroke="#C05621" stroke-width="1.9" stroke-dasharray="4.5,3"/>
-<circle cx="684.0" cy="175.8" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<circle cx="762.7" cy="154.5" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<circle cx="841.3" cy="133.7" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<circle cx="920.0" cy="115.5" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<path d="M 684.0,160.0 L 762.7,139.8 L 841.3,120.0 L 920.0,103.2" fill="none" stroke="#64748B" stroke-width="1.9" stroke-dasharray="4.5,3"/>
+<rect x="681.3" y="157.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<rect x="760.0" y="137.1" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<rect x="838.6" y="117.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<rect x="917.3" y="100.5" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<path d="M 684.0,186.3 L 762.7,168.2 L 841.3,151.7 L 920.0,137.6" fill="none" stroke="#C05621" stroke-width="1.9" stroke-dasharray="4.5,3"/>
+<circle cx="684.0" cy="186.3" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<circle cx="762.7" cy="168.2" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<circle cx="841.3" cy="151.7" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<circle cx="920.0" cy="137.6" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
 <path d="M 684.0,238.0 L 762.7,238.0 L 841.3,238.0 L 920.0,238.0" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-dasharray="4.5,3"/>
 <rect x="681.3" y="235.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
 <rect x="760.0" y="235.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
@@ -178,60 +178,61 @@
 <line x1="699.0" y1="99.0" x2="714.0" y2="99.0" stroke="#2B5B84" stroke-width="1.8"/>
 <text x="719.0" y="102.0" class="leg">Anchored R3 (Ours)</text>
 <text x="802.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(c)</tspan> Off-Policy Router Drift</text>
-<text x="1116.0" y="25" text-anchor="middle" class="title">Qwen3.5-35B-A3B GSM8K Pass@1</text>
+<text x="1116.0" y="25" text-anchor="middle" class="title">35B-A3B GSM8K Pass@1 (N=1319)</text>
 <line x1="998.0" y1="238.0" x2="1234.0" y2="238.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="994.5" y1="238.0" x2="998.0" y2="238.0" stroke="#334155" stroke-width="1.1"/>
-<text x="991.0" y="241.5" text-anchor="end" class="tick">66%</text>
+<text x="991.0" y="241.5" text-anchor="end" class="tick">70%</text>
 <line x1="998.0" y1="189.0" x2="1234.0" y2="189.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="994.5" y1="189.0" x2="998.0" y2="189.0" stroke="#334155" stroke-width="1.1"/>
-<text x="991.0" y="192.5" text-anchor="end" class="tick">74%</text>
+<text x="991.0" y="192.5" text-anchor="end" class="tick">75%</text>
 <line x1="998.0" y1="140.0" x2="1234.0" y2="140.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="994.5" y1="140.0" x2="998.0" y2="140.0" stroke="#334155" stroke-width="1.1"/>
-<text x="991.0" y="143.5" text-anchor="end" class="tick">82%</text>
+<text x="991.0" y="143.5" text-anchor="end" class="tick">80%</text>
 <line x1="998.0" y1="91.0" x2="1234.0" y2="91.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="994.5" y1="91.0" x2="998.0" y2="91.0" stroke="#334155" stroke-width="1.1"/>
-<text x="991.0" y="94.5" text-anchor="end" class="tick">90%</text>
+<text x="991.0" y="94.5" text-anchor="end" class="tick">85%</text>
 <line x1="998.0" y1="42.0" x2="1234.0" y2="42.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="994.5" y1="42.0" x2="998.0" y2="42.0" stroke="#334155" stroke-width="1.1"/>
-<text x="991.0" y="45.5" text-anchor="end" class="tick">98%</text>
-<line x1="998.0" y1="238.0" x2="998.0" y2="241.5" stroke="#334155" stroke-width="1.1"/>
-<text x="998.0" y="253.0" text-anchor="middle" class="tick">0</text>
-<line x1="1116.0" y1="238.0" x2="1116.0" y2="241.5" stroke="#334155" stroke-width="1.1"/>
-<text x="1116.0" y="253.0" text-anchor="middle" class="tick">6</text>
-<line x1="1234.0" y1="238.0" x2="1234.0" y2="241.5" stroke="#334155" stroke-width="1.1"/>
-<text x="1234.0" y="253.0" text-anchor="middle" class="tick">12</text>
+<text x="991.0" y="45.5" text-anchor="end" class="tick">90%</text>
+<line x1="1009.8" y1="238.0" x2="1009.8" y2="241.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1009.8" y="253.0" text-anchor="middle" class="tick">0</text>
+<line x1="1097.1" y1="238.0" x2="1097.1" y2="241.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1097.1" y="253.0" text-anchor="middle" class="tick">6</text>
+<line x1="1184.4" y1="238.0" x2="1184.4" y2="241.5" stroke="#334155" stroke-width="1.1"/>
+<text x="1184.4" y="253.0" text-anchor="middle" class="tick">12</text>
 <rect x="998.0" y="42.0" width="236.0" height="196.0" fill="none" stroke="#334155" stroke-width="1.15"/>
 <text x="1116.0" y="270.0" text-anchor="middle" class="axis-lbl">RLVR Training Step</text>
 <text x="960.0" y="140.0" text-anchor="middle" class="axis-lbl" transform="rotate(-90 960.0 140.0)">GSM8K Exact-Match (%)</text>
-<path d="M 998.0,127.8 L 1116.0,146.1 L 1234.0,146.1" fill="none" stroke="#64748B" stroke-width="1.9" stroke-dasharray="4.5,3"/>
-<rect x="995.3" y="125.0" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<rect x="1113.3" y="143.4" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<rect x="1231.3" y="143.4" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
-<text x="1228.0" y="140.1" text-anchor="end" class="leg" font-weight="600" fill="#64748B">81%</text>
-<path d="M 998.0,127.8 L 1116.0,103.2 L 1234.0,97.1" fill="none" stroke="#C05621" stroke-width="1.9" stroke-dasharray="4.5,3"/>
-<circle cx="998.0" cy="127.8" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<circle cx="1116.0" cy="103.2" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<circle cx="1234.0" cy="97.1" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
-<text x="1228.0" y="91.1" text-anchor="end" class="leg" font-weight="600" fill="#C05621">89%</text>
-<path d="M 998.0,127.8 L 1116.0,121.6 L 1234.0,219.6" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-dasharray="4.5,3"/>
-<rect x="995.3" y="125.0" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
-<rect x="1113.3" y="118.9" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
-<rect x="1231.3" y="216.9" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
-<text x="1222.0" y="223.6" text-anchor="end" class="leg" font-weight="600" fill="#DC2626">69%</text>
-<path d="M 998.0,127.8 L 1116.0,66.5 L 1234.0,72.6" fill="none" stroke="#2B5B84" stroke-width="1.9"/>
-<polygon points="998.0,124.2 1001.6,127.8 998.0,131.3 994.4,127.8" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
-<polygon points="1116.0,62.9 1119.6,66.5 1116.0,70.1 1112.4,66.5" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
-<polygon points="1234.0,69.0 1237.6,72.6 1234.0,76.2 1230.4,72.6" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
-<text x="1228.0" y="66.6" text-anchor="end" class="leg" font-weight="600" fill="#2B5B84">93%</text>
-<text x="1116.0" y="59.5" text-anchor="middle" class="leg" font-weight="600" fill="#2B5B84">94%</text>
-<rect x="1006.0" y="168.0" width="136" height="64.0" rx="2.5" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="0.8"/>
-<line x1="1011.0" y1="177.5" x2="1026.0" y2="177.5" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="180.5" class="leg">GRPO (w/o R3)</text>
-<line x1="1011.0" y1="191.0" x2="1026.0" y2="191.0" stroke="#C05621" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="194.0" class="leg">DAPO (w/o R3)</text>
-<line x1="1011.0" y1="204.5" x2="1026.0" y2="204.5" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="207.5" class="leg">Unanchored R3</text>
-<line x1="1011.0" y1="218.0" x2="1026.0" y2="218.0" stroke="#2B5B84" stroke-width="1.8"/>
-<text x="1031.0" y="221.0" class="leg">Anchored R3 (Ours)</text>
-<text x="1116.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(d)</tspan> GSM8K Test Accuracy</text>
+<path d="M 1009.8,126.0 L 1097.1,88.2 L 1184.4,95.6" fill="none" stroke="#64748B" stroke-width="1.9" stroke-dasharray="4.5,3"/>
+<rect x="1007.1" y="123.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<rect x="1094.4" y="85.5" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<rect x="1181.7" y="92.9" width="5.4" height="5.4" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+<text x="1190.9" y="98.6" text-anchor="start" class="leg" font-weight="600" fill="#64748B">84.5%</text>
+<path d="M 1009.8,126.0 L 1097.1,74.0 L 1184.4,79.9" fill="none" stroke="#C05621" stroke-width="1.9" stroke-dasharray="4.5,3"/>
+<circle cx="1009.8" cy="126.0" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<circle cx="1097.1" cy="74.0" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<circle cx="1184.4" cy="79.9" r="3.0" fill="#FFFFFF" stroke="#C05621" stroke-width="1.7"/>
+<text x="1190.9" y="82.9" text-anchor="start" class="leg" font-weight="600" fill="#C05621">86.1%</text>
+<path d="M 1009.8,126.0 L 1097.1,146.9 L 1184.4,116.4" fill="none" stroke="#DC2626" stroke-width="1.9" stroke-dasharray="4.5,3"/>
+<rect x="1007.1" y="123.3" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+<rect x="1094.4" y="144.2" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+<rect x="1181.7" y="113.7" width="5.4" height="5.4" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.6"/>
+<text x="1190.9" y="119.4" text-anchor="start" class="leg" font-weight="600" fill="#DC2626">82.4%</text>
+<text x="1097.1" y="159.4" text-anchor="middle" class="leg" font-weight="600" fill="#DC2626">79.3%</text>
+<path d="M 1009.8,126.0 L 1097.1,59.2 L 1184.4,65.8" fill="none" stroke="#2B5B84" stroke-width="1.9"/>
+<polygon points="1009.8,122.4 1013.4,126.0 1009.8,129.6 1006.2,126.0" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
+<polygon points="1097.1,55.6 1100.7,59.2 1097.1,62.8 1093.5,59.2" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
+<polygon points="1184.4,62.2 1188.0,65.8 1184.4,69.4 1180.8,65.8" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
+<text x="1190.9" y="68.8" text-anchor="start" class="leg" font-weight="600" fill="#2B5B84">87.6%</text>
+<text x="1097.1" y="52.2" text-anchor="middle" class="leg" font-weight="600" fill="#2B5B84">88.2%</text>
+<rect x="1006.0" y="169.0" width="136" height="64.0" rx="2.5" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="1011.0" y1="178.5" x2="1026.0" y2="178.5" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,2.5"/>
+<text x="1031.0" y="181.5" class="leg">GRPO (w/o R3)</text>
+<line x1="1011.0" y1="192.0" x2="1026.0" y2="192.0" stroke="#C05621" stroke-width="1.8" stroke-dasharray="4,2.5"/>
+<text x="1031.0" y="195.0" class="leg">DAPO (w/o R3)</text>
+<line x1="1011.0" y1="205.5" x2="1026.0" y2="205.5" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2.5"/>
+<text x="1031.0" y="208.5" class="leg">Unanchored R3</text>
+<line x1="1011.0" y1="219.0" x2="1026.0" y2="219.0" stroke="#2B5B84" stroke-width="1.8"/>
+<text x="1031.0" y="222.0" class="leg">Anchored R3 (Ours)</text>
+<text x="1116.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(d)</tspan> Full GSM8K Accuracy</text>
 </svg>

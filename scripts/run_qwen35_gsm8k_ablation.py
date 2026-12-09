@@ -285,6 +285,24 @@ def measure_bf16_temperature_drift(
     return results
 
 
+def paired_mcnemar_pvalue(flags_a: list[int], flags_b: list[int]) -> dict[str, float | int]:
+    """Exact two-sided binomial McNemar test between two binary correctness vectors over N items."""
+    a_only = sum(1 for a, b in zip(flags_a, flags_b) if a == 1 and b == 0)
+    b_only = sum(1 for a, b in zip(flags_a, flags_b) if a == 0 and b == 1)
+    n_disc = a_only + b_only
+    if n_disc == 0:
+        return {"a_wins": 0, "b_wins": 0, "p_value": 1.0}
+    k = min(a_only, b_only)
+    # Exact two-sided binomial tail 2 * sum_{i=0}^k C(n_disc, i) * 0.5^n_disc
+    log_half_n = -n_disc * math.log(2.0)
+    tail = 0.0
+    for i in range(k + 1):
+        log_c = math.lgamma(n_disc + 1) - math.lgamma(i + 1) - math.lgamma(n_disc - i + 1)
+        tail += math.exp(log_c + log_half_n)
+    p_val = min(1.0, 2.0 * tail)
+    return {"a_wins": a_only, "b_wins": b_only, "p_value": round(p_val, 6)}
+
+
 @torch.no_grad()
 def evaluate_gsm8k(
     model: nn.Module,
@@ -292,17 +310,21 @@ def evaluate_gsm8k(
     tokenizer,
     eval_items: list[dict],
     input_device: torch.device,
-    batch_size: int = 25,
+    batch_size: int = 64,
     max_new_tokens: int = 128,
-) -> dict[str, float]:
-    """Greedy Pass@1 Exact-Match evaluation on held-out GSM8K test problems."""
+) -> tuple[dict[str, float], list[int]]:
+    """Length-sorted greedy Pass@1 Exact-Match evaluation over held-out GSM8K test problems."""
     controller.set_mode("off")
     model.eval()
-    exact_hits = 0
-    strict_hash_hits = 0
+    n = len(eval_items)
+    order = sorted(range(n), key=lambda idx: len(eval_items[idx]["question"]))
+    correct_flags = [0] * n
+    strict_flags = [0] * n
 
-    for start in range(0, len(eval_items), batch_size):
-        batch = eval_items[start : start + batch_size]
+    t_ev = time.perf_counter()
+    for b_idx, start in enumerate(range(0, n, batch_size)):
+        idxs = order[start : start + batch_size]
+        batch = [eval_items[i] for i in idxs]
         prompts = [format_gsm8k_prompt(tokenizer, row["question"]) for row in batch]
         enc = tokenizer(prompts, return_tensors="pt", padding=True).to(input_device)
         p_len = enc.input_ids.shape[1]
@@ -314,18 +336,31 @@ def evaluate_gsm8k(
             pad_token_id=tokenizer.pad_token_id,
         )
         decoded = tokenizer.batch_decode(gen[:, p_len:], skip_special_tokens=True)
-        for text, row in zip(decoded, batch):
+        for orig_i, text, row in zip(idxs, decoded, batch):
             gold = extract_gold_gsm8k(row["answer"])
             _, is_exact, has_hash = score_gsm8k_completion(text, gold)
-            exact_hits += int(is_exact)
-            strict_hash_hits += int(is_exact and has_hash)
+            correct_flags[orig_i] = int(is_exact)
+            strict_flags[orig_i] = int(is_exact and has_hash)
+        if (b_idx + 1) % 5 == 0 or (start + batch_size) >= n:
+            done = min(start + batch_size, n)
+            cur_acc = sum(correct_flags[i] for i in order[:done]) / max(done, 1) * 100.0
+            print(f"    [Eval Progress {done}/{n}] Running Acc={cur_acc:.2f}% ({time.perf_counter() - t_ev:.1f}s)")
 
-    n = max(len(eval_items), 1)
-    return {
-        "pass_at_1_acc": round(exact_hits / n * 100.0, 2),
-        "strict_format_acc": round(strict_hash_hits / n * 100.0, 2),
+    exact_hits = sum(correct_flags)
+    strict_hits = sum(strict_flags)
+    denom = max(n, 1)
+    p = exact_hits / denom
+    se_pct = math.sqrt(max(p * (1.0 - p), 0.0) / denom) * 100.0
+    metrics = {
+        "pass_at_1_acc": round(p * 100.0, 2),
+        "strict_format_acc": round(strict_hits / denom * 100.0, 2),
+        "se_pct": round(se_pct, 2),
+        "exact_hits": exact_hits,
+        "strict_hits": strict_hits,
         "num_eval": n,
+        "eval_sec": round(time.perf_counter() - t_ev, 1),
     }
+    return metrics, correct_flags
 
 
 def run_ablation_arm(
@@ -354,8 +389,9 @@ def run_ablation_arm(
     router_kl_beta: float,
     lr: float,
     eval_every: int,
+    eval_batch_size: int,
     base_eval: dict[str, float],
-) -> dict:
+) -> tuple[dict, list[int]]:
     """Execute one controlled multi-epoch RLVR training arm starting from identical initial weights."""
     reset_trainable_state(model, num_upper_layers, lora_modules, init_router_weights, seed=42)
     controller.refresh_anchor_weights()
@@ -370,6 +406,7 @@ def run_ablation_arm(
 
     step_logs = []
     eval_logs = [{"step": 0, **base_eval}]
+    final_flags: list[int] = []
     temperature = 0.8
     max_new_tokens = 128
     mini_batch_size = 8
@@ -568,34 +605,45 @@ def run_ablation_arm(
         )
 
         if step % eval_every == 0 or step == rl_steps:
-            ev = evaluate_gsm8k(model, controller, tokenizer, eval_items, input_device)
+            ev, ev_flags = evaluate_gsm8k(
+                model, controller, tokenizer, eval_items, input_device, batch_size=eval_batch_size
+            )
+            final_flags = ev_flags
             eval_logs.append({"step": step, **ev})
             print(
                 f"  >>> [{arm_name} Eval @ Step {step:02d}] "
-                f"GSM8K Pass@1={ev['pass_at_1_acc']:.2f}% | Strict ####={ev['strict_format_acc']:.2f}%"
+                f"GSM8K Pass@1={ev['pass_at_1_acc']:.2f}% +- {ev['se_pct']:.2f}% "
+                f"({ev['exact_hits']}/{ev['num_eval']}) | Strict ####={ev['strict_format_acc']:.2f}%"
             )
 
     mean_ep4_flip = sum(s["final_epoch_flip_pct"] for s in step_logs) / max(len(step_logs), 1)
     mean_ep4_ratio_p95 = sum(s["final_epoch_ratio_p95"] for s in step_logs) / max(len(step_logs), 1)
     mean_ep4_kl = sum(s["final_epoch_kl"] for s in step_logs) / max(len(step_logs), 1)
-    return {
-        "arm": arm_name,
-        "use_router_replay": use_router_replay,
-        "anchor_router_simplex": anchor_router_simplex,
-        "router_lr_scale": router_lr_scale,
-        "router_kl_beta": router_kl_beta,
-        "clip_range": [round(1.0 - clip_low, 2), round(1.0 + clip_high, 2)],
-        "dynamic_filter": dynamic_filter,
-        "loss_agg_mode": loss_agg_mode,
-        "mean_ep4_flip_pct": round(mean_ep4_flip, 3),
-        "mean_ep4_ratio_p95": round(mean_ep4_ratio_p95, 4),
-        "mean_ep4_kl": round(mean_ep4_kl, 5),
-        "initial_pass_at_1": eval_logs[0]["pass_at_1_acc"],
-        "final_pass_at_1": eval_logs[-1]["pass_at_1_acc"],
-        "final_strict_format_acc": eval_logs[-1]["strict_format_acc"],
-        "eval_trajectory": eval_logs,
-        "step_logs": step_logs,
-    }
+    peak_pass_at_1 = max(e["pass_at_1_acc"] for e in eval_logs)
+    return (
+        {
+            "arm": arm_name,
+            "use_router_replay": use_router_replay,
+            "anchor_router_simplex": anchor_router_simplex,
+            "router_lr_scale": router_lr_scale,
+            "router_kl_beta": router_kl_beta,
+            "clip_range": [round(1.0 - clip_low, 2), round(1.0 + clip_high, 2)],
+            "dynamic_filter": dynamic_filter,
+            "loss_agg_mode": loss_agg_mode,
+            "mean_ep4_flip_pct": round(mean_ep4_flip, 3),
+            "mean_ep4_ratio_p95": round(mean_ep4_ratio_p95, 4),
+            "mean_ep4_kl": round(mean_ep4_kl, 5),
+            "initial_pass_at_1": eval_logs[0]["pass_at_1_acc"],
+            "peak_pass_at_1": peak_pass_at_1,
+            "final_pass_at_1": eval_logs[-1]["pass_at_1_acc"],
+            "final_se_pct": eval_logs[-1]["se_pct"],
+            "final_exact_hits": eval_logs[-1]["exact_hits"],
+            "final_strict_format_acc": eval_logs[-1]["strict_format_acc"],
+            "eval_trajectory": eval_logs,
+            "step_logs": step_logs,
+        },
+        final_flags,
+    )
 
 
 def main() -> None:
@@ -605,8 +653,9 @@ def main() -> None:
     parser.add_argument("--prompts-per-step", type=int, default=4)
     parser.add_argument("--group-size", type=int, default=4)
     parser.add_argument("--ppo-epochs", type=int, default=4)
-    parser.add_argument("--num-eval", type=int, default=100)
-    parser.add_argument("--eval-every", type=int, default=5)
+    parser.add_argument("--num-eval", type=int, default=1319)
+    parser.add_argument("--eval-batch-size", type=int, default=64)
+    parser.add_argument("--eval-every", type=int, default=6)
     parser.add_argument("--lr", type=float, default=1.2e-4)
     parser.add_argument("--upper-layers", type=int, default=16)
     parser.add_argument("--lora-rank", type=int, default=16)
@@ -649,44 +698,34 @@ def main() -> None:
 
     ds = load_dataset("openai/gsm8k", "main")
     train_items = list(ds["train"])
-    eval_items = list(ds["test"])[: args.num_eval]
+    full_test = list(ds["test"])
+    eval_items = full_test if args.num_eval <= 0 or args.num_eval >= len(full_test) else full_test[: args.num_eval]
     out_path = Path(args.output)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    if args.append_anchored_arm and out_path.exists():
-        existing = json.loads(out_path.read_text(encoding="utf-8"))
-        base_eval = existing["base_eval"]
-        drift_table = existing["bf16_vs_fp32_temperature_drift"]
-        arms_results = []
-        for arm_entry in existing["ablation_arms"]:
-            if arm_entry["arm"] == "LiteMoE-RL (DAPO + R3)" and not arm_entry.get("anchor_router_simplex", False):
-                arm_entry["arm"] = "DAPO + Unanchored R3"
-            if arm_entry["arm"] != "LiteMoE-RL (DAPO + Simplex-Anchored R3)":
-                arms_results.append(arm_entry)
-        arm_specs = [
-            ("LiteMoE-RL (DAPO + Simplex-Anchored R3)", 0.20, 0.28, True, "token-mean", True, True, 0.05, 0.10),
-        ]
-    else:
-        drift_table = measure_bf16_temperature_drift(
-            model, tokenizer, [r["question"] for r in eval_items], input_device
-        )
+    drift_table = measure_bf16_temperature_drift(model, tokenizer, [r["question"] for r in eval_items], input_device)
 
-        print(f"\nEvaluating Base Checkpoint on GSM8K Test Subset (N={len(eval_items)})...")
-        base_eval = evaluate_gsm8k(model, controller, tokenizer, eval_items, input_device)
-        print(
-            f"[Base Checkpoint GSM8K] Pass@1={base_eval['pass_at_1_acc']:.2f}% | "
-            f"Strict ####={base_eval['strict_format_acc']:.2f}%"
-        )
+    print(f"\nEvaluating Base Checkpoint on GSM8K Test Split (N={len(eval_items)})...")
+    base_eval, base_flags = evaluate_gsm8k(
+        model, controller, tokenizer, eval_items, input_device, batch_size=args.eval_batch_size
+    )
+    print(
+        f"[Base Checkpoint GSM8K N={len(eval_items)}] "
+        f"Pass@1={base_eval['pass_at_1_acc']:.2f}% +- {base_eval['se_pct']:.2f}% "
+        f"({base_eval['exact_hits']}/{base_eval['num_eval']}) | Strict ####={base_eval['strict_format_acc']:.2f}%"
+    )
 
-        arms_results = []
-        arm_specs = [
-            ("Standard GRPO (w/o R3)", 0.20, 0.20, False, "seq-mean", False, False, 1.5, 0.0),
-            ("DAPO (w/o R3)", 0.20, 0.28, True, "token-mean", False, False, 1.5, 0.0),
-            ("DAPO + Unanchored R3", 0.20, 0.28, True, "token-mean", True, False, 1.5, 0.0),
-            ("LiteMoE-RL (DAPO + Simplex-Anchored R3)", 0.20, 0.28, True, "token-mean", True, True, 0.05, 0.10),
-        ]
+    arms_results: list[dict] = []
+    flags_by_arm: dict[str, list[int]] = {"Base Checkpoint": base_flags}
+    arm_specs = [
+        ("Standard GRPO (w/o R3)", 0.20, 0.20, False, "seq-mean", False, False, 1.5, 0.0),
+        ("DAPO (w/o R3)", 0.20, 0.28, True, "token-mean", False, False, 1.5, 0.0),
+        ("DAPO + Unanchored R3", 0.20, 0.28, True, "token-mean", True, False, 1.5, 0.0),
+        ("LiteMoE-RL (DAPO + Simplex-Anchored R3)", 0.20, 0.28, True, "token-mean", True, True, 0.05, 0.10),
+    ]
 
     for name, c_low, c_high, dyn_filt, agg, use_r3, anch_s, r_lr_s, r_kl_b in arm_specs:
-        res = run_ablation_arm(
+        res, arm_flags = run_ablation_arm(
             arm_name=name,
             model=model,
             controller=controller,
@@ -712,11 +751,38 @@ def main() -> None:
             router_kl_beta=r_kl_b,
             lr=args.lr,
             eval_every=args.eval_every,
+            eval_batch_size=args.eval_batch_size,
             base_eval=base_eval,
         )
         arms_results.append(res)
+        flags_by_arm[name] = arm_flags
 
-    out_path.parent.mkdir(parents=True, exist_ok=True)
+        # Write incremental durable checkpoint after each completed arm
+        partial_summary = {
+            "model": "Qwen3.5-35B-A3B",
+            "num_moe_layers": len(controller.routers),
+            "num_experts_per_layer": 256,
+            "top_k": 8,
+            "patched_grouped_gemm_layers": patched_layers,
+            "num_gpus": torch.cuda.device_count(),
+            "gpu_name": torch.cuda.get_device_name(0),
+            "gsm8k_eval_size": len(eval_items),
+            "rl_steps": args.rl_steps,
+            "ppo_epochs": args.ppo_epochs,
+            "group_size": args.group_size,
+            "bf16_vs_fp32_temperature_drift": drift_table,
+            "base_eval": base_eval,
+            "ablation_arms": arms_results,
+        }
+        out_path.write_text(json.dumps(partial_summary, indent=2), encoding="utf-8")
+
+    anchored_key = "LiteMoE-RL (DAPO + Simplex-Anchored R3)"
+    paired_tests = {}
+    if anchored_key in flags_by_arm and flags_by_arm[anchored_key]:
+        ref_vec = flags_by_arm[anchored_key]
+        for other_name, other_vec in flags_by_arm.items():
+            if other_name != anchored_key and other_vec:
+                paired_tests[f"Anchored_R3_vs_{other_name}"] = paired_mcnemar_pvalue(ref_vec, other_vec)
     summary = {
         "model": "Qwen3.5-35B-A3B",
         "num_moe_layers": len(controller.routers),
@@ -732,6 +798,7 @@ def main() -> None:
         "bf16_vs_fp32_temperature_drift": drift_table,
         "base_eval": base_eval,
         "ablation_arms": arms_results,
+        "paired_mcnemar_tests": paired_tests,
     }
     out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\nSaved complete 35B-A3B GSM8K ablation results to {out_path}")

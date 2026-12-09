@@ -23,9 +23,9 @@
   - **Distributed Aux-Loss-Free Balancing**: Decouples expert selection (`scores + expert_bias`) from continuous gating weights (`unbiased scores`) and synchronizes token counts via cross-rank `all_reduce` under multi-GPU DDP.
   - **Depth-Scaled Sandwich RMSNorm**: Applies pre- and post-sublayer RMSNorm with $(l+1)^{-1/2}$ residual scaling.
 - **Simplex-Anchored Router Replay (`R3`) for Multi-Epoch MoE RLVR**
-  - **Router Replay (`R3`)**: Records token-level `selected_experts` indices during rollout and locks the same active expert subset across multi-epoch `GRPO`/`DAPO` updates, eliminating discrete off-policy expert boundary flips (`0.00%` flip rate vs. `6.2%–13.8%` without replay on 256-expert MoE).
+  - **Router Replay (`R3`)**: Records token-level `selected_experts` indices during rollout and locks the same active expert subset across multi-epoch `GRPO`/`DAPO` updates, eliminating discrete off-policy expert boundary flips (`0.00%` flip rate vs. `5.1%–13.9%` without replay on 256-expert MoE).
   - **Full-Simplex Router KL Anchoring**: Resolves the partition-function cancellation pathology of Top-`k` subset renormalization (where unselected `E - k` expert logits fall into the policy gradient null space under unanchored replay) by regularizing the full `E`-way router distribution against the reference policy.
-  - **Asymmetric Clip-Higher & FP32 Temperature Alignment**: Combines decoupled upper clipping (`clip_eps_low=0.20`, `clip_eps_high=0.28`), zero-variance group filtering ($\sigma_R = 0$), token-mean normalization, non-negative K3 KL, and FP32 temperature-scaled `log_softmax` (preventing up to `124.1%` BF16 spurious importance-ratio drift at $T=0.60$).
+  - **Asymmetric Clip-Higher & FP32 Temperature Alignment**: Combines decoupled upper clipping (`clip_eps_low=0.20`, `clip_eps_high=0.28`), zero-variance group filtering ($\sigma_R = 0$), token-mean normalization, non-negative K3 KL, and FP32 temperature-scaled `log_softmax` (preventing `32.4%–70.0%` BF16 spurious importance-ratio drift across $T \in [0.6, 1.0]$).
 - **HuggingFace Sparse MoE Adapter (`litemoe_rl.rl.hf_moe_adapter`)**
   - Drop-in `patch_hf_moe_grouped_gemm` and `HFRouterReplayController` enabling fused Grouped-GEMM execution and Simplex-Anchored `R3` on frontier open-weight MoE checkpoints (validated on `Qwen3.5-35B-A3B` with 40 layers and 256 routed experts per layer).
 
@@ -33,7 +33,7 @@
 
 ### 1. Auxiliary-Loss-Free Routing
 
-Expert selection shifts routing thresholds via per-expert biases $b_i$, while gating weights $g_{t,i}$ normalize unbiased affinity scores $s_{t,i}$:
+Expert selection shifts routing thresholds via per-expert biases $`b_i`$, while gating weights $`g_{t,i}`$ normalize unbiased affinity scores $`s_{t,i}`$:
 
 ```math
 s_{t,i} = \sigma\!\left(\mathbf{u}_t^\top \mathbf{e}_i\right), \qquad \mathcal{T}_t = \mathrm{TopK}_i\!\left(s_{t,i} + b_i,\; k\right), \qquad g_{t,i} = \frac{s_{t,i}}{\sum_{j \in \mathcal{T}_t} s_{t,j}} \quad (i \in \mathcal{T}_t)
@@ -63,27 +63,27 @@ Unanchored updates across $E - k$ zero-gradient router rows induce relative logi
 r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_\theta\!\left(o_{i,t} \mid q, o_{i, \lt t};\, \tau^{\mathrm{R3}}_{i,t}\right) - \log \pi_{\mathrm{old}}\!\left(o_{i,t} \mid q, o_{i, \lt t}\right)\right), \qquad D_{\mathrm{KL}}^{\mathrm{K3}} = \exp(\Delta_{i,t}) - \Delta_{i,t} - 1
 ```
 
-## Experimental Results (`4 × NVIDIA A100-SXM4-80GB`, `PyTorch 2.10 + cu128`)
+## Experimental Results (`NVIDIA A100-SXM4-80GB`, `PyTorch 2.10 + cu128`)
 
 <p align="center">
-  <img src="assets/empirical_results.png" width="100%" alt="A100-SXM4-80GB Systems and Qwen3.5-35B-A3B GSM8K Ablation Results" />
+  <img src="assets/empirical_results.png" width="100%" alt="A100-SXM4-80GB Systems and Qwen3.5-35B-A3B Full GSM8K (N=1319) Ablation Results" />
 </p>
 
-### 1. `Qwen3.5-35B-A3B` (35B Total / 3B Active, 40 Layers × 256 Experts, Top-8) RLVR Ablation on `GSM8K`
+### 1. `Qwen3.5-35B-A3B` (35B Total / 3B Active, 40 Layers × 256 Experts, Top-8) RLVR Ablation on Full `GSM8K` (`N = 1,319`)
 
-4-epoch inner PPO optimization per rollout step (`group_size=4`, 12 RL steps, upper-16 MoE layer LoRA + trainable 256-way TopK routers, evaluated greedy `Pass@1` on `GSM8K` test split `N=100`, JSON trace in [`results/qwen35_35b_gsm8k_ablation.json`](results/qwen35_35b_gsm8k_ablation.json)):
+4-epoch inner PPO optimization per rollout step (`group_size=4`, 12 RL steps on `6 × A100-SXM4-80GB`, upper-16 MoE layer LoRA + trainable 256-way TopK routers, evaluated via greedy `Pass@1` on the full official `GSM8K` test split `N = 1,319`; complete trace and paired McNemar tests in [`results/qwen35_35b_gsm8k_ablation.json`](results/qwen35_35b_gsm8k_ablation.json)):
 
-| Method | Clip Range | Epoch-4 Expert Flip Rate (↓) | Ratio Excursion `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | `GSM8K` Pass@1 (Step 6 / Final) | Strict `####` Match |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | 84.0% | 83.0% |
-| Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.91% (max 13.60%) | 0.301 | 0.120 | 81.0% / 81.0% | 78.0% |
-| `DAPO + Unanchored R3` (Null-Space Drift) | `[0.80, 1.28]` | 0.00% | 0.393 | 0.162 | 85.0% / 69.0% | 69.0% |
-| `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 6.25% (max 13.81%) | 0.354 | 0.191 | 88.0% / 89.0% | 86.0% |
-| **`LiteMoE-RL` (`DAPO + Simplex-Anchored R3`)** | **`[0.80, 1.28]`** | **`0.00%`** | **`0.098`** | **`0.039`** | **`94.0% / 93.0% (+9.0%)`** | **`91.0% (+8.0%)`** |
+| Method | Clip Range | Epoch-4 Flip Rate (↓) | `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | Step 6 `Pass@1` | Step 12 `Pass@1 ± SE` (`Hits / 1319`) | Strict `####` | Paired McNemar `p` vs. Ours |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | — | 81.43% ± 1.07% (`1074 / 1319`) | 78.09% | `p < 1e-11` (`108W / 27L`) |
+| `DAPO + Unanchored R3` (Null-Space Drift) | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `p = 4.0e-6` (`142W / 74L`) |
+| Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.88% (max 13.65%) | 0.306 | 0.238 | 85.29% (`1125`) | 84.53% ± 1.00% (`1115 / 1319`) | 82.87% | `p = 5.2e-4` (`84W / 44L`) |
+| `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 5.12% (max 13.90%) | 0.226 | 0.127 | 86.73% (`1144`) | 86.13% ± 0.95% (`1136 / 1319`) | 84.08% | `p = 0.110` (`73W / 54L`) |
+| **`LiteMoE-RL` (`DAPO + Simplex-Anchored R3`)** | **`[0.80, 1.28]`** | **`0.00%`** | **`0.096`** | **`0.033`** | **`88.25%` (`1164`)** | **`87.57% ± 0.91%` (`1155 / 1319`)** | **`85.44%`** | — |
 
-> **Finding 1 (Inference-to-Training Kernel Non-Associativity)**: Even at PPO Epoch 1 *before any gradient step*, switching from `torch.no_grad()` inference kernels to autograd-enabled training kernels flips **`3.4%–4.5%`** of 256-expert Top-8 assignments across the 40 layers, climbing to **`6.3%–13.8%`** by Epoch 4 without `R3`.
+> **Finding 1 (Partition-Function Null-Space Drift vs. Full-Simplex Anchoring)**: Under unanchored `R3`, Top-`k` subset renormalization zeroes out policy gradients to the 248 non-replayed experts, causing `GSM8K` accuracy to drop below zero-shot base at Step 6 (`79.30%`, `1,046 / 1,319`) and lag at Step 12 (`82.41%`, `1,087 / 1,319`). Restoring 256-way coupling via full-simplex router KL anchoring recovers **`+8.95 pp` (`+118` problems)** at Step 6 and **`+5.16 pp` (`+68` problems, two-sided McNemar `p = 4.0e-6`)** at Step 12, while outperforming `Standard GRPO` by **`+3.04 pp` (`+40` problems, `p = 5.2e-4`)** and maintaining a **`+1.44 pp` to `+1.52 pp` (`+19` to `+20` problems, `p = 0.11`)** positive margin with `2.4×` tighter ratio excursion (`0.096` vs. `0.226`) and `3.9×` lower K3 KL (`0.033` vs. `0.127`) over `DAPO (w/o R3)`.
 >
-> **Finding 2 (BF16 vs. FP32 Temperature Log-Prob Drift on `Qwen3.5-35B-A3B`)**: Evaluating temperature division in BF16 on identical weights creates spurious importance-sampling ratio errors of **`124.09%`** ($T=0.60$), **`42.82%`** ($T=0.70$), and **`39.00%`** ($T=0.85$) prior to any parameter update.
+> **Finding 2 (Kernel Non-Associativity & BF16 Temperature Drift on `Qwen3.5-35B-A3B`)**: Even at PPO Epoch 1 *before any gradient step*, switching from `torch.no_grad()` inference kernels to autograd-enabled training kernels flips **`3.7%–4.5%`** of 256-expert Top-8 assignments across the 40 layers (`5.1%–13.9%` by Epoch 4 without `R3`). Separately, evaluating temperature division in BF16 on identical weights creates spurious importance-sampling ratio errors of **`53.60%`** (`T=0.60`), **`32.44%`** (`T=0.70`), **`38.20%`** (`T=0.85`), and **`69.98%`** (`T=1.00`).
 
 ### 2. Fused CUTLASS `torch._grouped_mm` vs. Python Expert Loop (`A100-SXM4-80GB`, BF16, `Tokens=2048, D=2048, I=512, Top-8`)
 
@@ -126,8 +126,8 @@ python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml
 python scripts/benchmark_a100_systems.py --mode kernel --output results/a100_grouped_gemm_benchmark.json
 torchrun --standalone --nproc_per_node=4 scripts/benchmark_a100_systems.py --mode ddp_ablation --steps 100
 
-# 35B (256-Expert) GSM8K 4-arm RLVR ablation
-python scripts/run_qwen35_gsm8k_ablation.py --model-path /data/models/Qwen3.5-35B-A3B --rl-steps 12
+# 35B (256-Expert) full GSM8K (N=1,319) 4-arm RLVR ablation
+python scripts/run_qwen35_gsm8k_ablation.py --model-path /data/models/Qwen3.5-35B-A3B --eval-size 1319 --rl-steps 12
 ```
 
 ## Directory Layout
