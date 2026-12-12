@@ -1,0 +1,101 @@
+{
+  "source": "qwen35_35b_gsm8k_ablation.json",
+  "arms": [
+    {
+      "archived_label": "Standard GRPO (w/o R3)",
+      "replay_source": null,
+      "router_lr_scale": 1.5,
+      "router_kl_beta": 0.0,
+      "final_pass_at_1": 84.53,
+      "rounds": 12,
+      "updated_rounds": 12,
+      "skipped_rounds": 0,
+      "optimizer_steps": null,
+      "selection": "kept_group_ratio_proxy_for_legacy_rows",
+      "updated_only": {
+        "final_epoch_kl": 0.23822,
+        "final_epoch_ratio_p95": 0.3055417,
+        "final_epoch_flip_pct": 6.87625,
+        "final_epoch_clip_frac": 0.0610083
+      },
+      "all_rounds_including_placeholders": {
+        "final_epoch_kl": 0.23822,
+        "final_epoch_ratio_p95": 0.3055417,
+        "final_epoch_flip_pct": 6.87625,
+        "final_epoch_clip_frac": 0.0610083
+      }
+    },
+    {
+      "archived_label": "DAPO (w/o R3)",
+      "replay_source": null,
+      "router_lr_scale": 1.5,
+      "router_kl_beta": 0.0,
+      "final_pass_at_1": 86.13,
+      "rounds": 12,
+      "updated_rounds": 8,
+      "skipped_rounds": 4,
+      "optimizer_steps": null,
+      "selection": "kept_group_ratio_proxy_for_legacy_rows",
+      "updated_only": {
+        "final_epoch_kl": 0.1901075,
+        "final_epoch_ratio_p95": 0.3381875,
+        "final_epoch_flip_pct": 7.6865,
+        "final_epoch_clip_frac": 0.0750875
+      },
+      "all_rounds_including_placeholders": {
+        "final_epoch_kl": 0.1267383,
+        "final_epoch_ratio_p95": 0.2254583,
+        "final_epoch_flip_pct": 5.1243333,
+        "final_epoch_clip_frac": 0.0500583
+      }
+    },
+    {
+      "archived_label": "DAPO + Unanchored R3",
+      "replay_source": "old_policy_rescore",
+      "router_lr_scale": 1.5,
+      "router_kl_beta": 0.0,
+      "final_pass_at_1": 82.41,
+      "rounds": 12,
+      "updated_rounds": 10,
+      "skipped_rounds": 2,
+      "optimizer_steps": null,
+      "selection": "kept_group_ratio_proxy_for_legacy_rows",
+      "updated_only": {
+        "final_epoch_kl": 0.104931,
+        "final_epoch_ratio_p95": 0.30634,
+        "final_epoch_flip_pct": 0.0,
+        "final_epoch_clip_frac": 0.06726
+      },
+      "all_rounds_including_placeholders": {
+        "final_epoch_kl": 0.0874425,
+        "final_epoch_ratio_p95": 0.2552833,
+        "final_epoch_flip_pct": 0.0,
+        "final_epoch_clip_frac": 0.05605
+      }
+    },
+    {
+      "archived_label": "LiteMoE-RL (DAPO + Simplex-Anchored R3)",
+      "replay_source": "old_policy_rescore",
+      "router_lr_scale": 0.05,
+      "router_kl_beta": 0.1,
+      "final_pass_at_1": 87.57,
+      "rounds": 12,
+      "updated_rounds": 7,
+      "skipped_rounds": 5,
+      "optimizer_steps": null,
+      "selection": "kept_group_ratio_proxy_for_legacy_rows",
+      "updated_only": {
+        "final_epoch_kl": 0.05603,
+        "final_epoch_ratio_p95": 0.1637857,
+        "final_epoch_flip_pct": 0.0,
+        "final_epoch_clip_frac": 0.0434429
+      },
+      "all_rounds_including_placeholders": {
+        "final_epoch_kl": 0.0326842,
+        "final_epoch_ratio_p95": 0.0955417,
+        "final_epoch_flip_pct": 0.0,
+        "final_epoch_clip_frac": 0.0253417
+      }
+    }
+  ]
+}

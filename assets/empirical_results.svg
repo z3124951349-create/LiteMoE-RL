@@ -170,13 +170,13 @@
 <polygon points="920.0,234.4 923.6,238.0 920.0,241.6 916.4,238.0" fill="#2B5B84" stroke="#FFFFFF" stroke-width="0.9"/>
 <rect x="694.0" y="49.0" width="136" height="64.0" rx="2.5" fill="#FFFFFF" fill-opacity="0.92" stroke="#CBD5E1" stroke-width="0.8"/>
 <line x1="699.0" y1="58.5" x2="714.0" y2="58.5" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="719.0" y="61.5" class="leg">GRPO (w/o R3)</text>
+<text x="719.0" y="61.5" class="leg">GRPO (w/o R2)</text>
 <line x1="699.0" y1="72.0" x2="714.0" y2="72.0" stroke="#C05621" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="719.0" y="75.0" class="leg">DAPO (w/o R3)</text>
+<text x="719.0" y="75.0" class="leg">DAPO (w/o R2)</text>
 <line x1="699.0" y1="85.5" x2="714.0" y2="85.5" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="719.0" y="88.5" class="leg">Unanchored R3</text>
+<text x="719.0" y="88.5" class="leg">Unanchored R2</text>
 <line x1="699.0" y1="99.0" x2="714.0" y2="99.0" stroke="#2B5B84" stroke-width="1.8"/>
-<text x="719.0" y="102.0" class="leg">Anchored R3 (Ours)</text>
+<text x="719.0" y="102.0" class="leg">R2 + KL + low LR</text>
 <text x="802.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(c)</tspan> Off-Policy Router Drift</text>
 <text x="1116.0" y="25" text-anchor="middle" class="title">35B-A3B GSM8K Pass@1 (N=1319)</text>
 <line x1="998.0" y1="238.0" x2="1234.0" y2="238.0" stroke="#E2E8F0" stroke-width="0.9"/>
@@ -227,12 +227,12 @@
 <text x="1097.1" y="52.2" text-anchor="middle" class="leg" font-weight="600" fill="#2B5B84">88.2%</text>
 <rect x="1006.0" y="169.0" width="136" height="64.0" rx="2.5" fill="#FFFFFF" fill-opacity="0.94" stroke="#CBD5E1" stroke-width="0.8"/>
 <line x1="1011.0" y1="178.5" x2="1026.0" y2="178.5" stroke="#64748B" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="181.5" class="leg">GRPO (w/o R3)</text>
+<text x="1031.0" y="181.5" class="leg">GRPO (w/o R2)</text>
 <line x1="1011.0" y1="192.0" x2="1026.0" y2="192.0" stroke="#C05621" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="195.0" class="leg">DAPO (w/o R3)</text>
+<text x="1031.0" y="195.0" class="leg">DAPO (w/o R2)</text>
 <line x1="1011.0" y1="205.5" x2="1026.0" y2="205.5" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4,2.5"/>
-<text x="1031.0" y="208.5" class="leg">Unanchored R3</text>
+<text x="1031.0" y="208.5" class="leg">Unanchored R2</text>
 <line x1="1011.0" y1="219.0" x2="1026.0" y2="219.0" stroke="#2B5B84" stroke-width="1.8"/>
-<text x="1031.0" y="222.0" class="leg">Anchored R3 (Ours)</text>
+<text x="1031.0" y="222.0" class="leg">R2 + KL + low LR</text>
 <text x="1116.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(d)</tspan> Full GSM8K Accuracy</text>
 </svg>

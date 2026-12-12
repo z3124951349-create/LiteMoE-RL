@@ -134,15 +134,12 @@ def run_kernel_scaling_benchmark(output_path: Path) -> None:
 
 def _load_real_token_stream(vocab_size: int, min_tokens: int = 2_000_000) -> torch.Tensor:
     """Build a deterministic token stream from real GSM8K reasoning text encoded via byte/BPE hashing."""
-    texts: list[str] = []
-    try:
-        from datasets import load_dataset
+    from datasets import load_dataset
 
-        ds = load_dataset("openai/gsm8k", "main", split="train")
-        for row in ds:
-            texts.append(f"Question: {row['question']}\nSolution: {row['answer']}\n\n")
-    except Exception:
-        texts = ["Solve step by step arithmetic and modular equations.\n"] * 4000
+    ds = load_dataset("openai/gsm8k", "main", split="train")
+    texts = [f"Question: {row['question']}\nSolution: {row['answer']}\n\n" for row in ds]
+    if not texts:
+        raise ValueError("GSM8K train split is empty")
 
     joined = "".join(texts).encode("utf-8")
     raw = torch.tensor(list(joined), dtype=torch.long)
@@ -159,6 +156,7 @@ def run_ddp_pretrain_benchmark(
     seq_len: int,
     use_aux_loss_free: bool,
     output_path: Path | None,
+    seed: int = 42,
 ) -> dict:
     """Run single- or multi-GPU DDP pre-training on real text tokens and log throughput & MaxVio."""
     world_size = int(os.environ.get("WORLD_SIZE", "1"))
@@ -173,7 +171,9 @@ def run_ddp_pretrain_benchmark(
         torch.cuda.set_device(local_rank)
 
     device = torch.device(f"cuda:{local_rank}")
-    set_global_seed(42)
+    set_global_seed(seed)
+    if min(steps, micro_batch_size, seq_len) < 1:
+        raise ValueError("Expected positive step count, batch size and sequence length")
 
     cfg = MoEConfig.from_yaml(config_path)
     cfg.use_aux_loss_free = use_aux_loss_free
@@ -207,6 +207,7 @@ def run_ddp_pretrain_benchmark(
     torch.cuda.synchronize()
 
     history = []
+    torch.cuda.reset_peak_memory_stats(device)
     t_start = time.perf_counter()
     measured_tokens = 0
 
@@ -223,6 +224,8 @@ def run_ddp_pretrain_benchmark(
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
 
+        if not bool(torch.isfinite(out.loss)):
+            raise FloatingPointError(f"Non-finite loss at step {step}")
         measured_tokens += micro_batch_size * seq_len * world_size
 
         if step == 1 or step % 10 == 0 or step == steps:
@@ -252,6 +255,13 @@ def run_ddp_pretrain_benchmark(
                 )
 
     summary = {
+        "seed": seed,
+        "data": "openai/gsm8k main train, cyclic hashed byte pairs",
+        "torch_version": str(torch.__version__),
+        "steps": steps,
+        "warmup_updates": 3,
+        "timed_tokens": measured_tokens,
+        "rank0_peak_allocated_bytes": torch.cuda.max_memory_allocated(device),
         "world_size": world_size,
         "gpu": torch.cuda.get_device_name(device),
         "total_params": total_params,
@@ -277,6 +287,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=["kernel", "ddp", "ddp_ablation"], required=True)
     parser.add_argument("--config", type=str, default="configs/pretrain_moe_135m_a100.yaml")
     parser.add_argument("--steps", type=int, default=80)
+    parser.add_argument("--seed", type=int, default=42, help="DDP initialization seed")
     parser.add_argument("--micro-batch-size", type=int, default=8)
     parser.add_argument("--seq-len", type=int, default=1024)
     parser.add_argument("--output", type=str, default="results/a100_benchmark.json")
@@ -293,6 +304,7 @@ def main() -> None:
             seq_len=args.seq_len,
             use_aux_loss_free=True,
             output_path=out_path,
+            seed=args.seed,
         )
         if dist.is_initialized():
             dist.destroy_process_group()
@@ -304,6 +316,7 @@ def main() -> None:
             seq_len=args.seq_len,
             use_aux_loss_free=True,
             output_path=None,
+            seed=args.seed,
         )
         res_unbal = run_ddp_pretrain_benchmark(
             Path(args.config),
@@ -312,6 +325,7 @@ def main() -> None:
             seq_len=args.seq_len,
             use_aux_loss_free=False,
             output_path=None,
+            seed=args.seed,
         )
         if int(os.environ.get("RANK", "0")) == 0:
             out_path.parent.mkdir(parents=True, exist_ok=True)

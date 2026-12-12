@@ -10,6 +10,16 @@
 
 **LiteMoE-RL** is a PyTorch framework for fine-grained mixture-of-experts pretraining and GRPO / DAPO post-training. It supports distributed load balancing and router replay. The BF16 CUDA path can run Grouped GEMM, with a per-expert fallback on other devices.
 
+### Do sampling and training select the same experts?
+
+On two A100s, repeated full-sequence passes over 32 fixed inputs to frozen Qwen3.5-35B-A3B changed **4.27%** of Top-8 expert slots on average with BF16 atomic accumulation. Restoring slot order and summing in FP32 gave zero observed changes across 12 comparisons. Cached decoding can still disagree with full-sequence scoring.
+
+- **Generation-time replay** reduced mean absolute sampled-token log-probability error from 0.00949 to 0.00427 nats versus R2 on 12 additional GSM8K training prompts.
+- **Continuous training** ran 16 optimizer steps in six rounds. The base and trained policies both solved 26 of 32 test problems. All final correctness flags matched after an independent reload.
+- **DDP balancing** reduced tail MaxVio from 3.943 to 0.405 across three paired seeds on two GPUs, with 1,000 timed updates per arm on the 380M model.
+
+[Routing study and limitations](ROUTING.md) · [Raw measurements](results/reduction.json) · [Reproduction commands](REPRODUCING.md#routing)
+
 ## Quick start
 
 Use a Python 3.11+ environment with PyTorch installed. From the repository root, run these short training checks. The CUDA BF16 test skips on CPU.
@@ -22,7 +32,7 @@ python scripts/run_pretrain.py --config configs/pretrain_moe.yaml --steps 2 --ba
 python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml --warmup-steps 2 --rl-steps 1
 ```
 
-See **[Reproducing the benchmarks](REPRODUCING.md)** for dependencies, parameter checks, kernel timing and 1/2/4-GPU DDP commands. After installing the GPU dependencies, set the checkpoint path below to reproduce the four-arm GSM8K run.
+See **[Reproducing the benchmarks](REPRODUCING.md)** for dependencies, parameter checks, kernel timing and 1/2/4-GPU DDP commands. After installing the GPU dependencies, set the checkpoint path below to run the four-arm GSM8K protocol with corrected diagnostics. See the guide for the archived revision.
 
 ```bash
 export MODEL_PATH=/path/to/Qwen3.5-35B-A3B
@@ -30,7 +40,7 @@ mkdir -p outputs
 python scripts/run_qwen35_gsm8k_ablation.py \
   --model-path "$MODEL_PATH" --num-eval 1319 --eval-batch-size 64 --eval-every 6 \
   --rl-steps 12 --prompts-per-step 4 --group-size 4 --ppo-epochs 4 \
-  --lr 1.5e-4 --upper-layers 16 --lora-rank 16 \
+  --lr 1.5e-4 --upper-layers 16 --lora-rank 16 --reduction ordered_fp32 \
   --output outputs/qwen35_35b_gsm8k_ablation.json
 ```
 
@@ -46,8 +56,8 @@ python scripts/run_qwen35_gsm8k_ablation.py \
   - Token permutation and `torch._grouped_mm` batch the SwiGLU expert projections. In the 256-expert A100 microbenchmark, forward plus backward took 35.46 ms versus 1,017.99 ms for the Python loop (**28.71×**).
   - **Distributed Aux-Loss-Free Balancing**: Decouples expert selection (`scores + expert_bias`) from continuous gating weights (`unbiased scores`) and synchronizes token counts via cross-rank `all_reduce` under multi-GPU DDP.
   - **Depth-Scaled Sandwich RMSNorm**: Applies pre- and post-sublayer RMSNorm with $(l+1)^{-1/2}$ residual scaling.
-- **Simplex-Anchored Router Replay (`R3`) for Multi-Epoch MoE RLVR**
-  - **Router replay** records per-token Top-k indices on a scoring pass over generated sequences and reuses them across multiple policy updates.
+- **Router replay and optional router KL**
+  - **R2** records Top-k experts during old-policy scoring. **R3** captures the actual indices at prefill and each cached decoding step.
   - **Full-distribution router KL** provides a regularization gradient for router logits outside the selected subset.
   - **Policy objective** supports asymmetric clipping, zero-variance group filtering, token-mean reduction, K3 KL and FP32 temperature scaling.
 - **HuggingFace Sparse MoE Adapter (`litemoe_rl.rl.hf_moe_adapter`)**
@@ -97,13 +107,15 @@ r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_
 
 The process could see six A100 GPUs and loaded the checkpoint with `device_map="auto"`. Each arm ran 12 sampling rounds with trainable LoRA adapters and routers in the last 16 MoE layers. Evaluation used greedy decoding on all 1,319 GSM8K test problems. [Recorded results](results/qwen35_35b_gsm8k_ablation.json) · [Launch settings and scoring](REPRODUCING.md)
 
-| Method | Clip | Epoch-4 Flip Rate (↓) | `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | Step 6 `Pass@1` | Step 12 `Pass@1 ± SE` (`Hits / 1319`) | Strict `####` | Paired McNemar `p` |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | — | 81.43% ± 1.07% (`1074 / 1319`) | 78.09% | `< 1e-11` (`108W/27L`) |
-| `DAPO + Unanchored R3` | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `4.0e-6` (`142W/74L`) |
-| Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.88% (max 13.65%) | 0.306 | 0.238 | 85.29% (`1125`) | 84.53% ± 1.00% (`1115 / 1319`) | 82.87% | `5.2e-4` (`84W/44L`) |
-| `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 5.12% (max 13.90%) | 0.226 | 0.127 | 86.73% (`1144`) | 86.13% ± 0.95% (`1136 / 1319`) | 84.08% | `0.110` (`73W/54L`) |
-| **`LiteMoE-RL` (`DAPO + Simplex-Anchored R3`)** | **`[0.80, 1.28]`** | **`0.00%`** | **`0.096`** | **`0.033`** | **`88.25%` (`1164`)** | **`87.57% ± 0.91%` (`1155 / 1319`)** | **`85.44%`** | — |
+| Archived arm | Active / sampled rounds | Mean final-epoch K3 on active rounds | Round 6 | Round 12 | Strict match |
+|---|---:|---:|---:|---:|---:|
+| Base | — | — | — | 81.43% (1074) | 78.09% |
+| GRPO | 12 / 12 | 0.2382 | 85.29% | 84.53% (1115) | 82.87% |
+| DAPO | 8 / 12 | 0.1901 | 86.73% | 86.13% (1136) | 84.08% |
+| DAPO + R2 | 10 / 12 | 0.1049 | 79.30% | 82.41% (1087) | 80.82% |
+| DAPO + R2 + router KL + lower router LR | 7 / 12 | 0.0560 | 88.25% | **87.57% (1155)** | 85.44% |
+
+The archive retains its original R3 labels. Code review confirmed that this run captured indices during rescoring, so the table uses **R2**. Active rounds retained at least one group. The [audit](results/qwen35_35b_update_audit.json) reports K3 with and without placeholder zeros for skipped rounds. The new R3 experiment measures routing and log-probability agreement only.
 
 > At round 12 the anchored configuration solved **1,155 of 1,319 problems (87.57%)**, 40 more than standard GRPO and 19 more than DAPO without replay. The latter difference did not reach significance at 0.05 (two-sided paired McNemar p = 0.110).
 >
@@ -133,45 +145,11 @@ The [DDP configuration](configs/pretrain_moe_135m_a100.yaml) has one dense layer
 | `MoECausalLM-380M` (Unbalanced, No Bias) | 4 × A100 | 203,167 tok/s | 90.1% | 7.00 | 3.88 (Collapsed) | 1.8241 |
 | **`MoECausalLM-380M` (Aux-Loss-Free, Synced)** | **4 × A100** | **199,032 tok/s** | **88.3%** | **7.00** | **`0.52 (-92.5%)`** | **1.8285** |
 
-## Directory Layout
+## Code and experiments
 
-```text
-LiteMoE-RL/
-├── assets/
-│   ├── architecture.png
-│   ├── architecture.svg
-│   ├── empirical_results.png
-│   └── empirical_results.svg
-├── configs/
-│   ├── grpo_dapo_moe.yaml
-│   ├── pretrain_moe.yaml
-│   └── pretrain_moe_135m_a100.yaml
-├── results/
-│   ├── a100_ddp_1gpu.json
-│   ├── a100_ddp_2gpu.json
-│   ├── a100_ddp_4gpu_ablation.json
-│   ├── a100_grouped_gemm_benchmark.json
-│   └── qwen35_35b_gsm8k_ablation.json
-├── scripts/
-│   ├── benchmark_a100_systems.py
-│   ├── run_grpo_reasoning.py
-│   ├── run_pretrain.py
-│   └── run_qwen35_gsm8k_ablation.py
-├── src/litemoe_rl/
-│   ├── distributed/backend.py
-│   ├── models/
-│   │   ├── config.py
-│   │   ├── grouped_gemm.py
-│   │   ├── moe_layer.py
-│   │   └── transformer.py
-│   └── rl/
-│       ├── grpo_dapo.py
-│       └── hf_moe_adapter.py
-├── tests/
-│   └── test_moe_and_rl.py
-├── REPRODUCING.md
-└── pyproject.toml
-```
+- [Grouped GEMM and reduction](src/litemoe_rl/models/grouped_gemm.py) · [HF router controller](src/litemoe_rl/rl/hf_moe_adapter.py)
+- [Fixed-weight test](scripts/study_expert_reduction.py) · [Paired updates](scripts/run_qwen_route_study.py) · [DDP benchmark](scripts/benchmark_a100_systems.py)
+- [Tests](tests/) · [Results](results/) · [Reproduction guide](REPRODUCING.md)
 
 ## License
 

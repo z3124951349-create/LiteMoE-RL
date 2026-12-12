@@ -129,6 +129,29 @@ def test_router_replay_preserves_exact_rollout_expert_selection_after_weight_per
         assert torch.equal(replayed_routes[layer_idx], original_routes[layer_idx])
 
 
+def test_tiny_rollout_collects_prediction_routes_without_extra_rescore(monkeypatch):
+    set_global_seed(15)
+    model = MoECausalLM(_tiny_config())
+    calls = []
+    original = model.forward
+
+    def observe(*args, **kwargs):
+        out = original(*args, **kwargs)
+        calls.append(out.routed_experts_by_layer)
+        return out
+
+    monkeypatch.setattr(model, "forward", observe)
+    seq, _, lp, _, traces = model.generate_with_rollout_traces(torch.randint(0, 64, (2, 5)), 3)
+    assert len(calls) == 3 and model.training
+    for layer, trace in traces.items():
+        assert trace.shape == (2, 7, 2)
+        assert torch.equal(trace, torch.cat([calls[0][layer], *(c[layer][:, -1:] for c in calls[1:])], dim=1))
+    rescored, _ = model.compute_per_token_logprobs(seq, router_replay=traces)
+    torch.testing.assert_close(lp, rescored[:, 4:], atol=1e-5, rtol=1e-5)
+    with pytest.raises(ValueError, match="every MoE layer"):
+        model.compute_per_token_logprobs(seq, router_replay={})
+
+
 def test_fp32_temperature_logprobs_avoid_bf16_temperature_rounding_drift():
     set_global_seed(23)
     cfg = _tiny_config()
@@ -282,7 +305,8 @@ def test_hf_router_replay_controller_and_flip_rate():
 
 
 @pytest.mark.skipif(not torch.cuda.is_available(), reason="CUDA BF16 Grouped GEMM test")
-def test_grouped_gemm_matches_loop_dispatch_on_cuda_bf16():
+@pytest.mark.parametrize("reduction", ["atomic_bf16", "ordered_fp32"])
+def test_grouped_gemm_matches_loop_dispatch_on_cuda_bf16(reduction):
     set_global_seed(53)
     num_tokens, hidden_dim, inter_dim, num_experts, top_k = 84, 128, 64, 16, 4
     x1 = torch.randn(num_tokens, hidden_dim, device="cuda", dtype=torch.bfloat16, requires_grad=True)
@@ -295,7 +319,7 @@ def test_grouped_gemm_matches_loop_dispatch_on_cuda_bf16():
     idx = torch.randint(0, num_experts, (num_tokens, top_k), device="cuda")
     wts = torch.softmax(torch.randn(num_tokens, top_k, device="cuda"), dim=-1).to(torch.bfloat16)
 
-    y_fused = fused_grouped_swiglu_moe(x1, gup1, dn1, idx, wts)
+    y_fused = fused_grouped_swiglu_moe(x1, gup1, dn1, idx, wts, reduction=reduction)
     (y_fused.pow(2).sum()).backward()
 
     x2 = x1.detach().clone().requires_grad_(True)
@@ -307,3 +331,8 @@ def test_grouped_gemm_matches_loop_dispatch_on_cuda_bf16():
     assert torch.allclose(y_fused, y_loop, rtol=1e-2, atol=1e-2)
     assert torch.allclose(x1.grad, x2.grad, rtol=2e-2, atol=2e-2)
     assert torch.allclose(gup1.grad, gup2.grad, rtol=2e-2, atol=2e-2)
+    assert torch.allclose(dn1.grad, dn2.grad, rtol=2e-2, atol=2e-2)
+    x3 = x1.detach().requires_grad_(True)
+    frozen = fused_grouped_swiglu_moe(x3, gup1.detach(), dn1.detach(), idx, wts, reduction=reduction)
+    frozen.square().sum().backward()
+    torch.testing.assert_close(x3.grad, x2.grad, rtol=2e-2, atol=2e-2)

@@ -1,4 +1,4 @@
-"""35B-A3B (256-Expert) MoE RLVR Ablation on GSM8K: Standard GRPO vs DAPO vs DAPO + Router Replay (R3)."""
+"""35B-A3B (256-Expert) MoE RLVR Ablation on GSM8K: Standard GRPO vs DAPO vs DAPO + Router Replay (R2)."""
 
 from __future__ import annotations
 
@@ -17,8 +17,11 @@ from datasets import load_dataset
 from transformers import AutoModelForCausalLM, AutoTokenizer, Qwen3_5MoeForConditionalGeneration
 
 from litemoe_rl.distributed.backend import set_global_seed
+from litemoe_rl.models.grouped_gemm import REDUCTIONS
 from litemoe_rl.rl.grpo_dapo import compute_group_advantages, compute_grpo_dapo_loss
 from litemoe_rl.rl.hf_moe_adapter import HFRouterReplayController, patch_hf_moe_grouped_gemm
+from litemoe_rl.rl.metrics import summarize_updates
+from litemoe_rl.rl.route_study import completion_mask
 
 SYSTEM_PROMPT = (
     "Solve the math word problem concisely in 2 to 4 short arithmetic steps. "
@@ -413,7 +416,7 @@ def run_ablation_arm(
 
     print(
         f"\n=== Running Arm: {arm_name} | clip=[{1 - clip_low:.2f}, {1 + clip_high:.2f}] | "
-        f"filter={dynamic_filter} | agg={loss_agg_mode} | R3={use_router_replay} ==="
+        f"filter={dynamic_filter} | agg={loss_agg_mode} | R2={use_router_replay} ==="
     )
 
     for step in range(1, rl_steps + 1):
@@ -447,15 +450,7 @@ def run_ablation_arm(
             )
 
         comp_ids = sequences[:, p_len:]
-        c_len = comp_ids.shape[1]
-        eos_id = tokenizer.eos_token_id
-        action_mask = torch.ones((sequences.shape[0], c_len), dtype=torch.float32, device=input_device)
-        for b in range(sequences.shape[0]):
-            eos_pos = (comp_ids[b] == eos_id).nonzero(as_tuple=False)
-            if eos_pos.numel() > 0:
-                first_eos = int(eos_pos[0].item())
-                if first_eos + 1 < c_len:
-                    action_mask[b, first_eos + 1 :] = 0.0
+        action_mask = completion_mask(comp_ids, model.generation_config.eos_token_id).float()
         full_attn_mask = torch.cat([enc.attention_mask.float(), action_mask], dim=1).long()
 
         decoded = tokenizer.batch_decode(comp_ids, skip_special_tokens=True)
@@ -476,7 +471,7 @@ def run_ablation_arm(
         kept_ratio = float(group_keep.mean().item())
         effective_mask = action_mask * group_keep.unsqueeze(-1)
 
-        # Record rollout logprobs & exact 40-layer 256-expert R3 indices per minibatch, plus frozen reference logprobs
+        # This legacy protocol uses rescored old-policy logprobs, not generate() scores.
         total_seqs = sequences.shape[0]
         mb_rollout_lps: list[torch.Tensor] = []
         mb_ref_lps: list[torch.Tensor] = []
@@ -508,6 +503,7 @@ def run_ablation_arm(
         epoch_kls: list[float] = []
         epoch_clips: list[float] = []
 
+        optimizer_steps = 0
         if float(effective_mask.sum().item()) > 0:
             model.train()
             for ep in range(ppo_epochs):
@@ -527,7 +523,7 @@ def run_ablation_arm(
 
                     # Build flat token mask over full sequence selecting only active completion tokens for flip rate
                     comp_token_mask_full = torch.zeros_like(seq_mb, dtype=torch.float32)
-                    comp_token_mask_full[:, p_len:] = action_mask[mb_s:mb_e]
+                    comp_token_mask_full[:, p_len - 1 : -1] = eff_mb
 
                     if use_router_replay:
                         controller.set_mode(
@@ -561,7 +557,7 @@ def run_ablation_arm(
                     (loss / float(num_mbs)).backward()
 
                     with torch.no_grad():
-                        valid_tok = action_mask[mb_s:mb_e].to(out_dev) > 0.5
+                        valid_tok = eff_mb.to(out_dev) > 0.5
                         ratios = torch.exp((actor_lp - mb_rollout_lps[mb_idx].to(out_dev)).clamp(-10.0, 10.0))
                         if bool(valid_tok.any()):
                             dev_abs = (ratios - 1.0).abs()[valid_tok]
@@ -572,6 +568,7 @@ def run_ablation_arm(
 
                 nn.utils.clip_grad_norm_(trainable_params, 1.0)
                 optimizer.step()
+                optimizer_steps += 1
 
                 epoch_flips.append(sum(ep_flip_vals) / max(len(ep_flip_vals), 1))
                 epoch_ratio_p95.append(sum(ep_ratios) / max(len(ep_ratios), 1) if ep_ratios else 0.0)
@@ -586,6 +583,7 @@ def run_ablation_arm(
         controller.set_mode("off")
         step_rec = {
             "step": step,
+            "optimizer_steps": optimizer_steps,
             "rollout_mean_reward": round(float(rewards_t.mean().item()), 4),
             "rollout_exact_acc": round(sum(rollout_exact) / len(rollout_exact) * 100.0, 2),
             "kept_group_ratio": round(kept_ratio, 3),
@@ -616,9 +614,6 @@ def run_ablation_arm(
                 f"({ev['exact_hits']}/{ev['num_eval']}) | Strict ####={ev['strict_format_acc']:.2f}%"
             )
 
-    mean_ep4_flip = sum(s["final_epoch_flip_pct"] for s in step_logs) / max(len(step_logs), 1)
-    mean_ep4_ratio_p95 = sum(s["final_epoch_ratio_p95"] for s in step_logs) / max(len(step_logs), 1)
-    mean_ep4_kl = sum(s["final_epoch_kl"] for s in step_logs) / max(len(step_logs), 1)
     peak_pass_at_1 = max(e["pass_at_1_acc"] for e in eval_logs)
     return (
         {
@@ -630,9 +625,8 @@ def run_ablation_arm(
             "clip_range": [round(1.0 - clip_low, 2), round(1.0 + clip_high, 2)],
             "dynamic_filter": dynamic_filter,
             "loss_agg_mode": loss_agg_mode,
-            "mean_ep4_flip_pct": round(mean_ep4_flip, 3),
-            "mean_ep4_ratio_p95": round(mean_ep4_ratio_p95, 4),
-            "mean_ep4_kl": round(mean_ep4_kl, 5),
+            "update_summary": summarize_updates(step_logs),
+            "old_policy_source": "teacher_forced_rescore",
             "initial_pass_at_1": eval_logs[0]["pass_at_1_acc"],
             "peak_pass_at_1": peak_pass_at_1,
             "final_pass_at_1": eval_logs[-1]["pass_at_1_acc"],
@@ -659,8 +653,10 @@ def main() -> None:
     parser.add_argument("--lr", type=float, default=1.2e-4)
     parser.add_argument("--upper-layers", type=int, default=16)
     parser.add_argument("--lora-rank", type=int, default=16)
-    parser.add_argument("--append-anchored-arm", action="store_true")
-    parser.add_argument("--output", type=str, default="results/qwen35_35b_gsm8k_ablation.json")
+    # Retain this historical CLI flag. The four-arm protocol always includes this arm.
+    parser.add_argument("--append-anchored-arm", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--reduction", choices=REDUCTIONS, default="ordered_fp32")
+    parser.add_argument("--output", type=str, default="results/qwen35_35b_gsm8k_r2.json")
     args = parser.parse_args()
 
     set_global_seed(42)
@@ -683,7 +679,7 @@ def main() -> None:
             device_map="auto",
         )
 
-    patched_layers = patch_hf_moe_grouped_gemm(model)
+    patched_layers = patch_hf_moe_grouped_gemm(model, reduction=args.reduction)
     controller = HFRouterReplayController(model)
     lora_modules, router_params, init_router_weights = attach_upper_moe_adapters(
         model, num_upper_layers=args.upper_layers, lora_rank=args.lora_rank
@@ -718,13 +714,13 @@ def main() -> None:
     arms_results: list[dict] = []
     flags_by_arm: dict[str, list[int]] = {"Base Checkpoint": base_flags}
     arm_specs = [
-        ("Standard GRPO (w/o R3)", 0.20, 0.20, False, "seq-mean", False, False, 1.5, 0.0),
-        ("DAPO (w/o R3)", 0.20, 0.28, True, "token-mean", False, False, 1.5, 0.0),
-        ("DAPO + Unanchored R3", 0.20, 0.28, True, "token-mean", True, False, 1.5, 0.0),
-        ("LiteMoE-RL (DAPO + Simplex-Anchored R3)", 0.20, 0.28, True, "token-mean", True, True, 0.05, 0.10),
+        ("Standard GRPO (w/o R2)", 0.20, 0.20, False, "seq-mean", False, False, 1.5, 0.0),
+        ("DAPO (w/o R2)", 0.20, 0.28, True, "token-mean", False, False, 1.5, 0.0),
+        ("DAPO + Unanchored R2", 0.20, 0.28, True, "token-mean", True, False, 1.5, 0.0),
+        ("LiteMoE-RL (DAPO + Simplex-Anchored R2)", 0.20, 0.28, True, "token-mean", True, True, 0.05, 0.10),
     ]
 
-    for name, c_low, c_high, dyn_filt, agg, use_r3, anch_s, r_lr_s, r_kl_b in arm_specs:
+    for name, c_low, c_high, dyn_filt, agg, use_r2, anch_s, r_lr_s, r_kl_b in arm_specs:
         res, arm_flags = run_ablation_arm(
             arm_name=name,
             model=model,
@@ -745,7 +741,7 @@ def main() -> None:
             clip_high=c_high,
             dynamic_filter=dyn_filt,
             loss_agg_mode=agg,
-            use_router_replay=use_r3,
+            use_router_replay=use_r2,
             anchor_router_simplex=anch_s,
             router_lr_scale=r_lr_s,
             router_kl_beta=r_kl_b,
@@ -759,6 +755,7 @@ def main() -> None:
 
         # Write incremental durable checkpoint after each completed arm
         partial_summary = {
+            "reduction": args.reduction,
             "model": "Qwen3.5-35B-A3B",
             "num_moe_layers": len(controller.routers),
             "num_experts_per_layer": 256,
@@ -776,14 +773,15 @@ def main() -> None:
         }
         out_path.write_text(json.dumps(partial_summary, indent=2), encoding="utf-8")
 
-    anchored_key = "LiteMoE-RL (DAPO + Simplex-Anchored R3)"
+    anchored_key = "LiteMoE-RL (DAPO + Simplex-Anchored R2)"
     paired_tests = {}
     if anchored_key in flags_by_arm and flags_by_arm[anchored_key]:
         ref_vec = flags_by_arm[anchored_key]
         for other_name, other_vec in flags_by_arm.items():
             if other_name != anchored_key and other_vec:
-                paired_tests[f"Anchored_R3_vs_{other_name}"] = paired_mcnemar_pvalue(ref_vec, other_vec)
+                paired_tests[f"Anchored_R2_vs_{other_name}"] = paired_mcnemar_pvalue(ref_vec, other_vec)
     summary = {
+        "reduction": args.reduction,
         "model": "Qwen3.5-35B-A3B",
         "num_moe_layers": len(controller.routers),
         "num_experts_per_layer": 256,

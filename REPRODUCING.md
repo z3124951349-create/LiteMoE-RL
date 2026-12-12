@@ -79,11 +79,15 @@ torchrun --standalone --nproc_per_node=4 scripts/benchmark_a100_systems.py \
   --output outputs/a100_ddp_4gpu_ablation.json
 ```
 
-Compare [one GPU](results/a100_ddp_1gpu.json), [two GPUs](results/a100_ddp_2gpu.json) and [four GPUs](results/a100_ddp_4gpu_ablation.json). The first two runs time 30 steps each. The four-GPU run times 100 steps per configuration with and without synchronized routing bias. All runs exclude three warm-up steps. The input uses hashed byte pairs from GSM8K training text. If dataset loading fails the script falls back to repeated synthetic text, so check data access before comparing results.
+Compare [one GPU](results/a100_ddp_1gpu.json), [two GPUs](results/a100_ddp_2gpu.json) and [four GPUs](results/a100_ddp_4gpu_ablation.json). The first two runs time 30 steps each. The four-GPU run times 100 steps per configuration with and without synchronized routing bias. All runs exclude three warm-up steps. The input uses hashed byte pairs from GSM8K training text. The current script stops on a dataset error. Archived logs lack a source field and cannot rule out the previous synthetic fallback.
 
-单卡和双卡各计时 30 步，四卡在启用和关闭跨卡路由偏置两种设置下各计时 100 步，均排除 3 步预热。每卡每步 8 条、每条 1,024 tokens。脚本将 GSM8K 训练文本的相邻字节对映射为 token。加载失败时会改用重复的合成文本，比较吞吐与损失前请先确认数据可读。
+单卡和双卡各计时 30 步，四卡在启用和关闭跨卡路由偏置两种设置下各计时 100 步，均排除 3 步预热。每卡每步 8 条、每条 1,024 tokens。脚本将 GSM8K 训练文本的相邻字节对映射为 token。当前脚本在加载失败时停止。旧日志没有数据来源字段，无法仅凭日志排除当时使用合成文本的可能。
 
 ## 4. Qwen3.5-35B-A3B on GSM8K · 强化学习后训练
+
+The [archived source](https://github.com/z3124951349-create/LiteMoE-RL/tree/217d4041e9e3bd559de244d5bb9a07adca6168e1) used old-policy rescoring (R2), BF16 atomic reduction and placeholder zeros for skipped rounds. For the original protocol use that revision and omit the reduction option. Current code uses a shifted predictor mask, all configured EOS IDs, explicit update counts and ordered FP32 reduction. The old-policy log-probability in this four-arm script remains an untruncated rescore of top-p samples. For probabilities recorded at sampling time see section 5.
+
+历史版本在旧策略重算阶段采集路由（R2），使用 BF16 原子累加，零方差跳过轮以零填充。若复现历史协议，使用上方旧版本并省略累加方式参数。当前脚本对齐了预测位置、多个终止符和更新次数，默认按固定顺序用 FP32 求和。四组老协议仍用未截断分布重算 top-p 样本的旧策略概率。第 5 节直接使用生成时的分数。
 
 Replace `MODEL_PATH` with the local checkpoint directory. The [four-arm script](scripts/run_qwen35_gsm8k_ablation.py) runs as **one process** with `device_map="auto"`. The recorded run exposed six A100 GPUs. This is the visible device count. The summary does not record per-GPU utilization. If both data and model are cached, set `HF_DATASETS_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1` for the offline launch used in the experiment.
 
@@ -95,7 +99,7 @@ mkdir -p outputs
 python scripts/run_qwen35_gsm8k_ablation.py \
   --model-path "$MODEL_PATH" --num-eval 1319 --eval-batch-size 64 --eval-every 6 \
   --rl-steps 12 --prompts-per-step 4 --group-size 4 --ppo-epochs 4 \
-  --lr 1.5e-4 --upper-layers 16 --lora-rank 16 \
+  --lr 1.5e-4 --upper-layers 16 --lora-rank 16 --reduction ordered_fp32 \
   --output outputs/qwen35_35b_gsm8k_ablation.json
 ```
 
@@ -105,3 +109,79 @@ python scripts/run_qwen35_gsm8k_ablation.py \
 - **评测。** 第 0、6、12 轮在完整测试集贪心解码。普通匹配依次尝试 `####` 后的数字、方框内数字和最后一个数字。严格匹配还要求 `####` 标记。末轮命中 1,155/1,319，数值匹配率 87.57%，严格匹配率 85.44%。JSON 保存汇总指标和配对胜负数，未保存权重或逐题预测。
 - **Interpretation.** The anchored arm changes both router KL weight (0 to 0.10) and router learning-rate multiplier (1.5 to 0.05). The difference from replay alone cannot be attributed to KL in isolation. Replay fixes the selected indices by design. Its zero flip rate is a property of the replay rule.
 - **结果解读。** 从无约束回放到带约束回放时，路由 KL 权重从 0 改为 0.10，路由器学习率倍率也从 1.5 改为 0.05。两组差距反映组合配置的效果。回放模式直接复用索引，翻转率为零由该规则决定。
+
+
+<a id="routing"></a>
+
+## 5. Routing study · 复算及重跑新实验
+
+From a CPU checkout, regenerate [the historical audit](results/qwen35_35b_update_audit.json) and [the study summary](results/study_summary.json). The second command uses only Python's standard library.
+
+在 CPU 上核对统计口径。第二条命令只依赖 Python 标准库，直接读取仓库中的各组实测记录。
+
+```bash
+python scripts/audit_ablation.py results/qwen35_35b_gsm8k_ablation.json
+python scripts/summarize_studies.py
+```
+
+The runs below used **two allocated A100 80 GB cards** visible to each command, with the versions in section 2. Run sequentially with a fresh output directory. The Qwen scripts shard one process over the visible devices. The DDP script launches one process per GPU. Set `MODEL_PATH` as in section 4. See [ROUTING.md](ROUTING.md) for measurement details.
+
+每条命令在两张已分配的 A100 80 GB 上运行。按第 2 节准备环境和第 4 节设置模型路径。依次执行，避免不同命令争用同一组卡。Qwen 使用单进程模型分片，DDP 每卡一个进程。
+
+```bash
+set -eu
+mkdir -p outputs/study
+for seed in 42 43 44
+do
+  torchrun --standalone --nproc_per_node=2 scripts/benchmark_a100_systems.py \
+    --mode ddp_ablation --steps 1000 --seed "$seed" --micro-batch-size 8 --seq-len 1024 \
+    --output "outputs/study/ddp_2gpu_1000_seed${seed}.json"
+done
+python scripts/study_expert_reduction.py --model-path "$MODEL_PATH" \
+  --batches 4 --batch-size 8 --repeats 3 --output outputs/study/reduction.json
+for mode in atomic_bf16 ordered_fp32
+do
+  python scripts/run_qwen_route_study.py --model-path "$MODEL_PATH" \
+    --reduction "$mode" --seeds 42 43 44 --prompts 4 --group-size 4 --epochs 4 \
+    --output "outputs/study/qwen_routes_${mode}.json"
+done
+python scripts/run_qwen_route_study.py --model-path "$MODEL_PATH" \
+  --reduction ordered_fp32 --seeds 45 46 47 --disjoint --row-offset 4 \
+  --output outputs/study/qwen_routes_disjoint.json
+python scripts/summarize_studies.py --results outputs/study --output outputs/study/summary.json
+```
+
+The JSON reports contain aggregate measurements, generation hashes and seed metadata. Model weights and generated texts are excluded. Atomic operations, sampling, library versions and GPU placement can affect exact replay across runs. The first atomic pilot predates the explicit reduction field. Its path was the original BF16 `index_add_`. The later runs also skip unused weight gradients for frozen experts.
+
+记录保留汇总指标、生成 token 哈希和实验种子。仓库未包含模型权重或回答原文。原子操作、随机采样、依赖版本和 GPU 分片均可能影响复现。第一份原子累加实验记录生成时还没有单独的累加方式字段，当时使用原始 BF16 `index_add_`。后续版本跳过了冻结专家不需要的权重梯度计算。
+
+
+<a id="continuous"></a>
+
+## 6. Continuous R3 and checkpoint reload · 连续训练与独立复验
+
+The [continuous trainer](scripts/train_qwen_r3.py) keeps its AdamW state and updates the same adapters and routers across rounds. It always reads from the training split for updates. Initial and final evaluation use the same first N test questions in greedy mode with free routing. The optional checkpoint contains only trainable parameters. Optimizer and RNG state are excluded, so this file supports inference and evaluation only.
+
+训练只使用训练集，评测固定测试集前 N 题，关闭路由回放并贪心生成。保存文件仅包含可训练的 LoRA 和路由器参数，独立进程加载前校验张量名称、形状、类型与有限性。文件不含优化器和随机数状态，不能用于精确续训。
+
+```bash
+mkdir -p outputs/study
+python scripts/train_qwen_r3.py --model-path "$MODEL_PATH" --seed 42 \
+  --rounds 6 --epochs 4 --num-eval 32 --eval-batch-size 32 \
+  --output outputs/study/qwen_r3_continuous.json --save-adapters outputs/study/adapters.pt
+python scripts/train_qwen_r3.py --model-path "$MODEL_PATH" \
+  --eval-adapters outputs/study/adapters.pt --num-eval 32 --eval-batch-size 32 \
+  --output outputs/study/qwen_r3_reload.json
+python - <<'PY'
+import json
+from pathlib import Path
+
+p = Path("outputs/study")
+run = json.loads((p / "qwen_r3_continuous.json").read_text())
+check = json.loads((p / "qwen_r3_reload.json").read_text())
+assert run["test_indices"] == check["test_indices"]
+assert run["final_flags"] == check["flags"]
+assert run["final"]["strict_hits"] == check["metrics"]["strict_hits"]
+print(run["optimizer_steps"], "optimizer steps,", sum(check["flags"]), "correct after reload")
+PY
+```

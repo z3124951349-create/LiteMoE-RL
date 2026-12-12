@@ -270,13 +270,24 @@ class MoECausalLM(nn.Module):
         router_replay: dict[int, torch.Tensor] | None = None,
     ) -> tuple[torch.Tensor, dict[int, torch.Tensor]]:
         """Compute per-token next-token log-probabilities with FP32 temperature scaling."""
+        # A sampled sequence of length T never forwards its last token. Retain
+        # compatibility with length-T traces captured by a full scoring pass.
+        width = input_ids.size(1)
+        if router_replay is not None:
+            if set(router_replay) != set(self.moe_layer_indices):
+                raise ValueError("Replay requires one trace for every MoE layer")
+            lengths = {ids.size(1) for ids in router_replay.values()}
+            if lengths == {width - 1}:
+                width -= 1
+            elif lengths and lengths != {width}:
+                raise ValueError("Replay traces must all cover T-1 predictor positions or T scoring positions")
         out = self.forward(
-            input_ids=input_ids,
-            attention_mask=attention_mask,
+            input_ids=input_ids[:, :width],
+            attention_mask=None if attention_mask is None else attention_mask[:, :width],
             router_replay=router_replay,
             update_router_bias=False,
         )
-        scaled_logits = out.logits[:, :-1, :].float() / float(temperature)
+        scaled_logits = out.logits[:, : input_ids.size(1) - 1, :].float() / float(temperature)
         log_probs_all = F.log_softmax(scaled_logits, dim=-1)
         target_tokens = input_ids[:, 1:].unsqueeze(-1)
         token_log_probs = torch.gather(log_probs_all, dim=-1, index=target_tokens).squeeze(-1)
@@ -291,6 +302,8 @@ class MoECausalLM(nn.Module):
         eos_token_id: int | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, dict[int, torch.Tensor]]:
         """Autoregressive rollout returning sequences, masks, rollout logprobs, truncation flags, and R3 traces."""
+        if max_new_tokens < 1 or prompt_ids.shape[1] == 0 or temperature <= 0:
+            raise ValueError("Positive temperature, prompt length and generation length required")
         was_training = self.training
         self.eval()
 
@@ -300,9 +313,14 @@ class MoECausalLM(nn.Module):
         finished = torch.zeros(bsz, dtype=torch.bool, device=device)
         rollout_lps: list[torch.Tensor] = []
         action_masks: list[torch.Tensor] = []
+        traces: dict[int, list[torch.Tensor]] = {}
 
         for _ in range(max_new_tokens):
             out = self.forward(sequences, update_router_bias=False)
+            # Keep prefill once and only the new prediction position on each
+            # subsequent full-prefix pass. No post-generation rerouting.
+            for layer, ids in out.routed_experts_by_layer.items():
+                traces.setdefault(layer, []).append(ids.detach().clone() if not rollout_lps else ids[:, -1:].clone())
             next_logits = out.logits[:, -1, :].float() / max(float(temperature), 1e-6)
             log_probs = F.log_softmax(next_logits, dim=-1)
             probs = log_probs.exp()
@@ -322,10 +340,7 @@ class MoECausalLM(nn.Module):
                 if bool(finished.all()):
                     break
 
-        full_attn_mask = torch.ones_like(sequences)
-        _, full_router_trace = self.compute_per_token_logprobs(
-            sequences, temperature=temperature, attention_mask=full_attn_mask
-        )
+        full_router_trace = {layer: torch.cat(parts, dim=1) for layer, parts in traces.items()}
 
         rollout_log_probs = torch.stack(rollout_lps, dim=1)  # [B, C]
         action_mask = torch.stack(action_masks, dim=1)  # [B, C]
