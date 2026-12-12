@@ -1,5 +1,7 @@
 # Reproducing the benchmarks · 实验复现
 
+[Document holdout, multi-turn tool training, action credit and option order](TRAINING_STUDY.md#run) · [新实验复现与离线复核](TRAINING_STUDY.md#run)
+
 Run commands from the repository root in Bash. Use a fresh environment and an allocation of your own. The examples write to `outputs/`, keeping the published [results](results/) intact. Use a new output path for each repeat.
 
 请在仓库根目录使用 Bash 执行命令，并按实际分配的 GPU 设置可见设备。示例将新结果保存到 `outputs/`，保留仓库中的[原始记录](results/)。多次实验请分别指定输出路径。

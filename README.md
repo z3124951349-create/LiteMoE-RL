@@ -10,6 +10,16 @@
 
 **LiteMoE-RL** is a PyTorch framework for fine-grained mixture-of-experts pretraining and GRPO / DAPO post-training. It supports distributed load balancing and router replay. The BF16 CUDA path can run Grouped GEMM, with a per-expert fallback on other devices.
 
+## Pretraining quality and multi-turn tool decisions
+
+**Pretraining.** Across three paired seeds on a 361M-parameter MoE, dynamic routing bias reduced held-out MaxVio from 3.943 to 0.258. Mean validation NLL moved from 4.169 to 4.163 nats.
+
+**Post-training.** On a six-action offline booking task, 640 demonstrations increased Qwen3.5-35B-A3B successes from 115 to 152 out of 256. Standard R3 policy updates dropped to 130. An error audit exposed a strong first-slot preference.
+
+**Order sensitivity.** Grouping cyclic rotations of each table during RL recovered 50 successes over standard R3 on 128 fresh tasks with three orderings each (182 to 232 out of 384). SFT scored 240. The report includes a matched-update check and an intervention hiding tool values.
+
+[Study and limitations](TRAINING_STUDY.md) · [Reproduction](TRAINING_STUDY.md#run) · [Audited results](results/training_report.json)
+
 ### Do sampling and training select the same experts?
 
 On two A100s, repeated full-sequence passes over 32 fixed inputs to frozen Qwen3.5-35B-A3B changed **4.27%** of Top-8 expert slots on average with BF16 atomic accumulation. Restoring slot order and summing in FP32 gave zero observed changes across 12 comparisons. Cached decoding can still disagree with full-sequence scoring.

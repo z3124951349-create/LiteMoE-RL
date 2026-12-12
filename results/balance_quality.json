@@ -1,0 +1,2838 @@
+{
+  "dataset": "openai/gsm8k main train",
+  "dataset_fingerprint": "c6f812ae33c9159d",
+  "train_docs": 6736,
+  "dev_docs": 737,
+  "train_available": 1025638,
+  "dev_available": 113152,
+  "bpe_sha256": "3ecfd0328135b9f18dcd11bb66e5a577a43944aa9ccd3786d4f306cc01a487f8",
+  "stream_sha256": "9409047d623df7f82f44695da21655d2d3fc4fffe8c30d8621cd798026fa0fdf",
+  "input_tokens_per_arm": 655360,
+  "width": 512,
+  "steps": 320,
+  "batch_per_rank": 2,
+  "world": 2,
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.10.0+cu128",
+  "lr_peak": 0.0006,
+  "vocab": 8192,
+  "runs": [
+    {
+      "seed": 42,
+      "method": "none",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.1914009,
+          "predictions": 112931,
+          "maxvio": 5.215826,
+          "entropy_normalized": 0.670574,
+          "layers": [
+            {
+              "maxvio": 4.746465,
+              "entropy_normalized": 0.715804,
+              "experts_used": 28,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.773897,
+              "entropy_normalized": 0.753063,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.390484,
+              "entropy_normalized": 0.683776,
+              "experts_used": 26,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.756999,
+              "entropy_normalized": 0.647856,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.289239,
+              "entropy_normalized": 0.706224,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.036694,
+              "entropy_normalized": 0.724514,
+              "experts_used": 27,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.501061,
+              "entropy_normalized": 0.69579,
+              "experts_used": 26,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.034714,
+              "entropy_normalized": 0.663533,
+              "experts_used": 26,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.947045,
+              "entropy_normalized": 0.615851,
+              "experts_used": 20,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.897695,
+              "entropy_normalized": 0.542426,
+              "experts_used": 19,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.999788,
+              "entropy_normalized": 0.627479,
+              "experts_used": 26,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.23908
+        },
+        {
+          "nll": 4.540911,
+          "predictions": 112931,
+          "maxvio": 4.841822,
+          "entropy_normalized": 0.706973,
+          "layers": [
+            {
+              "maxvio": 4.054723,
+              "entropy_normalized": 0.782871,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.319924,
+              "entropy_normalized": 0.778852,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.930854,
+              "entropy_normalized": 0.734875,
+              "experts_used": 24,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.347921,
+              "entropy_normalized": 0.716106,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.253889,
+              "entropy_normalized": 0.730711,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.683399,
+              "entropy_normalized": 0.753053,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.983032,
+              "entropy_normalized": 0.736355,
+              "experts_used": 28,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.300551,
+              "entropy_normalized": 0.634859,
+              "experts_used": 25,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.976244,
+              "entropy_normalized": 0.652345,
+              "experts_used": 26,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.417845,
+              "entropy_normalized": 0.568647,
+              "experts_used": 23,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.991657,
+              "entropy_normalized": 0.688025,
+              "experts_used": 26,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.792323
+        },
+        {
+          "nll": 4.2662968,
+          "predictions": 112931,
+          "maxvio": 4.160389,
+          "entropy_normalized": 0.75507,
+          "layers": [
+            {
+              "maxvio": 3.313207,
+              "entropy_normalized": 0.820579,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.205882,
+              "entropy_normalized": 0.850423,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.088589,
+              "entropy_normalized": 0.784848,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.503182,
+              "entropy_normalized": 0.792994,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.811652,
+              "entropy_normalized": 0.7898,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.312217,
+              "entropy_normalized": 0.797526,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.727234,
+              "entropy_normalized": 0.755053,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.720518,
+              "entropy_normalized": 0.70335,
+              "experts_used": 28,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.510181,
+              "entropy_normalized": 0.666529,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.714225,
+              "entropy_normalized": 0.610672,
+              "experts_used": 27,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.857395,
+              "entropy_normalized": 0.733991,
+              "experts_used": 30,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.391179
+        },
+        {
+          "nll": 4.1684512,
+          "predictions": 112931,
+          "maxvio": 4.008105,
+          "entropy_normalized": 0.764227,
+          "layers": [
+            {
+              "maxvio": 3.29942,
+              "entropy_normalized": 0.820284,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.054864,
+              "entropy_normalized": 0.860506,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.983951,
+              "entropy_normalized": 0.795391,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.956589,
+              "entropy_normalized": 0.794554,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.359799,
+              "entropy_normalized": 0.810648,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.251061,
+              "entropy_normalized": 0.815013,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.645928,
+              "entropy_normalized": 0.76924,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.788956,
+              "entropy_normalized": 0.692525,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.251768,
+              "entropy_normalized": 0.67285,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.663532,
+              "entropy_normalized": 0.622366,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.833286,
+              "entropy_normalized": 0.753122,
+              "experts_used": 30,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.142241
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "method": "aux",
+      "params": 361083648,
+      "aux_coef": 0.01,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.1430181,
+          "predictions": 112931,
+          "maxvio": 2.203228,
+          "entropy_normalized": 0.905847,
+          "layers": [
+            {
+              "maxvio": 1.873939,
+              "entropy_normalized": 0.92909,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.609304,
+              "entropy_normalized": 0.913727,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.859375,
+              "entropy_normalized": 0.900843,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.945489,
+              "entropy_normalized": 0.872185,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.886029,
+              "entropy_normalized": 0.918519,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.559036,
+              "entropy_normalized": 0.911767,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.791431,
+              "entropy_normalized": 0.904506,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.432339,
+              "entropy_normalized": 0.910537,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.288249,
+              "entropy_normalized": 0.870537,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.653068,
+              "entropy_normalized": 0.927871,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.337245,
+              "entropy_normalized": 0.904735,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.194276
+        },
+        {
+          "nll": 4.532022,
+          "predictions": 112931,
+          "maxvio": 1.401526,
+          "entropy_normalized": 0.96179,
+          "layers": [
+            {
+              "maxvio": 1.28832,
+              "entropy_normalized": 0.962007,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.612627,
+              "entropy_normalized": 0.943234,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.177673,
+              "entropy_normalized": 0.973037,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.465639,
+              "entropy_normalized": 0.958609,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.641544,
+              "entropy_normalized": 0.955539,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.583003,
+              "entropy_normalized": 0.955606,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.22179,
+              "entropy_normalized": 0.97016,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.033512,
+              "entropy_normalized": 0.977199,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.292067,
+              "entropy_normalized": 0.94602,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.863971,
+              "entropy_normalized": 0.977081,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.236637,
+              "entropy_normalized": 0.9612,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.766885
+        },
+        {
+          "nll": 4.2742001,
+          "predictions": 112931,
+          "maxvio": 0.845357,
+          "entropy_normalized": 0.981485,
+          "layers": [
+            {
+              "maxvio": 0.691459,
+              "entropy_normalized": 0.980283,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.334488,
+              "entropy_normalized": 0.966507,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.542633,
+              "entropy_normalized": 0.98602,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.191813,
+              "entropy_normalized": 0.981245,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.826287,
+              "entropy_normalized": 0.976868,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.945206,
+              "entropy_normalized": 0.983779,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.581589,
+              "entropy_normalized": 0.982974,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.676965,
+              "entropy_normalized": 0.98585,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.921875,
+              "entropy_normalized": 0.980817,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.545602,
+              "entropy_normalized": 0.992617,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.041007,
+              "entropy_normalized": 0.979375,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.395339
+        },
+        {
+          "nll": 4.176547,
+          "predictions": 112931,
+          "maxvio": 0.773556,
+          "entropy_normalized": 0.986062,
+          "layers": [
+            {
+              "maxvio": 0.776725,
+              "entropy_normalized": 0.980683,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.075156,
+              "entropy_normalized": 0.972015,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.563914,
+              "entropy_normalized": 0.988171,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.096083,
+              "entropy_normalized": 0.987714,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.084488,
+              "entropy_normalized": 0.979403,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.804087,
+              "entropy_normalized": 0.989217,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.666643,
+              "entropy_normalized": 0.987701,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.755444,
+              "entropy_normalized": 0.99006,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.700721,
+              "entropy_normalized": 0.987629,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.519796,
+              "entropy_normalized": 0.993138,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.466063,
+              "entropy_normalized": 0.990955,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.153549
+        }
+      ]
+    },
+    {
+      "seed": 42,
+      "method": "bias",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.005,
+      "eval": [
+        {
+          "nll": 5.1879673,
+          "predictions": 112931,
+          "maxvio": 2.219991,
+          "entropy_normalized": 0.908705,
+          "layers": [
+            {
+              "maxvio": 1.611072,
+              "entropy_normalized": 0.940117,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.472356,
+              "entropy_normalized": 0.940458,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.5181,
+              "entropy_normalized": 0.949793,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.034078,
+              "entropy_normalized": 0.907062,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.900311,
+              "entropy_normalized": 0.876176,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.0736,
+              "entropy_normalized": 0.925725,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.892463,
+              "entropy_normalized": 0.91533,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.306985,
+              "entropy_normalized": 0.912922,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.224548,
+              "entropy_normalized": 0.85609,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.333569,
+              "entropy_normalized": 0.892136,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.052814,
+              "entropy_normalized": 0.879946,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.234484
+        },
+        {
+          "nll": 4.5502072,
+          "predictions": 112931,
+          "maxvio": 0.80471,
+          "entropy_normalized": 0.989359,
+          "layers": [
+            {
+              "maxvio": 0.362627,
+              "entropy_normalized": 0.997313,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.259757,
+              "entropy_normalized": 0.994644,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.42845,
+              "entropy_normalized": 0.993092,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.507282,
+              "entropy_normalized": 0.993641,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.829539,
+              "entropy_normalized": 0.988619,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.670956,
+              "entropy_normalized": 0.982579,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.321267,
+              "entropy_normalized": 0.988598,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.049279,
+              "entropy_normalized": 0.98642,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.607254,
+              "entropy_normalized": 0.991935,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.048713,
+              "entropy_normalized": 0.985959,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.766686,
+              "entropy_normalized": 0.980148,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.793499
+        },
+        {
+          "nll": 4.2675243,
+          "predictions": 112931,
+          "maxvio": 0.327225,
+          "entropy_normalized": 0.997424,
+          "layers": [
+            {
+              "maxvio": 0.209842,
+              "entropy_normalized": 0.998649,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.30345,
+              "entropy_normalized": 0.997724,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.354143,
+              "entropy_normalized": 0.998065,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.268948,
+              "entropy_normalized": 0.998227,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.278846,
+              "entropy_normalized": 0.99723,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.259898,
+              "entropy_normalized": 0.997977,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.219669,
+              "entropy_normalized": 0.998179,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.762656,
+              "entropy_normalized": 0.993454,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.202913,
+              "entropy_normalized": 0.997842,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.331094,
+              "entropy_normalized": 0.997145,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.408018,
+              "entropy_normalized": 0.99717,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.392035
+        },
+        {
+          "nll": 4.167075,
+          "predictions": 112931,
+          "maxvio": 0.296213,
+          "entropy_normalized": 0.998402,
+          "layers": [
+            {
+              "maxvio": 0.185732,
+              "entropy_normalized": 0.999257,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.211326,
+              "entropy_normalized": 0.999148,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.268382,
+              "entropy_normalized": 0.998423,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.209771,
+              "entropy_normalized": 0.998554,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.218043,
+              "entropy_normalized": 0.998095,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.416785,
+              "entropy_normalized": 0.998313,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.180713,
+              "entropy_normalized": 0.999045,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.221932,
+              "entropy_normalized": 0.998272,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.292845,
+              "entropy_normalized": 0.9984,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.676541,
+              "entropy_normalized": 0.996439,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.376273,
+              "entropy_normalized": 0.998477,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.140501
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "method": "aux",
+      "params": 361083648,
+      "aux_coef": 0.01,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.1545236,
+          "predictions": 112931,
+          "maxvio": 2.406584,
+          "entropy_normalized": 0.903978,
+          "layers": [
+            {
+              "maxvio": 1.394231,
+              "entropy_normalized": 0.926255,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.42442,
+              "entropy_normalized": 0.894507,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.168552,
+              "entropy_normalized": 0.920219,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.456801,
+              "entropy_normalized": 0.884494,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.660987,
+              "entropy_normalized": 0.915527,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.012161,
+              "entropy_normalized": 0.915502,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.117152,
+              "entropy_normalized": 0.88598,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.359092,
+              "entropy_normalized": 0.919382,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.720376,
+              "entropy_normalized": 0.914506,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.125566,
+              "entropy_normalized": 0.883544,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.033088,
+              "entropy_normalized": 0.883838,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.230701
+        },
+        {
+          "nll": 4.5372802,
+          "predictions": 112931,
+          "maxvio": 1.643324,
+          "entropy_normalized": 0.954123,
+          "layers": [
+            {
+              "maxvio": 1.572964,
+              "entropy_normalized": 0.948871,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.150947,
+              "entropy_normalized": 0.956359,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.340427,
+              "entropy_normalized": 0.961203,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.226527,
+              "entropy_normalized": 0.957981,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.740455,
+              "entropy_normalized": 0.944082,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.500636,
+              "entropy_normalized": 0.958233,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.381505,
+              "entropy_normalized": 0.949999,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.346578,
+              "entropy_normalized": 0.956277,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.702206,
+              "entropy_normalized": 0.964976,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.051046,
+              "entropy_normalized": 0.946596,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.063278,
+              "entropy_normalized": 0.950779,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.773382
+        },
+        {
+          "nll": 4.257298,
+          "predictions": 112931,
+          "maxvio": 1.173527,
+          "entropy_normalized": 0.976903,
+          "layers": [
+            {
+              "maxvio": 0.988688,
+              "entropy_normalized": 0.969914,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.81957,
+              "entropy_normalized": 0.977446,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.802673,
+              "entropy_normalized": 0.98804,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.603648,
+              "entropy_normalized": 0.975807,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.601598,
+              "entropy_normalized": 0.971413,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.228436,
+              "entropy_normalized": 0.977291,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.707791,
+              "entropy_normalized": 0.979334,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.417067,
+              "entropy_normalized": 0.97584,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.319641,
+              "entropy_normalized": 0.979859,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.551046,
+              "entropy_normalized": 0.967635,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.868637,
+              "entropy_normalized": 0.983358,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.38342
+        },
+        {
+          "nll": 4.1561481,
+          "predictions": 112931,
+          "maxvio": 1.094084,
+          "entropy_normalized": 0.982526,
+          "layers": [
+            {
+              "maxvio": 0.962387,
+              "entropy_normalized": 0.972812,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.726103,
+              "entropy_normalized": 0.983545,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.86588,
+              "entropy_normalized": 0.989247,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.388292,
+              "entropy_normalized": 0.984232,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.358951,
+              "entropy_normalized": 0.981091,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.25912,
+              "entropy_normalized": 0.976474,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.280119,
+              "entropy_normalized": 0.979559,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.120404,
+              "entropy_normalized": 0.981983,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.089932,
+              "entropy_normalized": 0.984315,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.231476,
+              "entropy_normalized": 0.985166,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.752262,
+              "entropy_normalized": 0.989367,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.133896
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "method": "bias",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.005,
+      "eval": [
+        {
+          "nll": 5.2028247,
+          "predictions": 112931,
+          "maxvio": 2.471835,
+          "entropy_normalized": 0.9073,
+          "layers": [
+            {
+              "maxvio": 1.347214,
+              "entropy_normalized": 0.962212,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.274675,
+              "entropy_normalized": 0.907323,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.949166,
+              "entropy_normalized": 0.922189,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.703973,
+              "entropy_normalized": 0.92857,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.209417,
+              "entropy_normalized": 0.894075,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.420178,
+              "entropy_normalized": 0.913472,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.867223,
+              "entropy_normalized": 0.934046,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.332579,
+              "entropy_normalized": 0.911785,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.457508,
+              "entropy_normalized": 0.818994,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.139706,
+              "entropy_normalized": 0.886271,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.488546,
+              "entropy_normalized": 0.901363,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.268774
+        },
+        {
+          "nll": 4.5586772,
+          "predictions": 112931,
+          "maxvio": 0.653203,
+          "entropy_normalized": 0.991008,
+          "layers": [
+            {
+              "maxvio": 0.347568,
+              "entropy_normalized": 0.991607,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.508696,
+              "entropy_normalized": 0.991948,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.165088,
+              "entropy_normalized": 0.987639,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.972851,
+              "entropy_normalized": 0.98909,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.74392,
+              "entropy_normalized": 0.990735,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.521564,
+              "entropy_normalized": 0.991029,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.715922,
+              "entropy_normalized": 0.990421,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.529482,
+              "entropy_normalized": 0.993736,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.463023,
+              "entropy_normalized": 0.992883,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.729567,
+              "entropy_normalized": 0.989078,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.487557,
+              "entropy_normalized": 0.992924,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.811045
+        },
+        {
+          "nll": 4.2765999,
+          "predictions": 112931,
+          "maxvio": 0.262482,
+          "entropy_normalized": 0.998235,
+          "layers": [
+            {
+              "maxvio": 0.300269,
+              "entropy_normalized": 0.998695,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.227941,
+              "entropy_normalized": 0.998728,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.15929,
+              "entropy_normalized": 0.998011,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.262443,
+              "entropy_normalized": 0.999067,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.222709,
+              "entropy_normalized": 0.997691,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.285068,
+              "entropy_normalized": 0.997865,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.205812,
+              "entropy_normalized": 0.99816,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.274321,
+              "entropy_normalized": 0.997827,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.35987,
+              "entropy_normalized": 0.998415,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.201994,
+              "entropy_normalized": 0.997944,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.387585,
+              "entropy_normalized": 0.998184,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.3989
+        },
+        {
+          "nll": 4.1821974,
+          "predictions": 112931,
+          "maxvio": 0.225113,
+          "entropy_normalized": 0.998965,
+          "layers": [
+            {
+              "maxvio": 0.174632,
+              "entropy_normalized": 0.999118,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.1875,
+              "entropy_normalized": 0.9992,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.16127,
+              "entropy_normalized": 0.999382,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.228436,
+              "entropy_normalized": 0.999106,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.225113,
+              "entropy_normalized": 0.998802,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.187429,
+              "entropy_normalized": 0.999091,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.27418,
+              "entropy_normalized": 0.998821,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.140059,
+              "entropy_normalized": 0.99915,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.368354,
+              "entropy_normalized": 0.998488,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.226032,
+              "entropy_normalized": 0.998873,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.303238,
+              "entropy_normalized": 0.998582,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.155424
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "method": "none",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.1848113,
+          "predictions": 112931,
+          "maxvio": 4.992056,
+          "entropy_normalized": 0.713733,
+          "layers": [
+            {
+              "maxvio": 4.00099,
+              "entropy_normalized": 0.75857,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.025877,
+              "entropy_normalized": 0.823787,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.465356,
+              "entropy_normalized": 0.763811,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.627404,
+              "entropy_normalized": 0.793934,
+              "experts_used": 26,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.021988,
+              "entropy_normalized": 0.749487,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.996394,
+              "entropy_normalized": 0.700587,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.592407,
+              "entropy_normalized": 0.68671,
+              "experts_used": 27,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.728436,
+              "entropy_normalized": 0.615836,
+              "experts_used": 24,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.887726,
+              "entropy_normalized": 0.653901,
+              "experts_used": 25,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.876273,
+              "entropy_normalized": 0.675362,
+              "experts_used": 27,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.689762,
+              "entropy_normalized": 0.629075,
+              "experts_used": 25,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.264698
+        },
+        {
+          "nll": 4.560146,
+          "predictions": 112931,
+          "maxvio": 4.59841,
+          "entropy_normalized": 0.736609,
+          "layers": [
+            {
+              "maxvio": 2.879313,
+              "entropy_normalized": 0.801955,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.551541,
+              "entropy_normalized": 0.853094,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.678026,
+              "entropy_normalized": 0.801983,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.923148,
+              "entropy_normalized": 0.785468,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.611637,
+              "entropy_normalized": 0.780819,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.558258,
+              "entropy_normalized": 0.714753,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.898473,
+              "entropy_normalized": 0.725282,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.530331,
+              "entropy_normalized": 0.641845,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.213235,
+              "entropy_normalized": 0.650432,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.018524,
+              "entropy_normalized": 0.668428,
+              "experts_used": 28,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.720023,
+              "entropy_normalized": 0.67864,
+              "experts_used": 29,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.808071
+        },
+        {
+          "nll": 4.2892044,
+          "predictions": 112931,
+          "maxvio": 4.272252,
+          "entropy_normalized": 0.769338,
+          "layers": [
+            {
+              "maxvio": 2.584135,
+              "entropy_normalized": 0.833328,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.960124,
+              "entropy_normalized": 0.881241,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.094881,
+              "entropy_normalized": 0.833926,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.201711,
+              "entropy_normalized": 0.845386,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.53733,
+              "entropy_normalized": 0.790016,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.398049,
+              "entropy_normalized": 0.735192,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.082508,
+              "entropy_normalized": 0.749518,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.974972,
+              "entropy_normalized": 0.690032,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.878111,
+              "entropy_normalized": 0.67894,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.915017,
+              "entropy_normalized": 0.695754,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.36793,
+              "entropy_normalized": 0.729382,
+              "experts_used": 31,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.412323
+        },
+        {
+          "nll": 4.196441,
+          "predictions": 112931,
+          "maxvio": 3.996941,
+          "entropy_normalized": 0.784941,
+          "layers": [
+            {
+              "maxvio": 2.308682,
+              "entropy_normalized": 0.844811,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.497738,
+              "entropy_normalized": 0.889371,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.721083,
+              "entropy_normalized": 0.857321,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.695206,
+              "entropy_normalized": 0.863014,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.987839,
+              "entropy_normalized": 0.810774,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.195843,
+              "entropy_normalized": 0.763319,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.862062,
+              "entropy_normalized": 0.772151,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.886454,
+              "entropy_normalized": 0.701321,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.610365,
+              "entropy_normalized": 0.698183,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.782311,
+              "entropy_normalized": 0.704952,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.418764,
+              "entropy_normalized": 0.729132,
+              "experts_used": 29,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.170316
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "method": "bias",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.005,
+      "eval": [
+        {
+          "nll": 5.0739394,
+          "predictions": 112931,
+          "maxvio": 1.965453,
+          "entropy_normalized": 0.938796,
+          "layers": [
+            {
+              "maxvio": 1.580387,
+              "entropy_normalized": 0.965902,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.429511,
+              "entropy_normalized": 0.957401,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.369697,
+              "entropy_normalized": 0.933168,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.405119,
+              "entropy_normalized": 0.949843,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.737344,
+              "entropy_normalized": 0.930522,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.726739,
+              "entropy_normalized": 0.93369,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.609729,
+              "entropy_normalized": 0.939238,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.607466,
+              "entropy_normalized": 0.901169,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.066106,
+              "entropy_normalized": 0.94294,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.094316,
+              "entropy_normalized": 0.934276,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.993566,
+              "entropy_normalized": 0.938607,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.216117
+        },
+        {
+          "nll": 4.5259969,
+          "predictions": 112931,
+          "maxvio": 0.616747,
+          "entropy_normalized": 0.99294,
+          "layers": [
+            {
+              "maxvio": 0.429511,
+              "entropy_normalized": 0.996525,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.331448,
+              "entropy_normalized": 0.997816,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.601386,
+              "entropy_normalized": 0.993056,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.572398,
+              "entropy_normalized": 0.992883,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.2208,
+              "entropy_normalized": 0.998034,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.540724,
+              "entropy_normalized": 0.99359,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.785492,
+              "entropy_normalized": 0.992893,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.023261,
+              "entropy_normalized": 0.990919,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.506999,
+              "entropy_normalized": 0.991915,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.96168,
+              "entropy_normalized": 0.983772,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.81052,
+              "entropy_normalized": 0.990942,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.742742
+        },
+        {
+          "nll": 4.2431018,
+          "predictions": 112931,
+          "maxvio": 0.302666,
+          "entropy_normalized": 0.997861,
+          "layers": [
+            {
+              "maxvio": 0.19959,
+              "entropy_normalized": 0.99913,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.372879,
+              "entropy_normalized": 0.998381,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.253111,
+              "entropy_normalized": 0.998352,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.235223,
+              "entropy_normalized": 0.998307,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.247738,
+              "entropy_normalized": 0.998673,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.247667,
+              "entropy_normalized": 0.998627,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.34071,
+              "entropy_normalized": 0.997771,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.270857,
+              "entropy_normalized": 0.997897,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.2944,
+              "entropy_normalized": 0.997913,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.478931,
+              "entropy_normalized": 0.995662,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.388221,
+              "entropy_normalized": 0.995753,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.361179
+        },
+        {
+          "nll": 4.1382789,
+          "predictions": 112931,
+          "maxvio": 0.252597,
+          "entropy_normalized": 0.998764,
+          "layers": [
+            {
+              "maxvio": 0.206943,
+              "entropy_normalized": 0.999293,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.212033,
+              "entropy_normalized": 0.998847,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.242788,
+              "entropy_normalized": 0.999093,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.246677,
+              "entropy_normalized": 0.998956,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.231052,
+              "entropy_normalized": 0.998749,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.186369,
+              "entropy_normalized": 0.998884,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.206094,
+              "entropy_normalized": 0.999036,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.194924,
+              "entropy_normalized": 0.998743,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.332721,
+              "entropy_normalized": 0.998205,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.388292,
+              "entropy_normalized": 0.998505,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.33067,
+              "entropy_normalized": 0.998096,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.116517
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "method": "none",
+      "params": 361083648,
+      "aux_coef": 0.0,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.1274609,
+          "predictions": 112931,
+          "maxvio": 4.741368,
+          "entropy_normalized": 0.718951,
+          "layers": [
+            {
+              "maxvio": 2.140413,
+              "entropy_normalized": 0.843262,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.433541,
+              "entropy_normalized": 0.829116,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.900947,
+              "entropy_normalized": 0.786726,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.235648,
+              "entropy_normalized": 0.767169,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.311157,
+              "entropy_normalized": 0.772533,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.18651,
+              "entropy_normalized": 0.703422,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.299915,
+              "entropy_normalized": 0.667658,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.059318,
+              "entropy_normalized": 0.669987,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.843396,
+              "entropy_normalized": 0.687559,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.482466,
+              "entropy_normalized": 0.600216,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.261736,
+              "entropy_normalized": 0.580814,
+              "experts_used": 29,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.245399
+        },
+        {
+          "nll": 4.5255461,
+          "predictions": 112931,
+          "maxvio": 4.326293,
+          "entropy_normalized": 0.750632,
+          "layers": [
+            {
+              "maxvio": 1.787613,
+              "entropy_normalized": 0.878436,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.869556,
+              "entropy_normalized": 0.869222,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.628182,
+              "entropy_normalized": 0.811235,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.561157,
+              "entropy_normalized": 0.8073,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.906179,
+              "entropy_normalized": 0.786427,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.528281,
+              "entropy_normalized": 0.757435,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.856406,
+              "entropy_normalized": 0.703949,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.858527,
+              "entropy_normalized": 0.709331,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.95871,
+              "entropy_normalized": 0.678948,
+              "experts_used": 29,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.685379,
+              "entropy_normalized": 0.66551,
+              "experts_used": 28,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.949236,
+              "entropy_normalized": 0.589162,
+              "experts_used": 26,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.762902
+        },
+        {
+          "nll": 4.2469998,
+          "predictions": 112931,
+          "maxvio": 4.002976,
+          "entropy_normalized": 0.776167,
+          "layers": [
+            {
+              "maxvio": 1.790158,
+              "entropy_normalized": 0.896342,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.915795,
+              "entropy_normalized": 0.883189,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.729072,
+              "entropy_normalized": 0.844439,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.966346,
+              "entropy_normalized": 0.85571,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.228931,
+              "entropy_normalized": 0.816143,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.293128,
+              "entropy_normalized": 0.771504,
+              "experts_used": 30,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.070489,
+              "entropy_normalized": 0.742994,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.743566,
+              "entropy_normalized": 0.723127,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.627545,
+              "entropy_normalized": 0.71446,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.666572,
+              "entropy_normalized": 0.683555,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 6.001131,
+              "entropy_normalized": 0.60637,
+              "experts_used": 29,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.371647
+        },
+        {
+          "nll": 4.1422438,
+          "predictions": 112931,
+          "maxvio": 3.822989,
+          "entropy_normalized": 0.796675,
+          "layers": [
+            {
+              "maxvio": 1.605274,
+              "entropy_normalized": 0.91543,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.84877,
+              "entropy_normalized": 0.914469,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.332367,
+              "entropy_normalized": 0.891624,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.434531,
+              "entropy_normalized": 0.888068,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.011312,
+              "entropy_normalized": 0.840521,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.100537,
+              "entropy_normalized": 0.800051,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.933682,
+              "entropy_normalized": 0.75904,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.617788,
+              "entropy_normalized": 0.73387,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 4.598346,
+              "entropy_normalized": 0.717598,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.787613,
+              "entropy_normalized": 0.685002,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 5.782664,
+              "entropy_normalized": 0.617755,
+              "experts_used": 29,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.123582
+        }
+      ]
+    },
+    {
+      "seed": 44,
+      "method": "aux",
+      "params": 361083648,
+      "aux_coef": 0.01,
+      "bias_speed": 0.0,
+      "eval": [
+        {
+          "nll": 5.0959114,
+          "predictions": 112931,
+          "maxvio": 2.387662,
+          "entropy_normalized": 0.912291,
+          "layers": [
+            {
+              "maxvio": 2.006151,
+              "entropy_normalized": 0.931587,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.434248,
+              "entropy_normalized": 0.94557,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.274463,
+              "entropy_normalized": 0.923025,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.315894,
+              "entropy_normalized": 0.937049,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.946196,
+              "entropy_normalized": 0.90089,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.914734,
+              "entropy_normalized": 0.902765,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.812924,
+              "entropy_normalized": 0.908749,
+              "experts_used": 31,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 3.465781,
+              "entropy_normalized": 0.889231,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.436157,
+              "entropy_normalized": 0.900929,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.822115,
+              "entropy_normalized": 0.901543,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.835619,
+              "entropy_normalized": 0.893859,
+              "experts_used": 31,
+              "assignments": 452608
+            }
+          ],
+          "step": 80,
+          "train_nll": 6.200672
+        },
+        {
+          "nll": 4.5163992,
+          "predictions": 112931,
+          "maxvio": 1.537298,
+          "entropy_normalized": 0.960614,
+          "layers": [
+            {
+              "maxvio": 1.494627,
+              "entropy_normalized": 0.964237,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.081801,
+              "entropy_normalized": 0.965292,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.389706,
+              "entropy_normalized": 0.971928,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.798077,
+              "entropy_normalized": 0.976926,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.865243,
+              "entropy_normalized": 0.956241,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.762797,
+              "entropy_normalized": 0.946411,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.950792,
+              "entropy_normalized": 0.959184,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.398685,
+              "entropy_normalized": 0.964509,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.134615,
+              "entropy_normalized": 0.961434,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 2.424208,
+              "entropy_normalized": 0.948121,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.609729,
+              "entropy_normalized": 0.952472,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 160,
+          "train_nll": 4.74055
+        },
+        {
+          "nll": 4.2463717,
+          "predictions": 112931,
+          "maxvio": 0.95407,
+          "entropy_normalized": 0.980205,
+          "layers": [
+            {
+              "maxvio": 1.258413,
+              "entropy_normalized": 0.968695,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.684672,
+              "entropy_normalized": 0.984336,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.827984,
+              "entropy_normalized": 0.985084,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.565894,
+              "entropy_normalized": 0.99088,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.964649,
+              "entropy_normalized": 0.986316,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.437641,
+              "entropy_normalized": 0.976708,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.824236,
+              "entropy_normalized": 0.976643,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.99901,
+              "entropy_normalized": 0.980005,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.795673,
+              "entropy_normalized": 0.982411,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.419613,
+              "entropy_normalized": 0.975459,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.716982,
+              "entropy_normalized": 0.97572,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 240,
+          "train_nll": 4.358991
+        },
+        {
+          "nll": 4.1453389,
+          "predictions": 112931,
+          "maxvio": 0.809171,
+          "entropy_normalized": 0.986098,
+          "layers": [
+            {
+              "maxvio": 1.156109,
+              "entropy_normalized": 0.973474,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.602941,
+              "entropy_normalized": 0.984086,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.833286,
+              "entropy_normalized": 0.985279,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.499788,
+              "entropy_normalized": 0.990399,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.030896,
+              "entropy_normalized": 0.984786,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.998939,
+              "entropy_normalized": 0.987431,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.735789,
+              "entropy_normalized": 0.990747,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.64621,
+              "entropy_normalized": 0.989754,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.653634,
+              "entropy_normalized": 0.992126,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 1.139989,
+              "entropy_normalized": 0.983131,
+              "experts_used": 32,
+              "assignments": 452608
+            },
+            {
+              "maxvio": 0.603295,
+              "entropy_normalized": 0.985868,
+              "experts_used": 32,
+              "assignments": 452608
+            }
+          ],
+          "step": 320,
+          "train_nll": 4.119393
+        }
+      ]
+    }
+  ]
+}
