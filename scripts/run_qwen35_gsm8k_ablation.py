@@ -647,7 +647,7 @@ def run_ablation_arm(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run 35B 256-Expert MoE GSM8K RLVR Ablation on 4xA100.")
+    parser = argparse.ArgumentParser(description="Run the four-arm Qwen3.5-35B-A3B GSM8K ablation on visible GPUs.")
     parser.add_argument("--model-path", type=str, default="/data/models/Qwen3.5-35B-A3B")
     parser.add_argument("--rl-steps", type=int, default=15)
     parser.add_argument("--prompts-per-step", type=int, default=4)

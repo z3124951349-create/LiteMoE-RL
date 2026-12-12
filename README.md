@@ -1,6 +1,6 @@
 # LiteMoE-RL
 
-[![CI](https://img.shields.io/badge/CI-Pytest_%26_Ruff_Passing-brightgreen)](https://github.com/z3124951349-create/LiteMoE-RL/actions)
+[![CI](https://github.com/z3124951349-create/LiteMoE-RL/actions/workflows/ci.yml/badge.svg)](https://github.com/z3124951349-create/LiteMoE-RL/actions/workflows/ci.yml)
 [![Python](https://img.shields.io/badge/Python-3.11%2B-blue)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.2%2B-ee4c2c)](pyproject.toml)
 [![Backend](https://img.shields.io/badge/Backend-Ascend_NPU_%7C_CUDA_%7C_CPU-475569)](src/litemoe_rl/distributed/backend.py)
@@ -8,7 +8,31 @@
 
 [English](README.md) | [简体中文](README_zh.md)
 
-**LiteMoE-RL** is a PyTorch framework for fine-grained Mixture-of-Experts (MoE) language model pre-training and group-relative reinforcement learning (`GRPO` / `DAPO`) post-training, featuring **token-permuted CUTLASS Grouped-GEMM kernels (`torch._grouped_mm`)**, **distributed auxiliary-loss-free load balancing**, and **Simplex-Anchored Router Replay (`R3`)** across **Ascend NPU (`torch_npu` / `HCCL`)**, **NVIDIA GPU (`CUDA` / `NCCL`)**, and **CPU (`Gloo`)**.
+**LiteMoE-RL** is a PyTorch framework for fine-grained mixture-of-experts pretraining and GRPO / DAPO post-training. It supports distributed load balancing and router replay. The BF16 CUDA path can run Grouped GEMM, with a per-expert fallback on other devices.
+
+## Quick start
+
+Use a Python 3.11+ environment with PyTorch installed. From the repository root, run these short training checks. The CUDA BF16 test skips on CPU.
+
+```bash
+python -m pip install -e ".[dev]"
+ruff check src tests scripts
+python -m pytest -q
+python scripts/run_pretrain.py --config configs/pretrain_moe.yaml --steps 2 --batch-size 2 --seq-len 32
+python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml --warmup-steps 2 --rl-steps 1
+```
+
+See **[Reproducing the benchmarks](REPRODUCING.md)** for dependencies, parameter checks, kernel timing and 1/2/4-GPU DDP commands. After installing the GPU dependencies, set the checkpoint path below to reproduce the four-arm GSM8K run.
+
+```bash
+export MODEL_PATH=/path/to/Qwen3.5-35B-A3B
+mkdir -p outputs
+python scripts/run_qwen35_gsm8k_ablation.py \
+  --model-path "$MODEL_PATH" --num-eval 1319 --eval-batch-size 64 --eval-every 6 \
+  --rl-steps 12 --prompts-per-step 4 --group-size 4 --ppo-epochs 4 \
+  --lr 1.5e-4 --upper-layers 16 --lora-rank 16 \
+  --output outputs/qwen35_35b_gsm8k_ablation.json
+```
 
 ## Architecture
 
@@ -19,13 +43,13 @@
 ## Features
 
 - **Fused Grouped-GEMM & Fine-Grained Shared+Routed MoE**
-  - Stores routed SwiGLU expert weights as packed 3D tensors (`[E, 2I, D]`, `[E, D, I]`) and executes token-permuted forward/backward passes via custom 16-byte-aligned `GroupedLinearFn` (`torch._grouped_mm`), achieving **`28.71x` forward+backward speedup** at `E = 256` experts on NVIDIA A100-SXM4-80GB (`1018.0 ms -> 35.5 ms`).
+  - Token permutation and `torch._grouped_mm` batch the SwiGLU expert projections. In the 256-expert A100 microbenchmark, forward plus backward took 35.46 ms versus 1,017.99 ms for the Python loop (**28.71×**).
   - **Distributed Aux-Loss-Free Balancing**: Decouples expert selection (`scores + expert_bias`) from continuous gating weights (`unbiased scores`) and synchronizes token counts via cross-rank `all_reduce` under multi-GPU DDP.
   - **Depth-Scaled Sandwich RMSNorm**: Applies pre- and post-sublayer RMSNorm with $(l+1)^{-1/2}$ residual scaling.
 - **Simplex-Anchored Router Replay (`R3`) for Multi-Epoch MoE RLVR**
-  - **Router Replay (`R3`)**: Records token-level `selected_experts` indices during rollout and locks the same active expert subset across multi-epoch `GRPO`/`DAPO` updates, eliminating discrete off-policy expert boundary flips (`0.00%` flip rate vs. `5.1%–13.9%` without replay on 256-expert MoE).
-  - **Full-Simplex Router KL Anchoring**: Resolves the partition-function cancellation pathology of Top-`k` subset renormalization (where unselected `E - k` expert logits fall into the policy gradient null space under unanchored replay) by regularizing the full `E`-way router distribution against the reference policy.
-  - **Asymmetric Clip-Higher & FP32 Temperature Alignment**: Combines decoupled upper clipping (`clip_eps_low=0.20`, `clip_eps_high=0.28`), zero-variance group filtering ($\sigma_R = 0$), token-mean normalization, non-negative K3 KL, and FP32 temperature-scaled `log_softmax` (preventing `32.4%–70.0%` BF16 spurious importance-ratio drift across $T \in [0.6, 1.0]$).
+  - **Router replay** records per-token Top-k indices on a scoring pass over generated sequences and reuses them across multiple policy updates.
+  - **Full-distribution router KL** provides a regularization gradient for router logits outside the selected subset.
+  - **Policy objective** supports asymmetric clipping, zero-variance group filtering, token-mean reduction, K3 KL and FP32 temperature scaling.
 - **HuggingFace Sparse MoE Adapter (`litemoe_rl.rl.hf_moe_adapter`)**
   - Drop-in `patch_hf_moe_grouped_gemm` and `HFRouterReplayController` enabling fused Grouped-GEMM execution and Simplex-Anchored `R3` on frontier open-weight MoE checkpoints (validated on `Qwen3.5-35B-A3B` with 40 layers and 256 routed experts per layer).
 
@@ -53,7 +77,7 @@ When softmax router probabilities $`p_{t,i}(\theta) = \exp(z_{t,i}) / Z_E`$ are 
 g_{t,i}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \frac{p_{t,i}(\theta)}{\sum_{j \in \tau^{\mathrm{R3}}_{i,t}} p_{t,j}(\theta)} = \frac{\exp(z_{t,i}(\theta))}{\sum_{j \in \tau^{\mathrm{R3}}_{i,t}} \exp(z_{t,j}(\theta))} \quad \Longrightarrow \quad \frac{\partial g_{t,i}}{\partial z_{t,u}} \equiv 0 \;\;\forall\, u \notin \tau^{\mathrm{R3}}_{i,t}
 ```
 
-Unanchored updates across $E - k$ zero-gradient router rows induce relative logit shift between replayed and non-replayed experts at test time. Adding full-simplex router KL anchoring restores coupling across all $E$ experts while maintaining `0.00%` discrete expert switching during training:
+The router KL term compares the full distribution with a reference router. During replay, the same expert indices are used in each update.
 
 ```math
 \mathcal{L}_{\mathrm{LiteMoE}}(\theta) = -\frac{1}{\sum_{i,t} m_{i,t}} \sum_{i=1}^{G} \sum_{t=1}^{|o_i|} m_{i,t} \min\!\Big(r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right)\hat{A}_i,\; \mathrm{clip}\!\left(r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right),\, 1-\varepsilon_{\mathrm{low}},\, 1+\varepsilon_{\mathrm{high}}\right)\hat{A}_i\Big) + \beta\, D_{\mathrm{KL}}^{\mathrm{K3}}\!\left(\pi_\theta \,\|\, \pi_{\mathrm{ref}}\right) + \beta_{\mathrm{rt}}\, D_{\mathrm{KL}}\!\left(p_{\mathrm{ref}}^{\mathrm{rt}} \,\|\, p_\theta^{\mathrm{rt}}\right)
@@ -66,24 +90,24 @@ r_{i,t}\!\left(\theta;\, \tau^{\mathrm{R3}}_{i,t}\right) = \exp\!\left(\log \pi_
 ## Experimental Results (`NVIDIA A100-SXM4-80GB`, `PyTorch 2.10 + cu128`)
 
 <p align="center">
-  <img src="assets/empirical_results.png" width="100%" alt="A100-SXM4-80GB Systems and Qwen3.5-35B-A3B Full GSM8K (N=1319) Ablation Results" />
+  <img src="assets/empirical_results.svg" width="100%" alt="A100-SXM4-80GB Systems and Qwen3.5-35B-A3B Full GSM8K (N=1319) Ablation Results" />
 </p>
 
 ### 1. `Qwen3.5-35B-A3B` (35B Total / 3B Active, 40 Layers × 256 Experts, Top-8) RLVR Ablation on Full `GSM8K` (`N = 1,319`)
 
-4-epoch inner PPO optimization per rollout step (`group_size=4`, 12 RL steps on `6 × A100-SXM4-80GB`, upper-16 MoE layer LoRA + trainable 256-way TopK routers, evaluated via greedy `Pass@1` on the full official `GSM8K` test split `N = 1,319`; complete trace and paired McNemar tests in [`results/qwen35_35b_gsm8k_ablation.json`](results/qwen35_35b_gsm8k_ablation.json)):
+The process could see six A100 GPUs and loaded the checkpoint with `device_map="auto"`. Each arm ran 12 sampling rounds with trainable LoRA adapters and routers in the last 16 MoE layers. Evaluation used greedy decoding on all 1,319 GSM8K test problems. [Recorded results](results/qwen35_35b_gsm8k_ablation.json) · [Launch settings and scoring](REPRODUCING.md)
 
 | Method | Clip | Epoch-4 Flip Rate (↓) | `\|r - 1\|_p95` (↓) | Mean K3 KL (↓) | Step 6 `Pass@1` | Step 12 `Pass@1 ± SE` (`Hits / 1319`) | Strict `####` | Paired McNemar `p` |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | Base `Qwen3.5-35B-A3B` (Zero-Shot) | — | — | — | — | — | 81.43% ± 1.07% (`1074 / 1319`) | 78.09% | `< 1e-11` (`108W/27L`) |
-| `DAPO + Unanchored R3` (Null-Space Drift) | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `4.0e-6` (`142W/74L`) |
+| `DAPO + Unanchored R3` | `[0.80, 1.28]` | 0.00% | 0.255 | 0.087 | 79.30% (`1046`) | 82.41% ± 1.05% (`1087 / 1319`) | 80.82% | `4.0e-6` (`142W/74L`) |
 | Standard `GRPO` (`w/o R3`) | `[0.80, 1.20]` | 6.88% (max 13.65%) | 0.306 | 0.238 | 85.29% (`1125`) | 84.53% ± 1.00% (`1115 / 1319`) | 82.87% | `5.2e-4` (`84W/44L`) |
 | `DAPO` (`w/o R3`) | `[0.80, 1.28]` | 5.12% (max 13.90%) | 0.226 | 0.127 | 86.73% (`1144`) | 86.13% ± 0.95% (`1136 / 1319`) | 84.08% | `0.110` (`73W/54L`) |
 | **`LiteMoE-RL` (`DAPO + Simplex-Anchored R3`)** | **`[0.80, 1.28]`** | **`0.00%`** | **`0.096`** | **`0.033`** | **`88.25%` (`1164`)** | **`87.57% ± 0.91%` (`1155 / 1319`)** | **`85.44%`** | — |
 
-> **Finding 1 (Partition-Function Null-Space Drift vs. Full-Simplex Anchoring)**: Under unanchored `R3`, Top-`k` subset renormalization zeroes out policy gradients to the 248 non-replayed experts, causing `GSM8K` accuracy to drop below zero-shot base at Step 6 (`79.30%`, `1,046 / 1,319`) and lag at Step 12 (`82.41%`, `1,087 / 1,319`). Restoring 256-way coupling via full-simplex router KL anchoring recovers **`+8.95 pp` (`+118` problems)** at Step 6 and **`+5.16 pp` (`+68` problems, two-sided McNemar `p = 4.0e-6`)** at Step 12, while outperforming `Standard GRPO` by **`+3.04 pp` (`+40` problems, `p = 5.2e-4`)** and maintaining a **`+1.44 pp` to `+1.52 pp` (`+19` to `+20` problems, `p = 0.11`)** positive margin with `2.4×` tighter ratio excursion (`0.096` vs. `0.226`) and `3.9×` lower K3 KL (`0.033` vs. `0.127`) over `DAPO (w/o R3)`.
+> At round 12 the anchored configuration solved **1,155 of 1,319 problems (87.57%)**, 40 more than standard GRPO and 19 more than DAPO without replay. The latter difference did not reach significance at 0.05 (two-sided paired McNemar p = 0.110).
 >
-> **Finding 2 (Kernel Non-Associativity & BF16 Temperature Drift on `Qwen3.5-35B-A3B`)**: Even at PPO Epoch 1 *before any gradient step*, switching from `torch.no_grad()` inference kernels to autograd-enabled training kernels flips **`3.7%–4.5%`** of 256-expert Top-8 assignments across the 40 layers (`5.1%–13.9%` by Epoch 4 without `R3`). Separately, evaluating temperature division in BF16 on identical weights creates spurious importance-sampling ratio errors of **`53.60%`** (`T=0.60`), **`32.44%`** (`T=0.70`), **`38.20%`** (`T=0.85`), and **`69.98%`** (`T=1.00`).
+> The anchored run also used a smaller router learning-rate multiplier, so the comparison does not isolate the effect of KL. Replay fixes the expert indices by design, giving zero route flips. Temperature drift was diagnosed separately on the first eight test questions.
 
 ### 2. Fused CUTLASS `torch._grouped_mm` vs. Python Expert Loop (`A100-SXM4-80GB`, BF16, `Tokens=2048, D=2048, I=512, Top-8`)
 
@@ -98,37 +122,16 @@ Full trace in [`results/a100_grouped_gemm_benchmark.json`](results/a100_grouped_
 | 128 | 29.56 | 4.64 | 6.37× | 276.34 | 23.70 | **11.66×** | 0.0078 |
 | **256** | **62.02** | **7.93** | **7.82×** | **1017.99** | **35.46** | **`28.71×`** | **0.0078** |
 
-### 3. Multi-GPU DDP Scaling & Aux-Loss-Free Pre-training (`135M` 12-Layer 32-Routed + 2-Shared MoE, `seq_len=1024`)
+### 3. Multi-GPU DDP pretraining and balancing (~380M total parameters)
 
-Full traces in [`results/a100_ddp_1gpu.json`](results/a100_ddp_1gpu.json), [`results/a100_ddp_2gpu.json`](results/a100_ddp_2gpu.json), and [`results/a100_ddp_4gpu_ablation.json`](results/a100_ddp_4gpu_ablation.json):
+The [DDP configuration](configs/pretrain_moe_135m_a100.yaml) has one dense layer and 11 MoE layers with 32 routed and 2 shared experts each. Counting tied weights once gives **379,958,016 total parameters**. The original config filename is retained for compatibility. [One GPU](results/a100_ddp_1gpu.json) · [Two GPUs](results/a100_ddp_2gpu.json) · [Four GPUs](results/a100_ddp_4gpu_ablation.json)
 
 | Configuration | GPUs (`A100-80GB` NVLink) | Steady Throughput | Scaling Efficiency | Step-1 `MaxVio` | Step-100 `MaxVio` (↓) | Step-100 LM Loss |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `MoECausalLM-135M` (Aux-Loss-Free) | 1 × A100 | 56,366 tok/s | 100.0% | 6.99 | — (30-step bench) | — |
-| `MoECausalLM-135M` (Aux-Loss-Free) | 2 × A100 | 107,852 tok/s | 95.7% | 7.00 | — (30-step bench) | — |
-| `MoECausalLM-135M` (Unbalanced, No Bias) | 4 × A100 | 203,167 tok/s | 90.1% | 7.00 | 3.88 (Collapsed) | 1.8241 |
-| **`MoECausalLM-135M` (Aux-Loss-Free, Synced)** | **4 × A100** | **199,032 tok/s** | **88.3%** | **7.00** | **`0.52 (-92.5%)`** | **1.8285** |
-
-## Quick Start
-
-```bash
-pip install -e ".[dev]"
-
-# Run linter and unit test suite (including simplex-anchor null-space & CUDA Grouped-GEMM tests)
-ruff check src tests scripts
-pytest -v
-
-# Single-node / CPU quick verification
-python scripts/run_pretrain.py --config configs/pretrain_moe.yaml --steps 40
-python scripts/run_grpo_reasoning.py --rl-config configs/grpo_dapo_moe.yaml
-
-# A100 Grouped-GEMM kernel sweep & 4xA100 DDP pre-training ablation
-python scripts/benchmark_a100_systems.py --mode kernel --output results/a100_grouped_gemm_benchmark.json
-torchrun --standalone --nproc_per_node=4 scripts/benchmark_a100_systems.py --mode ddp_ablation --steps 100
-
-# 35B (256-Expert) full GSM8K (N=1,319) 4-arm RLVR ablation
-python scripts/run_qwen35_gsm8k_ablation.py --model-path /data/models/Qwen3.5-35B-A3B --eval-size 1319 --rl-steps 12
-```
+| `MoECausalLM-380M` (Aux-Loss-Free) | 1 × A100 | 56,366 tok/s | 100.0% | 6.99 | — (30-step bench) | — |
+| `MoECausalLM-380M` (Aux-Loss-Free) | 2 × A100 | 107,852 tok/s | 95.7% | 7.00 | — (30-step bench) | — |
+| `MoECausalLM-380M` (Unbalanced, No Bias) | 4 × A100 | 203,167 tok/s | 90.1% | 7.00 | 3.88 (Collapsed) | 1.8241 |
+| **`MoECausalLM-380M` (Aux-Loss-Free, Synced)** | **4 × A100** | **199,032 tok/s** | **88.3%** | **7.00** | **`0.52 (-92.5%)`** | **1.8285** |
 
 ## Directory Layout
 
@@ -166,6 +169,7 @@ LiteMoE-RL/
 │       └── hf_moe_adapter.py
 ├── tests/
 │   └── test_moe_and_rl.py
+├── REPRODUCING.md
 └── pyproject.toml
 ```
 

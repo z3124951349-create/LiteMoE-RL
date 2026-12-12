@@ -120,7 +120,7 @@
 <text x="483.0" y="64.0" class="leg">Aux-Loss-Free (0.52)</text>
 <line x1="462.0" y1="76.0" x2="478.0" y2="76.0" stroke="#94A3B8" stroke-width="1.8" stroke-dasharray="4,2.5"/>
 <text x="483.0" y="79.0" class="leg">Unbalanced (3.88)</text>
-<text x="488.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(b)</tspan> 135M MoE Balancing</text>
+<text x="488.0" y="318" text-anchor="middle" class="caption"><tspan font-weight="bold">(b)</tspan> 380M MoE Balancing</text>
 <text x="802.0" y="25" text-anchor="middle" class="title">35B (256-Exp) Routing Flip Rate</text>
 <line x1="684.0" y1="238.0" x2="920.0" y2="238.0" stroke="#E2E8F0" stroke-width="0.9"/>
 <line x1="680.5" y1="238.0" x2="684.0" y2="238.0" stroke="#334155" stroke-width="1.1"/>
